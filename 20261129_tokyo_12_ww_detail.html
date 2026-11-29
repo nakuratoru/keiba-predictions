@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第46回ジャパンカップ 2026/11/29 TOKYO 12R (11/29 14:49 予想) — CCレポート</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: #F5F5F7; color: #1D1D1F; font-size: 14px; line-height: 1.6;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+  .race-header {
+    background: linear-gradient(135deg, #1D1D1F 0%, #2C2C2E 100%);
+    color: white; border-radius: 16px; padding: 28px 32px; margin-bottom: 28px;
+  }
+  .race-header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .race-header .meta { font-size: 13px; color: #EBEBF5; opacity: 0.8; }
+  .agent-section {
+    background: white; border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    margin-bottom: 20px; overflow: hidden;
+  }
+  .section-body { padding: 20px; }
+  .round-header {
+    background: #007AFF; color: white; padding: 12px 20px;
+    font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+  }
+  .round-header.critic { background: #AF52DE; }
+  .round-header.final { background: #1D1D1F; }
+  .round-header.ev { background: #FF9500; }
+  .round-header.diff { background: #34C759; }
+  .round-header .badge {
+    background: rgba(255,255,255,0.25); border-radius: 6px; padding: 2px 8px; font-size: 11px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #F2F2F7; padding: 8px 10px; text-align: center;
+    font-weight: 600; font-size: 12px; color: #3A3A3C;
+    border-bottom: 1px solid #E5E5EA; white-space: nowrap;
+  }
+  td {
+    padding: 8px 10px; border-bottom: 1px solid #F2F2F7;
+    text-align: center; vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F9F9FB; }
+  td.left { text-align: left; }
+  .horse-name { font-weight: 600; }
+  .waku-badge {
+    display: inline-block; min-width: 22px; height: 22px; border-radius: 4px;
+    padding: 0 3px; box-sizing: border-box;
+    font-size: 11px; font-weight: 700; text-align: center; line-height: 22px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .conf-bar { display: flex; align-items: center; gap: 6px; }
+  .conf-fill { height: 6px; border-radius: 3px; background: #007AFF; min-width: 2px; }
+  .conf-val { font-size: 12px; font-weight: 600; color: #3A3A3C; min-width: 32px; text-align: right; }
+  .trust-high { color: #34C759; font-weight: 600; }
+  .trust-mid { color: #FF9500; font-weight: 600; }
+  .trust-low { color: #FF3B30; font-weight: 600; }
+  .final-prediction {
+    background: #1D1D1F; color: white; border-radius: 12px;
+    padding: 24px; margin-bottom: 20px;
+  }
+  .final-prediction h2 { font-size: 16px; margin-bottom: 16px; color: #EBEBF5; }
+  .pick-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .pick-row:last-child { border-bottom: none; }
+  .pick-mark { font-size: 20px; width: 28px; text-align: center; }
+  .pick-name { font-size: 16px; font-weight: 700; flex: 1; }
+  .pick-jockey { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .pick-prob {
+    background: #007AFF; border-radius: 8px; padding: 4px 10px;
+    font-size: 13px; font-weight: 700;
+  }
+  .pick-pop {
+    background: rgba(255,255,255,0.12); border-radius: 8px; padding: 4px 10px;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .ev-high { color: #34C759; font-weight: 700; }
+  .ev-mid { color: #FF9500; font-weight: 600; }
+  .ev-low { color: #8E8E93; }
+  .analysis-text {
+    font-size: 14px; line-height: 1.8; color: #3A3A3C;
+    white-space: pre-wrap; margin-bottom: 16px;
+  }
+  .agent-section h3 {
+    font-size: 15px; font-weight: 600; color: #1D1D1F;
+    margin: 20px 0 8px;
+  }
+  .agent-section h3:first-of-type { margin-top: 12px; }
+  .diff-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .diff-card {
+    flex: 1; min-width: 200px; background: #F9F9FB;
+    border-radius: 10px; padding: 14px;
+  }
+  .diff-card .label { font-size: 11px; color: #8E8E93; margin-bottom: 4px; }
+  .diff-card .value { font-size: 15px; font-weight: 700; }
+  .diff-card .sub { font-size: 12px; color: #3A3A3C; margin-top: 2px; }
+  @media (max-width: 640px) {
+    .race-header { padding: 20px; }
+    .race-header h1 { font-size: 18px; }
+    .section-body { padding: 14px; }
+    td, th { padding: 6px 6px; font-size: 12px; }
+    .pick-name { font-size: 14px; }
+  }
+  .footer-version {
+    text-align: right; font-size: 11px; color: #999;
+    padding: 16px 0 0; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="race-header">
+  <h1>第46回ジャパンカップ 2026/11/29 TOKYO 12R (11/29 14:49 予想)</h1>
+  <div class="meta">芝2400m（左） | 良 | 18頭立て | 5回 東京 8日目 サラ系3歳以上 オープン （国際）（指定） 定量 18頭</div>
+</div>
+
+<div class="final-prediction">
+  <h2>最終予想</h2>
+  <div class="pick-row">
+    <div class="pick-mark">◎</div>
+    <div>
+      <div class="pick-name">16. ダノンデサイル</div>
+      <div class="pick-jockey">戸崎 圭太</div>
+    </div>
+    <div class="pick-prob">12.6%</div>
+    <div class="pick-pop">2番人気</div>
+  </div>  <div class="pick-row">
+    <div class="pick-mark">○</div>
+    <div>
+      <div class="pick-name">9. カランダガン</div>
+      <div class="pick-jockey">M.バルザローナ</div>
+    </div>
+    <div class="pick-prob">12.3%</div>
+    <div class="pick-pop">3番人気</div>
+  </div>  <div class="pick-row">
+    <div class="pick-mark">▲</div>
+    <div>
+      <div class="pick-name">4. クロワデュノール</div>
+      <div class="pick-jockey">C.デムーロ</div>
+    </div>
+    <div class="pick-prob">11.3%</div>
+    <div class="pick-pop">5番人気</div>
+  </div>
+</div>
+
+<div class="agent-section">
+<div class="round-header"><span>出馬表</span><span class="badge">18頭</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>番</th><th>馬名</th><th>性齢</th><th>斤量</th><th>騎手</th><th>馬体重</th></tr></thead>
+<tbody>
+<tr><td><span class="waku-badge" style="background:#FFFFFF;color:#000000;">1</span></td><td class="left horse-name">ヘデントール</td><td>牡5</td><td>58</td><td>T.マーカンド</td><td>486(-2)</td></tr><tr><td><span class="waku-badge" style="background:#FFFFFF;color:#000000;">2</span></td><td class="left horse-name">コスモキュランダ</td><td>牡5</td><td>58</td><td>丹内 祐次</td><td>526(+2)</td></tr><tr><td><span class="waku-badge" style="background:#000000;color:#FFFFFF;">3</span></td><td class="left horse-name">メイショウタバル</td><td>牡5</td><td>58</td><td>武 豊</td><td>500</td></tr><tr><td><span class="waku-badge" style="background:#000000;color:#FFFFFF;">4</span></td><td class="left horse-name">クロワデュノール</td><td>牡4</td><td>58</td><td>C.デムーロ</td><td>510(-2)</td></tr><tr><td><span class="waku-badge" style="background:#FF0000;color:#FFFFFF;">5</span></td><td class="left horse-name">シェイクユアハート</td><td>牡6</td><td>58</td><td>古川 吉洋</td><td>450(-2)</td></tr><tr><td><span class="waku-badge" style="background:#FF0000;color:#FFFFFF;">6</span></td><td class="left horse-name">マスカレードボール</td><td>牡4</td><td>58</td><td>C.ルメール</td><td>478(+4)</td></tr><tr><td><span class="waku-badge" style="background:#0000FF;color:#FFFFFF;">7</span></td><td class="left horse-name">ファイアンクランツ</td><td>牡4</td><td>58</td><td>J.モレイラ</td><td>480(0)</td></tr><tr><td><span class="waku-badge" style="background:#0000FF;color:#FFFFFF;">8</span></td><td class="left horse-name">オンブズマン</td><td>牡5</td><td>58</td><td>W.ビュイック</td><td>490</td></tr><tr><td><span class="waku-badge" style="background:#FFFF00;color:#000000;">9</span></td><td class="left horse-name">カランダガン</td><td>せん5</td><td>58</td><td>M.バルザローナ</td><td>466</td></tr><tr><td><span class="waku-badge" style="background:#FFFF00;color:#000000;">10</span></td><td class="left horse-name">ミニーホーク</td><td>牝4</td><td>56</td><td>R.ムーア</td><td>476</td></tr><tr><td><span class="waku-badge" style="background:#00CC00;color:#FFFFFF;">11</span></td><td class="left horse-name">ヴェルテンベルク</td><td>牡6</td><td>58</td><td>横山 典弘</td><td>484(0)</td></tr><tr><td><span class="waku-badge" style="background:#00CC00;color:#FFFFFF;">12</span></td><td class="left horse-name">テアオ</td><td>牡4</td><td>58</td><td>L.トーレス</td><td>526</td></tr><tr><td><span class="waku-badge" style="background:#FF8C00;color:#000000;">13</span></td><td class="left horse-name">アーバンシック</td><td>牡5</td><td>58</td><td>A.プーシャン</td><td>516(-6)</td></tr><tr><td><span class="waku-badge" style="background:#FF8C00;color:#000000;">14</span></td><td class="left horse-name">タガノデュード</td><td>牡5</td><td>58</td><td>M.デムーロ</td><td>496(-2)</td></tr><tr><td><span class="waku-badge" style="background:#FF8C00;color:#000000;">15</span></td><td class="left horse-name">エキサイトバイオ</td><td>牡4</td><td>58</td><td>荻野 極</td><td>480(-2)</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">16</span></td><td class="left horse-name">ダノンデサイル</td><td>牡5</td><td>58</td><td>戸崎 圭太</td><td>516(0)</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">17</span></td><td class="left horse-name">ゴリアット</td><td>せん6</td><td>58</td><td>C.スミヨン</td><td>496</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">18</span></td><td class="left horse-name">エシカルダイヤモン</td><td>せん6</td><td>58</td><td>坂井 瑠星</td><td>470</td></tr>
+</tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>モンテカルロ各試行</span><span class="badge">3モンテ試行</span></div>
+<div class="section-body">
+<p>◎○▲のばらつきが予想の揺らぎ。</p>
+<table><thead><tr><th>モンテ試行</th><th>◎</th><th>○</th><th>▲</th></tr>
+</thead><tbody>
+<tr><td>0</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">9</span><span style="display:inline-block;margin-left:0.5em;">カランダガン</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">16</span><span style="display:inline-block;margin-left:0.5em;">ダノンデサイル</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">4</span><span style="display:inline-block;margin-left:0.5em;">クロワデュノール</span></td></tr>
+<tr><td>1</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">16</span><span style="display:inline-block;margin-left:0.5em;">ダノンデサイル</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">9</span><span style="display:inline-block;margin-left:0.5em;">カランダガン</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">4</span><span style="display:inline-block;margin-left:0.5em;">クロワデュノール</span></td></tr>
+<tr><td>2</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">16</span><span style="display:inline-block;margin-left:0.5em;">ダノンデサイル</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">9</span><span style="display:inline-block;margin-left:0.5em;">カランダガン</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">4</span><span style="display:inline-block;margin-left:0.5em;">クロワデュノール</span></td></tr>
+</tbody></table>
+<p style="margin-top:1.5em;">
+券種別の一致度（◎○▲の組がどれだけ揃ったか、0〜1）。</p>
+<table><thead><tr>
+<th>単勝</th>
+<th>馬連</th>
+<th>馬単</th>
+<th>3連複</th>
+<th>3連単</th>
+</tr></thead><tbody><tr>
+<td style='color:#FF9F0A'>0.67</td>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#FF9F0A'>0.67</td>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#FF9F0A'>0.67</td>
+</tr></tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>エージェント別評価（全モンテ試行平均）</span></div>
+<div class="section-body">
+<p>実績/展開/体調/血統/陣営=補正P(-1〜+1)、基本=実績Pを(100/N)×(1+P)で%化、合成=基本×(1+Σ補正P·係数)を全馬で正規化した%、批判=σ合わせ後の批判者単体評価を合成スケールで全馬正規化した%(上位5頭のみ)、純粋=レース情報だけ見た pure の独立採点を全馬で正規化した%、最終=合成→批判→純粋を合成→正規化した CC推定勝率%。</p>
+<table><thead><tr><th>馬</th>
+<th>実績</th>
+<th>展開</th>
+<th>体調</th>
+<th>血統</th>
+<th>陣営</th>
+<th>合成</th><th>批判</th><th>純粋</th><th>最終</th></tr></thead><tbody>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">16</span><span style="display:inline-block;margin-left:0.5em;">ダノンデサイル</span></td>
+<td>+0.77</td>
+<td>+0.10</td>
+<td>+0.37</td>
+<td>+0.43</td>
+<td>+0.60</td>
+<td>11.2</td>
+<td>11.4</td>
+<td>18.4</td>
+<td><b>12.6</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">9</span><span style="display:inline-block;margin-left:0.5em;">カランダガン</span></td>
+<td>+0.73</td>
+<td>+0.27</td>
+<td>+0.23</td>
+<td>+0.40</td>
+<td>+0.57</td>
+<td>10.9</td>
+<td>11.2</td>
+<td>17.8</td>
+<td><b>12.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">4</span><span style="display:inline-block;margin-left:0.5em;">クロワデュノール</span></td>
+<td>+0.67</td>
+<td>+0.33</td>
+<td>+0.40</td>
+<td>+0.47</td>
+<td>+0.33</td>
+<td>10.8</td>
+<td>10.1</td>
+<td>14.2</td>
+<td><b>11.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">6</span><span style="display:inline-block;margin-left:0.5em;">マスカレードボール</span></td>
+<td>+0.43</td>
+<td>+0.23</td>
+<td>-0.13</td>
+<td>+0.53</td>
+<td>+0.63</td>
+<td>8.3</td>
+<td>8.3</td>
+<td>8.2</td>
+<td><b>8.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">8</span><span style="display:inline-block;margin-left:0.5em;">オンブズマン</span></td>
+<td>+0.60</td>
+<td>+0.03</td>
+<td>+0.00</td>
+<td>-0.33</td>
+<td>+0.33</td>
+<td>7.6</td>
+<td>8.1</td>
+<td>8.2</td>
+<td><b>7.8</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">3</span><span style="display:inline-block;margin-left:0.5em;">メイショウタバル</span></td>
+<td>+0.40</td>
+<td>+0.13</td>
+<td>+0.27</td>
+<td>-0.30</td>
+<td>+0.33</td>
+<td>7.4</td>
+<td>7.4</td>
+<td>5.3</td>
+<td><b>7.0</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">10</span><span style="display:inline-block;margin-left:0.5em;">ミニーホーク</span></td>
+<td>+0.13</td>
+<td>+0.03</td>
+<td>-0.03</td>
+<td>+0.10</td>
+<td>+0.30</td>
+<td>5.7</td>
+<td>-</td>
+<td>4.3</td>
+<td><b>5.5</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">5</span><span style="display:inline-block;margin-left:0.5em;">シェイクユアハート</span></td>
+<td>+0.13</td>
+<td>+0.10</td>
+<td>+0.17</td>
+<td>+0.13</td>
+<td>-0.07</td>
+<td>5.8</td>
+<td>-</td>
+<td>3.6</td>
+<td><b>5.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">17</span><span style="display:inline-block;margin-left:0.5em;">ゴリアット</span></td>
+<td>+0.13</td>
+<td>-0.17</td>
+<td>+0.23</td>
+<td>-0.37</td>
+<td>+0.40</td>
+<td>5.5</td>
+<td>-</td>
+<td>3.8</td>
+<td><b>5.1</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">14</span><span style="display:inline-block;margin-left:0.5em;">タガノデュード</span></td>
+<td>-0.07</td>
+<td>-0.10</td>
+<td>+0.47</td>
+<td>+0.03</td>
+<td>+0.13</td>
+<td>5.0</td>
+<td>-</td>
+<td>3.6</td>
+<td><b>4.8</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">7</span><span style="display:inline-block;margin-left:0.5em;">ファイアンクランツ</span></td>
+<td>-0.23</td>
+<td>+0.13</td>
+<td>+0.30</td>
+<td>+0.40</td>
+<td>+0.40</td>
+<td>4.7</td>
+<td>-</td>
+<td>2.6</td>
+<td><b>4.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">1</span><span style="display:inline-block;margin-left:0.5em;">ヘデントール</span></td>
+<td>-0.13</td>
+<td>+0.03</td>
+<td>+0.20</td>
+<td>-0.10</td>
+<td>+0.27</td>
+<td>4.5</td>
+<td>-</td>
+<td>2.6</td>
+<td><b>4.2</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">13</span><span style="display:inline-block;margin-left:0.5em;">アーバンシック</span></td>
+<td>-0.33</td>
+<td>+0.00</td>
+<td>+0.27</td>
+<td>+0.30</td>
+<td>+0.20</td>
+<td>3.7</td>
+<td>-</td>
+<td>1.6</td>
+<td><b>3.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">2</span><span style="display:inline-block;margin-left:0.5em;">コスモキュランダ</span></td>
+<td>-0.20</td>
+<td>+0.10</td>
+<td>-0.27</td>
+<td>-0.30</td>
+<td>-0.20</td>
+<td>2.6</td>
+<td>-</td>
+<td>1.5</td>
+<td><b>2.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ヴェルテンベルク</span></td>
+<td>-0.27</td>
+<td>-0.17</td>
+<td>-0.30</td>
+<td>-0.03</td>
+<td>+0.07</td>
+<td>2.4</td>
+<td>-</td>
+<td>1.2</td>
+<td><b>2.1</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">12</span><span style="display:inline-block;margin-left:0.5em;">テアオ</span></td>
+<td>-0.40</td>
+<td>-0.10</td>
+<td>-0.30</td>
+<td>-0.33</td>
+<td>-0.23</td>
+<td>1.6</td>
+<td>-</td>
+<td>0.8</td>
+<td><b>1.5</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">15</span><span style="display:inline-block;margin-left:0.5em;">エキサイトバイオ</span></td>
+<td>-0.30</td>
+<td>-0.03</td>
+<td>-0.63</td>
+<td>+0.30</td>
+<td>-0.23</td>
+<td>1.1</td>
+<td>-</td>
+<td>1.2</td>
+<td><b>1.1</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">18</span><span style="display:inline-block;margin-left:0.5em;">エシカルダイヤモン</span></td>
+<td>-0.43</td>
+<td>-0.20</td>
+<td>-0.47</td>
+<td>-0.17</td>
+<td>-0.07</td>
+<td>1.1</td>
+<td>-</td>
+<td>1.0</td>
+<td><b>1.1</b></td>
+</tr>
+</tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>各エージェントの思考</span><span class="badge">モンテ試行2</span></div>
+<div class="section-body">
+<p>確定◎○▲に最も近いモンテ試行2の全文。クリックで展開。</p>
+<details><summary>実績</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキー、ジャパンCを実績の軸で見たけん、全馬の評価を出すね。<br><br>1番, ヘデントール, -0.2, 2025年の天皇賞(春)を1着(指数94.7)で勝ってから落ちてきとる。今年は春天5着0.4差、京都大賞典5着0.3差(指数88.1)で、このメンバーやと素の能力は一枚落ちる。<br><br>2番, コスモキュランダ, -0.4, 昨年の有馬2着(指数94.1)が最後の好走たい。そのあとは日経賞7着、オールカマー11着5.0差、天皇賞(秋)9着1.0差(指数86.3)と、近走の内容が足りとらん。<br><br>3番, メイショウタバル, +0.3, 宝塚記念1着(指数92.9)と大阪杯2着0.1差(指数92.8)で、GIで勝ち負けできる力ははっきりしとる。凱旋門14着は遠征のぶん割り引いて見てよか。ただ東京では天皇賞(秋)6着、2400m級では有馬13着で、上げるのは控えめにしとる。<br><br>4番, クロワデュノール, +0.7, 大阪杯1着(指数93.7)、天皇賞(春)1着(93.1)、宝塚2着0.1差(92.1)と今年GIを2勝。同じコースのダービーも勝っとるし、昨年のJCは3歳56kgで4着(指数95.0)。前走の天皇賞(秋)5着0.7差は叩き台として見られる範囲たい。<br><br>5番, シェイクユアハート, 0.0, 金鯱賞1着(指数94.5)と札幌記念1着(94.1)で、GII級の指数は高い。ただGIは天皇賞(秋)6着0.8差、宝塚14着で、2400mの実績も無いけん差し引きゼロにしとる。<br><br>6番, マスカレードボール, +0.3, 昨年のJCは2着で勝ち馬と差なし、指数99.1はこのメンバーで最高。天皇賞(秋)も1着しとる。今年はQE2世C2着0.2差のあと、キングジョージ7着2.4差、天皇賞(秋)11着1.1差(指数85.4)と崩れとるけん、ピークの評価から割り引いた。<br><br>7番, ファイアンクランツ, -0.2, 目黒記念1着(指数93.9)はあるけど、GII止まりの馬たい。前走アルゼンチン共和国杯は8着0.7差(指数85.7)、GIは東京優駿9着だけで、このクラスでは足りん。<br><br>8番, オンブズマン, +0.5, 英チャンピオンS1着(0.6差でカランダガンを下した)、プリンスオブウェールズS1着0.6差と、2000m級のGIで抜けた勝ち方を2回しとる。2400mと日本の馬場での実績が無いぶん、上限は抑えた。<br><br>9番, カランダガン, +0.8, 昨年のジャパンCの勝ち馬で、今年もドバイシーマ1着とサンクルー大賞1着。キングジョージ2着0.2差、英チャンピオンS2着0.6差と崩れとらん。コロネーションC4着7.6差だけは度外視してよか。同じレースを勝った実績はこのメンバーで一番重い。<br><br>10番, ミニーホーク, 0.0, 英チャンピオンF&amp;M1着、ヨークシャーオークス3着0.4差で、牝馬GIの実績はある。混合GIではキングジョージ8着2.9差、凱旋門10着0.6差で、56kgの恩恵を足しても中立にしとる。<br><br>11番, ヴェルテンベルク, -0.4, 天皇賞(春)2着(指数93.1)は長距離でのものたい。主な勝鞍は条件戦とストークSで、京都大賞典7着0.7差、キングジョージ大差の9着と、2400mのGIで通じる実績は無い。<br><br>12番, テアオ, -0.3, チリダービーとラテンアメリカ大賞でGIを勝っとるけど、南米のGIは格の割引が大きいし、相手関係でも見劣る。そのうえダートでの勝ち星も混じっとる。<br><br>13番, アーバンシック, -0.6, 菊花賞を勝ったあとの近走が新潟記念5着、金鯱賞14着、香港ヴァーズ10着2.1差。格にかかわらず崩れが続いとって、実力の下降がはっきりしとる。<br><br>14番, タガノデュード, -0.2, 天皇賞(秋)4着0.7差(上がり33.3)と大阪杯4着(指数91.2)で、GIで掲示板には来られる。ただ勝ち切る力は見せとらんし、GIIIのチャレンジCで11着もある。<br><br>15番, エキサイトバイオ, -0.5, 菊花賞3着、有馬8着0.6差(指数90.9)と力はあるけど、11か月の休み明けで、2400mの古馬GIで裏付けになる実績も薄い。<br><br>16番, ダノンデサイル, +0.8, 前走の天皇賞(秋)は1着0.4差、上がり32.9で指数94.5。昨年のJCは3着(指数95.2)、有馬3着0.1差(94.1)、大阪杯と宝塚も3着で、GIで崩れん安定ぶりは一番。同じコースのダービーも勝っとるけん、軸にできる実績たい。<br><br>17番, ゴリアット, 0.0, 欧州のGI実績はある。ただ今年のオイロパ賞1着は7頭立てで相手が軽く、キングジョージは5着1.8差。日本では1戦して勝っとらん。<br><br>18番, エシカルダイヤモン, -0.4, GIIIを1勝しただけで、BCターフ9着0.9差、ハードウィックS9着1.5差と、GIで通じた実績が無い。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.2, &quot;2&quot;: -0.4, &quot;3&quot;: 0.3, &quot;4&quot;: 0.7, &quot;5&quot;: 0.0, &quot;6&quot;: 0.3, &quot;7&quot;: -0.2, &quot;8&quot;: 0.5, &quot;9&quot;: 0.8, &quot;10&quot;: 0.0, &quot;11&quot;: -0.4, &quot;12&quot;: -0.3, &quot;13&quot;: -0.6, &quot;14&quot;: -0.2, &quot;15&quot;: -0.5, &quot;16&quot;: 0.8, &quot;17&quot;: 0.0, &quot;18&quot;: -0.4}, &quot;analysis_summary&quot;: &quot;実績の軸では、昨年のJCを勝ち今年も欧州GIを2勝したカランダガンと、天皇賞(秋)を勝って昨年JC3着、GIで崩れないダノンデサイルが抜けている。今年GIを2勝し同じコースのダービーも勝っているクロワデュノールが次点。英チャンピオンSで抜けた勝ち方をしたオンブズマン、宝塚記念を勝ったメイショウタバル、昨年JC2着で指数99.1を出したマスカレードボールが続く。アーバンシック、エキサイトバイオ、コスモキュランダ、南米・条件戦が中心の馬は、近走の内容か格が足りず下げた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①3番メイショウタバル(+0.3)は今年のGIで16番ダノンデサイル(+0.8)に2戦2勝(大阪杯・宝塚)で、4番クロワデュノールにも宝塚で先着。減点理由の東京・天皇賞(秋)6着は指数92.4と高く、差0.5の根拠を見直せないか。②6番マスカレードボール(+0.3):天皇賞(秋)の負けは4番の5着0.7差を『叩き台』、6番の11着1.1差を『崩れ』と、0.4秒差で扱いが逆。遠征も3番の凱旋門は割り引き、6番のKジョージ(61kg)は割り引いていない。基準を揃えたら同じ舞台のJCでメンバー最高の指数99.1を持つ馬が+0.3で収まるか。③欧州馬の基準:9番カランダガンのコロネーションC7.6差は理由なしで度外視、11番ヴェルテンベルクのKジョージ29秒差は減点の根拠。17番ゴリアットは7頭立てを割り引くのに、9番の6頭・8頭立ての勝ちは割り引いていない。8番オンブズマンは6週前に9番へ0.6差で先着しているのに9番+0.8&gt;8番+0.5。④13番アーバンシック(-0.6最低)は新潟記念0.3差・指数88.3で、7番ファイアンクランツ(-0.2・前走85.7)や2番コスモキュランダ(-0.4・オールカマー5.0差)より下にする根拠が弱い。⑤2番は宝塚4着0.5差(89.1、16番の3着と同じ指数)が理由から抜けている。⑥15番エキサイトバイオ(-0.5)は指数で7番・14番より上。休み明けは状態の話で、素の能力の軸から外れていないか。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ヘデントール, -0.2, 勝ったのは2025年の天皇賞(春)(指数94.7)で、今年は春天5着0.4差、京都大賞典5着0.3差(88.1)と落ちてきとる。このメンバーに入ると素の能力は一枚落ちるけん、据え置きにしとる。<br><br>2番, コスモキュランダ, -0.3, 昨年の有馬2着(94.1)のあとも、宝塚4着0.5差(89.1)で16番の3着と同じ指数を出しとった。オールカマー11着5.0差は重馬場で上がり41.6のぶん割り引いて、-0.4から少し戻した。ただ天皇賞(秋)は9着1.0差(86.3)で、GIで足りとらんのは変わらん。<br><br>3番, メイショウタバル, +0.4, 宝塚1着(92.9)と大阪杯2着0.1差(92.8)で、今年のGIは16番に2戦2勝しとる。減点の根拠にした東京の天皇賞(秋)6着も指数92.4やったけん、+0.3から上げた。ただ有馬13着(87.7)を見ると2400m級での裏付けは薄いし、指数の天井も92台なけん+0.4で止めとる。<br><br>4番, クロワデュノール, +0.7, 今年は大阪杯1着(93.7)、天皇賞(春)1着(93.1)、宝塚2着0.1差(92.1)とGIを2勝しとる。同じコースのダービーも勝っとるし、昨年のJCも56kgで4着(95.0)。天皇賞(秋)の5着0.7差(88.7)は、今年の安定ぶりから見て1走だけの取りこぼしとして扱う。<br><br>5番, シェイクユアハート, 0.0, 金鯱賞1着(94.5)と札幌記念1着(94.1)で、GIIの指数は高い。GIは天皇賞(秋)6着0.8差と宝塚14着で2400mの実績も無いけん、差し引きゼロのままにしとる。<br><br>6番, マスカレードボール, +0.5, 同じ舞台の昨年JCで2着、勝ち馬と差なしの指数99.1はメンバー最高で、天皇賞(秋)も勝っとる。キングジョージはほかの馬も同じ61kgやけん斤量は言い訳にできんし、今年は勝っとらん。それでも天皇賞(秋)11着1.1差は4番の0.7差と同じく1走の凡走として扱うのが筋やけん、+0.3から上げた。<br><br>7番, ファイアンクランツ, -0.3, 目黒記念1着(93.9)はあるけど、前走アルゼンチン共和国杯は8着0.7差(85.7)。GIは東京優駿9着(86.9)だけやけん、13番との並びを揃えるために少し下げた。<br><br>8番, オンブズマン, +0.6, 英チャンピオンSで9番に0.6差、プリンスオブウェールズSも0.6差で勝っとって、2000m級のGIで2回抜けた勝ち方をしとる。直接対決で9番に先着しとるけん+0.5から上げた。ただ2400mは走ったことが無く、2050mの英インターSでも4着0.8差やけん、9番を上回るまでは付けとらん。<br><br>9番, カランダガン, +0.7, 昨年の同じレースの勝ち馬で、今年もドバイシーマとサンクルー大賞を勝ち、2400mのキングジョージも2着0.2差。コロネーションCの7.6差は稍重で勝ち時計2:47.6もかかった極端な馬場やけん、そこは割り引く。ただ6頭や8頭立ての勝ちは割り引かんといかんし、7月から勝っとらんし、前走は8番に完敗しとるけん+0.8から下げた。<br><br>10番, ミニーホーク, 0.0, 英チャンピオンF&amp;M1着、ヨークシャーオークス3着0.4差で、牝馬GIの実績はある。混合GIはキングジョージ8着2.9差、凱旋門10着0.6差で、56kgの分を足しても中立のままにしとる。<br><br>11番, ヴェルテンベルク, -0.4, キングジョージの29.0秒差は競走を止めたような数字なけん、減点の根拠からは外した。それでも天皇賞(春)2着(93.1)は3200mでのものやし、同じ距離の京都大賞典は7着0.7差(85.4)。主な勝鞍も条件戦とストークSで、2400mのGIで通じる実績が無いけん評価は変えとらん。<br><br>12番, テアオ, -0.3, チリダービーとラテンアメリカ大賞でGIを勝っとる。ただ南米のGIは格の割引が大きいし、ダートでの勝ち星も混じっとるけん、相手関係で見劣る。<br><br>13番, アーバンシック, -0.4, 新潟記念5着は0.3差で、59kgを背負って指数88.3やけん、7番の前走(85.7)とそう変わらん。そこは認めて-0.6から上げた。ただ菊花賞のあとは勝ちが無く、金鯱賞14着、香港ヴァーズ10着2.1差と崩れが続いとるけん、マイナスは残しとる。<br><br>14番, タガノデュード, -0.2, 天皇賞(秋)4着0.7差(上がり33.3)と大阪杯4着(91.2)で、GIでも掲示板には来られる。ただ勝ち切る力は見せとらんし、GIIIのチャレンジCで11着もある。<br><br>15番, エキサイトバイオ, -0.3, 菊花賞3着(92.4)と有馬8着0.6差(90.9)で、指数は7番や14番に見劣らん。それで-0.5は下げ過ぎやったけん戻した。ただ重賞の勝ちはGIIIだけで、11か月ぶりのローテーションも実績の読み方としては割り引くけん、マイナスは残しとる。<br><br>16番, ダノンデサイル, +0.8, 前走の天皇賞(秋)は1着0.4差、上がり32.9で指数94.5。4番もここで負かしとる。昨年のJC3着(95.2)と有馬3着0.1差(94.1)を合わせると、大きいレースで94〜95台の指数を続けて出しとるのはこの馬だけたい。3番には今年2回負けとるけど、着差はどっちも0.2〜0.4で、指数の水準はこっちが上やけん据え置いた。<br><br>17番, ゴリアット, 0.0, オイロパ賞1着は7頭立てのドイツGIで相手が軽いし、キングジョージは5着1.8差やった。日本では1戦して勝っとらんけん、中立のままにしとる。<br><br>18番, エシカルダイヤモン, -0.4, GIIIを1勝しただけで、BCターフ9着0.9差、ハードウィックS9着1.5差と、GIで通じた実績が無い。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.2, &quot;2&quot;: -0.3, &quot;3&quot;: 0.4, &quot;4&quot;: 0.7, &quot;5&quot;: 0.0, &quot;6&quot;: 0.5, &quot;7&quot;: -0.3, &quot;8&quot;: 0.6, &quot;9&quot;: 0.7, &quot;10&quot;: 0.0, &quot;11&quot;: -0.4, &quot;12&quot;: -0.3, &quot;13&quot;: -0.4, &quot;14&quot;: -0.2, &quot;15&quot;: -0.3, &quot;16&quot;: 0.8, &quot;17&quot;: 0.0, &quot;18&quot;: -0.4}, &quot;analysis_summary&quot;: &quot;批判を受けて基準を揃えた。6番は天皇賞(秋)の凡走を4番と同じく1走だけの取りこぼしとして扱い、同じ舞台のJCで出したメンバー最高の指数99.1を評価して+0.5に上げた。3番は東京でも指数92.4が出とって、今年のGIで16番に2連勝しとるけん+0.4に上げた。ただ指数の天井は16番が上なけん、16番は+0.8で据え置いた。欧州馬は頭数による割引を9番にも当てはめ、コロネーションCは極端な道悪として扱った。そのうえで前走の直接対決を重く見て、9番+0.7、8番+0.6と差を詰めた。11番のKジョージ29秒差は減点の根拠から外したけど、評価は据え置き。13番は新潟記念の内容を認めて-0.4、2番は宝塚4着とオールカマーの重馬場を勘案して-0.3、15番は指数の水準を認めて-0.3、7番は13番との並びを揃えて-0.3にした。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>展開</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、ジャパンCの展開、読んでみたけんね。<br><br>**展開シナリオ**<br>東京芝2400mはスタンド前からの発走で、1コーナーまで約350mあるけん、外枠でも位置は取りやすか。ただ、コーナー4つを外々で回るロスは残るとよ。逃げそうなのは3番メイショウタバル（武豊）で、内枠からすんなりハナに立つ形が一番ありそう。2番コスモキュランダは同じく内枠の先行馬で、逃げ馬の直後のポケットに収まる公算が大きか。10番ミニーホーク、8番オンブズマン、15番エキサイトバイオがその外の2〜3列目につけるっちゃん。<br>ハナを本気で取り合う馬はおらんけん、ペースは平均ペースを見とる。そうなると直線525mの持続力勝負になって、中団の前のほうで脚をためた馬が一番届きやすか。後方一気の馬は、天皇賞(秋)みたいな流れにならん限り、前が止まらんかもしれん。<br>別のシナリオも置いとくね。欧州勢が早めに競りかけてペースが上がったら、逃げ・先行の内枠組は苦しくなって、後ろの組がもう一段上がる。だけん前の組への＋は控えめにしとるとよ。<br><br>1番, ヘデントール, -0.1, 最内枠やけど、近走は後方からの競馬が続いとる。平均ペースで後ろから行くと内で包まれる危険があって、わずかにマイナスっちゃん。<br><br>2番, コスモキュランダ, +0.2, 内枠の先行馬で、逃げるタバルの直後のポケットをロスなく取れる。位置取りの面では恵まれる。<br><br>3番, メイショウタバル, +0.2, 内枠から競りかけられずにハナを取れそうで、武豊がペースを握れる。ただ東京の長い直線と、欧州勢が絡んでペースが上がるシナリオがあるけん、小幅にとどめた。<br><br>4番, クロワデュノール, +0.5, 内枠の好位差しで、先行勢の直後5〜6番手のインで脚をためられる。平均ペースの持続力勝負でいちばん理想的な位置を取れる馬やね。<br><br>5番, シェイクユアハート, 0.0, 中団より後ろから差す脚質で、長い直線は合う。ただ平均ペースやと前が止まりにくいけん、差し引き中立。<br><br>6番, マスカレードボール, +0.3, 中ほどの内寄りの枠で、昨年のジャパンCと同じく中団で脚をためて東京の直線で伸びる形がハマる。コース形態と流れがかみ合っとる。<br><br>7番, ファイアンクランツ, +0.1, 中枠で、目黒記念みたいに好位から運べれば流れに乗れる。ただ前走は後方からやったけん、位置取りが読みきれん。<br><br>8番, オンブズマン, +0.1, 中枠から3番手前後の好位を取れる先行力があって、平均ペースなら位置取りはプラス。でも、日本の速い上がり勝負で前に行く形がどこまで通用するかは割り引いとる。<br><br>9番, カランダガン, +0.3, 中枠から中団につけて直線で伸びる形を、昨年このコースで実際に勝ちにつなげとる。東京2400mの流れが合うのは実績で確かめられとる。<br><br>10番, ミニーホーク, +0.2, 逃げ馬のすぐ外の2〜3番手につける先行力があって、56kgで平均ペースなら前に残る形。外を回るロスが少しある分、小幅のプラス。<br><br>11番, ヴェルテンベルク, -0.3, 後方から行く追い込みで、外寄りの6枠。逃げ馬がハナを争わん平均ペースでは前に届きにくか。<br><br>12番, テアオ, -0.3, 南米でも後方からの競馬が中心で、外寄りの6枠。高速の東京で後ろからでは、前の止まらん流れは不向き。<br><br>13番, アーバンシック, -0.1, 東京の直線で使える末脚はあるけど、7枠の外から後方待機になりやすか。平均ペースでは少し分が悪い。<br><br>14番, タガノデュード, -0.3, 最後方からの追い込み一辺倒で、7枠の外。天皇賞(秋)みたいに流れが向かんと、前の止まらん展開では届かん。<br><br>15番, エキサイトバイオ, 0.0, 先行も中団もこなせる自在型やけど、7枠の外で1コーナーまでに外を回らされやすか。プラスとマイナスで相殺。<br><br>16番, ダノンデサイル, -0.1, 自在に立ち回れて、東京の長い直線も合う。ただ8枠の外からやと、コーナー4つで外々を回るロスが出やすか。<br><br>17番, ゴリアット, -0.1, ふだんは中団の馬で、8枠の外。外々を回るロスが出やすく、位置取りの面ではわずかに不利。<br><br>18番, エシカルダイヤモン, -0.3, 大外枠で、近走は中団より後ろの競馬。ロスの大きい外を回って後ろから行く形になりやすか。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.1, &quot;2&quot;: 0.2, &quot;3&quot;: 0.2, &quot;4&quot;: 0.5, &quot;5&quot;: 0.0, &quot;6&quot;: 0.3, &quot;7&quot;: 0.1, &quot;8&quot;: 0.1, &quot;9&quot;: 0.3, &quot;10&quot;: 0.2, &quot;11&quot;: -0.3, &quot;12&quot;: -0.3, &quot;13&quot;: -0.1, &quot;14&quot;: -0.3, &quot;15&quot;: 0.0, &quot;16&quot;: -0.1, &quot;17&quot;: -0.1, &quot;18&quot;: -0.3}, &quot;analysis_summary&quot;: &quot;逃げるのは内枠のメイショウタバルが濃厚で、コスモキュランダは直後のポケット。ハナ争いが起きないので平均ペースの直線持続力勝負と読む。内寄りの枠の好位〜中団差しが最も有利で、クロワデュノールが筆頭、続いてマスカレードボールとカランダガン。最後方からの追い込み馬（タガノデュード、ヴェルテンベルク、テアオ）と大外枠のエシカルダイヤモンドは割り引く。欧州勢が絡んでペースが上がるシナリオもあるので、逃げ・先行馬への＋は控えめにした。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>(1) 平均ペースの前提が弱い：宝塚記念では2番コスモキュランダが1-1-1-1で逃げ、3番メイショウタバルは2-2-2-2。内枠どうしでハナを争う可能性がある。17番ゴリアットも前走は1-1-1-1の逃げ、15番・10番・8番も前に行く。3番の理由で自分からペースが上がるシナリオに触れているのに、11番・12番・13番・14番を一律-0.3にしているのは振りすぎではないか。(2) 脚質の読み：17番ゴリアットは『ふだん中団』ではなく直近は逃げ。18番エシカルダイヤモンは後方だったのはBCターフだけで、ほかは5-4-4-2と5-5-5-5。16番ダノンデサイルは前走の天皇賞秋を14-16-16から差し切っており、後ろに下げるなら8枠の外を回るロスは小さいのではないか。(3) 天皇賞秋は差しが決まった流れ（16番1着、14番タガノデュードは16-17-17から4着、先行した2番コスモキュランダは9着）。14番の減点理由に天皇賞秋を挙げるのは逆で、2番+0.2と14番-0.3の0.5差もこの結果と反対向き。(4) 4番クロワデュノールは天皇賞秋でまさにその好位6-6-6から5着。6番・9番との0.2差の根拠が要る。6番マスカレードボールは中団差しでプラス、13番・14番は同じ形でマイナスという線引きが枠の差だけでは説明できない。1番ヘデントールが後方だったのは京都大賞典の1走だけ。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ヘデントール, 0.0, 後方からやったのは京都大賞典の1走だけで、ふだんは中団（9-9-9、6-7-6）につける馬っちゃん。最内枠で中団のインならロスは少なかけど、包まれる危険もあるけん中立にしたとよ。<br><br>2番, コスモキュランダ, 0.0, 内枠から先行してロスなく運べる。でも宝塚記念で逃げとるし、すぐ隣にタバルがおって先行勢も多かけん、楽なポケットにはなりにくか。天皇賞(秋)でも3-3-3の先行から止まっとるけん、プラスは消したとよ。<br><br>3番, メイショウタバル, +0.1, 内枠から先手は取りやすか。ただコスモキュランダ、ミニーホーク、オンブズマン、ゴリアットと前に行きたい馬が多かけん、楽なマイペースにはならんかもしれん。東京の長い直線もあるけん、プラスは小さくしたとよ。<br><br>4番, クロワデュノール, +0.3, 内枠から好位のインで脚をためられて、宝塚記念みたいに好位から押し切る形は作りやすか。でも天皇賞(秋)は6-6-6から差されて5着やったけん、6番・9番と同じ+0.3まで下げたとよ。<br><br>5番, シェイクユアハート, +0.1, 中団より後ろから差す馬で、内寄りの枠やけんロスなく脚をためられる。前に行く馬が多くて流れが締まれば、長い直線で差しが届きやすくなるっちゃん。<br><br>6番, マスカレードボール, +0.3, 内寄りの中枠から中団（昨年のジャパンCは10-8-9-9）につけられて、内を通れるけん外を回るロスが少なか。13番・14番との違いは枠だけやなくて、後方一辺倒やなく中団で運べる位置取りの自在さにあるとよ。<br><br>7番, ファイアンクランツ, +0.1, 中枠から目黒記念みたいに好位で運べれば流れに乗れる。ただ前走は後方からやったけん、位置取りは読みきれんっちゃん。<br><br>8番, オンブズマン, 0.0, 好位を取れる先行力はある。でも今回は前に行きたい馬が多くて、中枠から3番手前後を取るには脚を使いそうやし、日本の高速馬場で前の流れが厳しくなる危険もあるけん中立にしたとよ。<br><br>9番, カランダガン, +0.3, 中枠から中団につけて直線で伸びる形で、昨年このコースを勝っとる。流れが締まっても落ち着いても対応できる位置取りっちゃん。<br><br>10番, ミニーホーク, +0.1, 2〜3番手につける先行力と56kgは強み。でも先行勢が多くて、外寄りの枠から先行争いに加わると脚を使わされるけん、プラスは小さくしたとよ。<br><br>11番, ヴェルテンベルク, -0.1, 17-17-16みたいな最後方からの追い込み馬で、外寄りの6枠。前が多くて流れが締まれば届く目もあるけん、Round1の-0.3は振りすぎやったっちゃん。後方一辺倒で外を回る分だけ、わずかなマイナスにしたとよ。<br><br>12番, テアオ, -0.1, 南米でも後方からの競馬が中心で、外寄りの6枠。流れが締まれば差しは利くけど、日本の高速馬場で外を回って後方からは不利もあるけん、マイナスを小さくしたとよ。<br><br>13番, アーバンシック, 0.0, 東京の天皇賞(秋)を12-11-11から上がり32.2で5着に来とって、この直線は合う。7枠の外を回るロスはあるけど、流れが締まれば差しが利くけん中立にしたとよ。<br><br>14番, タガノデュード, -0.1, 天皇賞(秋)は16-17-17から4着で、差しが決まる流れなら届く馬っちゃん。Round1でそのレースをマイナスの理由にしたのは逆やった。ただ最後方一辺倒で7枠の外やけん、直線入口で大外を回るロスがある分だけ、わずかなマイナスにしたとよ。<br><br>15番, エキサイトバイオ, 0.0, 先行も中団もこなせる自在型やけど、7枠の外から前に行くなら1コーナーまでに脚を使う。プラスとマイナスで相殺っちゃん。<br><br>16番, ダノンデサイル, +0.1, 天皇賞(秋)を14-16-16から差し切ったし、中団でも運べる自在型。8枠でも後ろに下げて脚をためれば外を回るロスは小さくて、先行勢が多い流れもこの形に合うとよ。<br><br>17番, ゴリアット, -0.1, 直近は1-1-1-1で逃げとるけど、それは7頭立てやし、ほかは中団の競馬。8枠の外から前に行くなら1コーナーまでに脚を使うし、控えれば外を回らされるけん、どっちでもわずかに不利っちゃん。<br><br>18番, エシカルダイヤモン, -0.2, 少頭数では5-4-4-2の先行もしとるけど、12頭以上のハードウィックSやBCターフでは中団より後ろになっとる。18頭の大外では外を回るロスが避けられんけど、Round1よりマイナスは小さくしたとよ。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.0, &quot;2&quot;: 0.0, &quot;3&quot;: 0.1, &quot;4&quot;: 0.3, &quot;5&quot;: 0.1, &quot;6&quot;: 0.3, &quot;7&quot;: 0.1, &quot;8&quot;: 0.0, &quot;9&quot;: 0.3, &quot;10&quot;: 0.1, &quot;11&quot;: -0.1, &quot;12&quot;: -0.1, &quot;13&quot;: 0.0, &quot;14&quot;: -0.1, &quot;15&quot;: 0.0, &quot;16&quot;: 0.1, &quot;17&quot;: -0.1, &quot;18&quot;: -0.2}, &quot;analysis_summary&quot;: &quot;批判を受けて平均ペースの前提を見直した。前に行きたい馬は2番（宝塚記念で逃げ）、3番、10番、8番、17番（直近は逃げ）、15番と多く、平均からやや締まった流れも十分ありえる。だから後方の11・12・13・14番の一律-0.3をやめ、-0.1〜0.0に戻した。4週前の東京・天皇賞(秋)は差しが決まり（16番1着、14番4着、先行した2番は9着）、14番の減点理由を取り違えていたので直した。先行勢は2番を+0.2から0.0、3番を+0.1、8番を0.0、10番を+0.1に下げた。4番は好位で差された天皇賞(秋)を踏まえて+0.5から+0.3にし、6番・9番と同じにした。脚質の読み違いも直した。1番はふだん中団なので0.0、16番は後ろに下げれば8枠のロスが小さいので+0.1、17番は直近逃げでも外枠の不利は変わらず-0.1、18番は多頭数だと中団より後ろなので-0.2。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>体調</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>体調派の補正やけん、当日の馬体重・斤量・間隔・追い切りだけで見とるよ。<br><br>1番, ヘデントール, +0.2, 休み明けで+6だった前走から-2の486kgで、叩き2走目らしく締まってきとる。勝った時の478〜482kgより少し上やけど、追い切りは「力強い脚捌き」で順当に上向いとるけん小さくプラス。<br><br>2番, コスモキュランダ, -0.2, 体重は514から524(+10)、今回526(+2)と増え続けとって、有馬2着の522kgを超えとる。追い切りも美坂の馬なりで「舌出す」と物足りんけん、叩き3走目でも上積みは見込みにくいっちゃん。<br><br>3番, メイショウタバル, 0.0, 500kgは宝塚1着(502)や大阪杯2着(500)と同じ水準で、CWの5F65.0は余裕のある好時計。ただ凱旋門(斤量59.5kg)の遠征帰りで疲れが残っとる心配もあって、プラスとマイナスが打ち消し合うけん中立にしとる。<br><br>4番, クロワデュノール, +0.5, 514→512→510kgと叩きながら少しずつ絞れて、勝った時の514〜522kgの範囲に収まっとる。CWで強めに追って1F11.2、評価も「反応良化」で、叩き2走目で上がってくる形がはっきり出とるけん上げる。<br><br>5番, シェイクユアハート, -0.1, 450kgで58kgを背負うと馬体重比12.9%になって、牡馬の中では負担が一番重い。札幌記念を勝った時と同じ体重で、CW1F11.2の「動きダイナミック」も良かけど、小柄な分を差し引いてわずかにマイナス。<br><br>6番, マスカレードボール, -0.4, 昨年JC2着と天皇賞1着はどっちも470kgやったのに、今回478(+4)は自己最重量。叩き2走目なのに絞れるどころか増えとる。昨年56kgから今年58kgで約1馬身強の負担増、追い切りもG前で仕掛けて「左チーク着用」と気になる材料が重なっとるけん下げる。<br><br>7番, ファイアンクランツ, +0.3, 456から480kgまで増えてきたのは4歳の成長で、今回は前走と同じ480kgで安定しとる。3週間隔の叩き2走目で、美Wの馬なり67.2・「ひと叩き良化示す」と上昇の材料がそろっとる。<br><br>8番, オンブズマン, +0.1, 前走60.5kgから58kgへ2.5kg軽くなるのはプラスで、6週間隔もちょうどよか。東京芝で「フットワーク軽快」と出とるけど、初めての来日で輸送の負担があるけん小幅なプラスにとどめとる。<br><br>9番, カランダガン, +0.3, 466kgのせん馬で、斤量は60.5kgから58kg。6週間隔で、東京芝5F66.6と動けとって「気合乗り上々」。昨年も同じ臨戦過程で来日して勝っとって、遠征に強い体質やと思うけんプラス。<br><br>10番, ミニーホーク, +0.1, 牝馬で56kgやけん、前走から4.5kg軽くなって馬体重比は11.8%と軽い。ただ7月から5戦目で、凱旋門のわずか2週後に英チャンピオンズF&amp;Mを走ってからの来日やけん、シーズン終盤の疲れと打ち消し合って小さくプラス。<br><br>11番, ヴェルテンベルク, -0.3, 叩き2走目で484kgと変わらず、天皇賞春2着の492kgより軽い。栗坂で一杯に追っても1F13.4と時計が出ず、評価も「あまり変わり身無」で、叩いた効果が見えんけん下げる。<br><br>12番, テアオ, -0.4, 7か月の休み明けに南米からの長距離輸送が重なっとる。チリダービー時の504kgから526kgへ+22kgで、太め残りの心配がある。東京芝66.1の「フットワーク軽快」は良かけど、仕上がりには疑問が残るけんマイナス。<br><br>13番, アーバンシック, +0.3, 3か月の休み明けでも522から516(-6)kgと絞れて、天皇賞秋5着時の514kgに近い仕上がり。美Wの馬なりで66.2・1F11.7は好時計で、斤量も59kgから58kgに減るけん、休み明けを割り引いてもプラス。<br><br>14番, タガノデュード, +0.5, 前走の-10kgで絞れて天皇賞秋4着と結果を出し、今回も-2kgの496kgで締まった体を保っとる。叩き3走目で、出走馬の中でただ一頭調子が「↗」、評価も「更に上昇」と、上向きなのがはっきりしとる。<br><br>15番, エキサイトバイオ, -0.6, 有馬以来11か月の休み明け。480kgと太めではなかけど、栗坂で一杯に追って1F14.0は重く、評価も「久々で割引」。GIを走れる仕上がりには届いとらんと見て、はっきり下げる。<br><br>16番, ダノンデサイル, +0.4, 天皇賞秋を勝った時と同じ516kgのままで、叩き2走目もこの間隔で順調。CWの馬なり66.8で「高いレベルで安定」と出とって、大きく勝った後の反動の気配が見えんけん上げる。<br><br>17番, ゴリアット, +0.3, オイロパ賞から2か月空いて元気が残っとるし、斤量も60kgから58kgに減る。東京芝5F65.4は外国馬で一番速い時計で「好気配示す」やけん、状態は良さそう。<br><br>18番, エシカルダイヤモン, -0.5, 4週前に米国でBCターフを走ってすぐ日本へ来とって、愛→米→日と短い間に長距離の輸送が続いとる。斤量も57kgから58kgへ増え、調教も「気配今ひとつ」と疲れが見えるけん下げる。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.2, &quot;2&quot;: -0.2, &quot;3&quot;: 0.0, &quot;4&quot;: 0.5, &quot;5&quot;: -0.1, &quot;6&quot;: -0.4, &quot;7&quot;: 0.3, &quot;8&quot;: 0.1, &quot;9&quot;: 0.3, &quot;10&quot;: 0.1, &quot;11&quot;: -0.3, &quot;12&quot;: -0.4, &quot;13&quot;: 0.3, &quot;14&quot;: 0.5, &quot;15&quot;: -0.6, &quot;16&quot;: 0.4, &quot;17&quot;: 0.3, &quot;18&quot;: -0.5}, &quot;analysis_summary&quot;: &quot;体調面で上げるのは、叩き2走目で絞れて追い切りも反応良化のクロワデュノール、叩き3走目で唯一調子↗のタガノデュード、天皇賞秋の勝ち体重を保って高値安定のダノンデサイル。マスカレードボールは自己最重量の478kgに昨年比+2kg、チーク着用と不安が重なる。エキサイトバイオは11か月ぶりで追い切りも重く、エシカルダイヤモンはBCターフから中3週半の連続遠征で気配今ひとつ。テアオは7か月の休み明けに+22kgで太め懸念。外国馬の多くは60.5〜61kgから58kgへ斤量が減るのがプラスで、ミニーホークは56kgで負担は軽いが秋の連戦の疲れと相殺。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①4番クロワデュノール：510kgは勝った時の514〜522kgより軽く『範囲に収まっとる』は事実と違う。強めに追ってCW 5F68.5、調子→で+0.5は14番・16番と比べて甘くないか。②6番マスカレードボールは勝ち時+8kgで−0.4、1番ヘデントールは勝ち時+4〜8kgで+0.2と物差しが逆。3歳から4歳の増量は7番では『成長』扱いで、56→58kgも4歳共通（4番には言っとらん）。チーク着用だけでは減点にならん。③5番シェイクユアハートは体調の材料が全部プラス（勝った時と同じ体重・1F11.2・叩き2走目）で、減点理由の馬体重比は今回変わったことやない。マイナスは筋が通らん。④3番メイショウタバルは凱旋門から8週・体重は勝ち時と同じ・CW65.0の馬なりで0.0、もっと詰まった日程の10番ミニーホークが+0.1なのは逆転しとらんか。⑤18番エシカルダイヤモンの−0.5は、日程なら10番の方が詰まっとる。減点の本体は調教の気配なのでは。数字が無くコメントだけで大きく下げとる点も考え直してよい。⑥14番タガノデュードは近走で一番軽い496kgまで減り続けとる。2番の増量は不安扱いなのに減量は無条件プラス、叩き3走目の扱いも2番と逆。⑦8番オンブズマンの5F74.2は全馬で一番遅いのに評価に入っとらん。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ヘデントール, +0.2, 前走は8週前の休み明けで+6kg、今回は-2kgの486kgで、叩き2走目らしく締まってきとる。勝った時(478〜482kg)より4〜8kg重いけど減る向きで、追い切りも「力強い脚捌き」やけん小さくプラスのままにしとる。<br><br>2番, コスモキュランダ, -0.2, 体重は514→524→526kgと3走続けて増えて、自己最重量。好走した有馬2着の522kgも超えとる。叩き3走目で絞れる流れになっとらんし、美坂の馬なりでも「舌出す」と物足りんけん下げたままにしとる。<br><br>3番, メイショウタバル, +0.3, 凱旋門から8週あいて、500kgは宝塚1着(502)・大阪杯2着(500)と同じ水準まで戻っとる。CWの馬なりで5F65.0・「余裕ある動き」と出とって遠征の疲れは見えんけん、中立から上げ直したっちゃん。<br><br>4番, クロワデュノール, +0.3, 510kgは勝った時の514〜522kgより少し軽いけん「範囲に収まっとる」は言い過ぎやった。ただ昨年JC4着の512kgとはほぼ同じ。強めに追って1F11.2・「反応良化」と叩いた上積みは出とるけん、上げ幅を縮めてプラスにしとる。<br><br>5番, シェイクユアハート, +0.2, 札幌記念を勝った時と同じ450kgで、そのときも58kgやった。馬体重比はもともとの体格の話で、今回変わったことやない。叩き2走目でCW馬なり1F11.2・「動きダイナミック」と材料がそろとるけん、マイナスからプラスに直したっちゃん。<br><br>6番, マスカレードボール, -0.2, 好走した時の470〜474kgから478kgで、叩き2走目なのに+4kg。4歳の成長分もあるけん大きくは言えん。56→58kgは4歳馬みんな同じで、チーク着用も減点にはせん。G前で仕掛けて美Wの5F69.3と時計が地味な分だけ、小さくマイナスにしとる。<br><br>7番, ファイアンクランツ, +0.3, 456から480kgまで増えたのは4歳の成長で、今回は前走と同じ480kgで落ち着いとる。中3週の叩き2走目で、美Wの馬なり5F67.2・「ひと叩き良化示す」と上がってくる材料がそろとる。<br><br>8番, オンブズマン, 0.0, 斤量が60.5kgから58kgへ2.5kg減って、6週の間隔も悪くない。ただ東京芝の5F74.2は全馬で一番遅くて、仕上がりの裏付けが弱かけん、初めての来日の負担も含めて差し引きゼロにしとる。<br><br>9番, カランダガン, +0.3, 466kgのせん馬で、斤量は60.5kgから58kg。6週あけて東京芝で5F66.6・「気合乗り上々」と動けとるし、昨年も同じ臨戦過程で来日して勝っとるけん、遠征の負担は小さいと見てプラス。<br><br>10番, ミニーホーク, +0.1, 前走から4.5kg軽い56kgで、馬体重比11.8%は軽い。7月から5戦して凱旋門の2週後にも走っとる詰まった日程やけど、前走からは6週あいて東京芝の「好気配示す」も出とるけん、差し引きで小さくプラス。<br><br>11番, ヴェルテンベルク, -0.3, 叩き2走目で484kgと変わらず、天皇賞春2着の492kgより軽い。栗坂で一杯に追っても1F13.4と時計が出ず、「あまり変わり身無」で叩いた効果が見えんけん下げたままにしとる。<br><br>12番, テアオ, -0.4, 7か月の休み明けに南米からの長い輸送が重なっとる。チリダービー時の504kgから526kgへ+22kgで、太め残りの心配がある。東京芝66.1の「フットワーク軽快」は良かけど、仕上がりには疑問が残るけんマイナスのままにしとる。<br><br>13番, アーバンシック, +0.3, 3か月の休み明けでも522から516kg(-6)と絞れて、天皇賞秋5着時の514kgに近い。美Wの馬なりで5F66.2・1F11.7と好時計で、斤量も59kgから58kgに減るけん、休み明けを割り引いてもプラス。<br><br>14番, タガノデュード, +0.4, 496kgは近走で一番軽いけど、前走-10kgのあとの-2kgで、ほぼ前走の体を保っとる程度。2番は好走した体重を超えて増え続けとるのとは違う。ただ減る向きが続いとるのは少し割り引いて、出走馬で一頭だけ「↗・更に上昇」の分を残して+0.4にしとる。<br><br>15番, エキサイトバイオ, -0.6, 有馬以来11か月の休み明け。480kgと太くはないけど、栗坂で一杯に追って1F14.0は重く、評価も「久々で割引」。GIで走れる仕上がりには届いとらんと見て、はっきり下げたままにしとる。<br><br>16番, ダノンデサイル, +0.4, 天皇賞秋を勝った時と同じ516kgのままで、叩き2走目もこの間隔で順調。CWの馬なりで5F66.8・「高いレベルで安定」と出とって、勝った後の反動の気配が見えんけん上げる。<br><br>17番, ゴリアット, +0.3, オイロパ賞から2か月あいて余力があるし、斤量も60kgから58kgに減る。東京芝の5F65.4は外国馬で一番速くて「好気配示す」やけん、状態は良さそう。<br><br>18番, エシカルダイヤモン, -0.3, BCターフから4週で日本に来とって輸送が続き、斤量も57kgから58kgへ1kg増える。ただ日程の詰まり方は10番とそう変わらんし、調教の数字が無くて「気配今ひとつ」のコメントだけやけん、下げ幅を縮めたっちゃん。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.2, &quot;2&quot;: -0.2, &quot;3&quot;: 0.3, &quot;4&quot;: 0.3, &quot;5&quot;: 0.2, &quot;6&quot;: -0.2, &quot;7&quot;: 0.3, &quot;8&quot;: 0.0, &quot;9&quot;: 0.3, &quot;10&quot;: 0.1, &quot;11&quot;: -0.3, &quot;12&quot;: -0.4, &quot;13&quot;: 0.3, &quot;14&quot;: 0.4, &quot;15&quot;: -0.6, &quot;16&quot;: 0.4, &quot;17&quot;: 0.3, &quot;18&quot;: -0.3}, &quot;analysis_summary&quot;: &quot;批判者の指摘を受けて7頭のPを見直した。4番は510kgが勝った時の体重より軽いと認めて+0.5→+0.3。6番は4歳馬に共通する斤量増とチーク着用を減点から外し、叩き2走目の+4kgと地味な時計の分だけ残して-0.4→-0.2。5番は勝った時と同じ体重・同じ58kgで材料がそろとるけん-0.1→+0.2。3番は凱旋門から8週あいて体重も勝った時の水準まで戻り、CW65.0の好時計なので0.0→+0.3。18番は数字の無いコメントだけで大きく下げとったけん-0.5→-0.3。14番は体重が減り続けとる分を割り引いて+0.5→+0.4。8番は全馬で一番遅い5F74.2を評価に入れて+0.1→0.0。2番と10番はそのまま。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>血統</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、ジャパンカップの血統の補正、付けたけん見てね。良馬場の東京芝2400m（左回り）やけん、速い時計で長く脚を使えて、最後にもうひと伸びできる血統を上に取ったとよ。欧州の重い血、南米の血、道悪で強い血は下げとる。<br><br>1番, ヘデントール, -0.2, ルーラーシップ×ステイゴールドで長距離向きのスタミナ寄りやけん、速い時計の決着になると最後の切れがちょっと足りん。父産駒にはキセキみたいに東京2400で走れた例もあるけん、少し下げるだけにしとる。<br><br>2番, コスモキュランダ, -0.3, アルアインに米国ダート系の母父Southern Imageで、パワーと持続力で押すタイプっちゃん。中山なら合うとけど、東京の高速馬場で瞬発力勝負になると分が悪かよ。<br><br>3番, メイショウタバル, -0.5, ゴールドシップ産駒は時計のかかる馬場や道悪で浮上する血で、母父フレンチデピュティもパワー型やけん、東京の良馬場で速い時計になるのははっきり逆風。宝塚記念を重馬場で勝っとるのも、この適性の通りやね。<br><br>4番, クロワデュノール, +0.5, キタサンブラック産駒はイクイノックスも出しとって東京2400と相性が良かし、母父Cape CrossはSea The Starsの父で中長距離の底力もある配合っちゃん。ダービーを勝っとるのも血統どおりで、舞台にぴったり合っとる。<br><br>5番, シェイクユアハート, +0.3, ハーツクライ産駒はシュヴァルグランやスワーヴリチャードがジャパンCを勝っとる東京2400の得意血統で、6歳になって成長しきった時期とも噛み合っとる。ただ母父Sri Pekanは短距離寄りやけん、2000mからの距離延長を考えて控えめにしとる。<br><br>6番, マスカレードボール, +0.6, ドゥラメンテ×ディープインパクトで、東京の長い直線で末脚を伸ばす瞬発力と2400mをこなす持続力を両方持っとる配合っちゃん。母父ディープの切れは高速の東京で一番活きる要素で、このメンバーでは一番舞台に合っとる。<br><br>7番, ファイアンクランツ, +0.4, ドゥラメンテ×ハーツクライで、東京の2400〜2500mをこなせるスタミナと末脚の持続力がある配合。目黒記念の勝ちも血統どおりやけど、切れよりスタミナ寄りやけん+0.4にとどめとる。<br><br>8番, オンブズマン, -0.4, Night of Thunder（Dubawi系）は10ハロンまでのスピード型種牡馬で、2050mより長い距離を走ったことがない。母父Dansiliも欧州の重い芝向きの血で、日本の高速馬場での2400mは血統から見て不安が大きかよ。<br><br>9番, カランダガン, +0.3, 父GleneaglesはGalileo産駒やけど、母方にStorm Catのスピードを持っとって、欧州馬の中では日本の速い芝に対応できる血っちゃん。母父Sinndarのスタミナで2400mも守備範囲やし、日本で走った1戦を勝っとって、この適性も裏付けられとる。<br><br>10番, ミニーホーク, +0.1, Frankel産駒はソウルスターリングやモズアスコットが日本で走っとって、欧州の種牡馬の中では日本の芝に合いやすい方やけん、ほんの少しだけ上げとる。ただ母父Dansiliは重い芝向きで、2400mの高速決着への上積みは小さかね。<br><br>11番, ヴェルテンベルク, 0.0, キタサンブラック×フレンチデピュティで、東京の芝に合う父とパワー型の母父が打ち消し合っとる。実績もステイヤー寄りやけん、血統で上げも下げもせん。<br><br>12番, テアオ, -0.3, 父Ya Primoはチリの種牡馬で日本の芝での実績が分からんし、ダートのG1も勝っとる芝ダート兼用の南米血統っちゃん。母父Seeking the DiaのStorm Cat系のスピードは少しプラスやけど、日本の高速芝に合うかは割り引いとる。<br><br>13番, アーバンシック, +0.3, 父スワーヴリチャードは自身がジャパンCを勝っとって、東京の左回り2400mは父の得意な舞台そのものっちゃん。母父ハービンジャーは高速決着でやや重いけど、菊花賞を勝つスタミナもあるけん、ちょっとプラス。<br><br>14番, タガノデュード, +0.1, 父ヤマカツエース（キングカメハメハ系）は2000m前後が守備範囲やけど、母父ハーツクライから東京での末脚の持続力と距離の融通を受け継いどる。プラスはわずかやね。<br><br>15番, エキサイトバイオ, +0.4, レイデオロはダービー馬、母父ゼンノロブロイはジャパンC勝ち馬で、東京2400のG1勝ち馬を父と母父に重ねた配合っちゃん。菊花賞3着の持続力もあって、舞台への血統の後押しははっきりしとる。<br><br>16番, ダノンデサイル, +0.5, 父エピファネイアは自身がジャパンCを勝っとって、産駒にもエフフォーリアがおる東京の中長距離の血。母父Congrats（A.P. Indy系）の力強さも加わって、ダービーを勝った東京2400への適性は血統どおりたい。<br><br>17番, ゴリアット, -0.5, Adlerflug（In the Wings系）のドイツ産の重いスタミナ血統で、日本の高速馬場では切れ負けしやすい典型っちゃん。母父Shamardalのスピードで少し補えるけど、はっきり不利と見とる。<br><br>18番, エシカルダイヤモン, -0.4, 父Awtaad（Cape Cross系）はマイラー種牡馬で、母父Areionはドイツ血統。この組み合わせで日本の高速の2400mに合う要素は乏しかけん、下げとる。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.2, &quot;2&quot;: -0.3, &quot;3&quot;: -0.5, &quot;4&quot;: 0.5, &quot;5&quot;: 0.3, &quot;6&quot;: 0.6, &quot;7&quot;: 0.4, &quot;8&quot;: -0.4, &quot;9&quot;: 0.3, &quot;10&quot;: 0.1, &quot;11&quot;: 0.0, &quot;12&quot;: -0.3, &quot;13&quot;: 0.3, &quot;14&quot;: 0.1, &quot;15&quot;: 0.4, &quot;16&quot;: 0.5, &quot;17&quot;: -0.5, &quot;18&quot;: -0.4}, &quot;analysis_summary&quot;: &quot;良馬場の東京芝2400mで、高速決着の瞬発力と持続力が問われる舞台。ドゥラメンテ×ディープのマスカレードボールが最も合い、東京2400のG1勝ち馬を父に持つクロワデュノール（キタサン）、ダノンデサイル（エピファネイア）、エキサイトバイオ（レイデオロ×ロブロイ）が続く。ハーツクライの血を持つ5・7番、スワーヴリチャード産駒の13番も上げた。欧州馬では母方にStorm Catのスピードを持つカランダガンを除き、ドイツの重い血のゴリアット、マイラー血統のオンブズマンとエシカルダイヤモンを下げ、南米血統のテアオも割り引いた。道悪向きのゴールドシップ産駒メイショウタバルは、良馬場の高速決着が逆風。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①9番カランダガンは自分で『日本の1戦（＝東京2400のジャパンC）で適性が裏付けられとる』と書いとるのに+0.3で、推測だけの15番エキサイトバイオや7番ファイアンクランツ（+0.4）より低い。上に置くのが筋ではないか。②3番メイショウタバルは父ゴールドシップ（ステイゴールド系）を重馬場向きとして-0.5にしとるが、1番ヘデントールは母父がステイゴールドそのものなのに触れずに-0.2。同じ血の扱いが逆になっとらんか。③3番メイショウタバルは良馬場の大阪杯で1:57.7・0.1秒差の2着、東京の天皇賞秋も6着で、『速い時計ははっきり逆風』と言い切れるか。17番ゴリアットと同じ-0.5は下げすぎではないか。④Cape Crossを4番クロワデュノールでは中長距離の底力として上げ、18番エシカルダイヤモン（父Awtaad）ではマイラーとして下げとる。18番は近4走すべて2400m前後で2着・1着もあり、読みと実際の走りが食い違っていないか。⑤Storm Cat系を9番では上げる決め手、12番テアオではプラスとしとるのに、17番ゴリアットの母父Shamardal（同じ系統）はほぼ効かせとらん。⑥17番ゴリアットは日本で1戦走っとる（通算1戦0勝）が、その中身を見ずに『切れ負けの典型』と断じとらんか。⑦13番アーバンシックは東京の天皇賞秋で上がり32.2を出しとってハービンジャー由来の重さの心配は和らいどるのに、東京を走ったことのない15番エキサイトバイオより下でよいか。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>指摘を一つずつ見直したけん、結果をまとめるね。<br><br>**採ったもの**<br>- **①** カランダガンは東京2400のジャパンCを勝っとる。血統から推した高速芝への対応が実際の走りで確かめられとるけん、推測だけの馬より上に置くのが筋やね。<br>- **②③** メイショウタバルは良馬場の大阪杯で1:57.7、0.1秒差の2着。「速い時計ははっきり逆風」は言い過ぎやった。ヘデントールも母父がステイゴールドやけん、同じ血の扱いを揃えて2頭の差を縮めたっちゃん。<br>- **④** エシカルダイヤモンは2400mで1着と2着がある。父Awtaadのマイラー像だけで距離を下げるのは、実際の走りと食い違っとった。<br>- **⑤⑥** ゴリアットの母父ShamardalはStorm Cat系で、これを無視しとった。ただ日本での1戦は掲示板外やけん、不利の見立ては残して少しだけ戻した。<br>- **⑦** アーバンシックは東京で上がり32.2を出しとって、母父ハービンジャー由来の重さの心配は薄れる。逆にエキサイトバイオは東京を走ったことがなく、配合からの推測だけやけん一段下げて、2頭の順序を入れ替えたっちゃん。<br><br>1番, ヘデントール, -0.3, ルーラーシップ×ステイゴールドで3200〜3400mに良績が寄るスタミナ型やけん、2400mの速い決着では最後の切れが足りん。母父ステイゴールドの重さもメイショウタバルと同じ目線で見て、少し下げ幅を足したとよ。<br><br>2番, コスモキュランダ, -0.3, アルアインに米国ダート系の母父Southern Imageで、パワーと持続力で押すタイプっちゃん。中山なら合うとけど、東京の高速馬場で瞬発力勝負になると分が悪かよ。<br><br>3番, メイショウタバル, -0.3, ゴールドシップ×フレンチデピュティは時計のかかる馬場で浮上する血で、東京の高速決着は向かん方向。ただ良馬場の大阪杯で1:57.7の2着があるけん、「はっきり逆風」までは言わんごとして下げ幅を縮めたっちゃん。<br><br>4番, クロワデュノール, +0.5, キタサンブラック産駒は東京2400と相性が良かし、母父Cape Crossは中長距離の底力を足す配合っちゃん。ダービーを勝っとるのも血統どおりで、舞台にぴったり合っとる。<br><br>5番, シェイクユアハート, +0.3, ハーツクライ産駒は東京2400の得意血統で、6歳の成長しきった時期とも噛み合っとる。ただ母父Sri Pekanは短距離寄りやけん、2000mからの延長を考えて控えめにしとる。<br><br>6番, マスカレードボール, +0.6, ドゥラメンテ×ディープインパクトで、東京の長い直線で活きる瞬発力と2400mの持続力を両方持っとる配合っちゃん。昨年のジャパンCで上がり33.4の2着と、血統の向きが実際に出とる。<br><br>7番, ファイアンクランツ, +0.4, ドゥラメンテ×ハーツクライで、東京の2400〜2500mをこなすスタミナと末脚の持続力がある配合。東京2500mで上がり33秒台を続けとって血統どおりやけど、切れよりスタミナ寄りやけん+0.4にとどめとる。<br><br>8番, オンブズマン, -0.4, Night of ThunderはDubawi系の10ハロン型種牡馬で、本馬も2050mより長い距離を走ったことがない。母父Dansiliも欧州の重い芝向きで、日本の高速馬場での2400mは不安が大きかよ。<br><br>9番, カランダガン, +0.5, 父Gleneaglesは母方のStorm Catのスピードで日本の速い芝に対応できるGalileo系で、母父Sinndarのスタミナで2400mも守備範囲っちゃん。東京2400のジャパンCを勝って適性が実証されとるけん、推測だけの馬より上に置き直したとよ。<br><br>10番, ミニーホーク, +0.1, Frankel産駒は欧州の種牡馬の中では日本の芝に合いやすい方やけん、ほんの少しだけ上げとる。ただ母父Dansiliは重い芝向きで、2400mの高速決着への上積みは小さかね。<br><br>11番, ヴェルテンベルク, 0.0, キタサンブラック×フレンチデピュティで、東京の芝に合う父とパワー型の母父が打ち消し合っとる。実績もステイヤー寄りやけん、血統で上げも下げもせん。<br><br>12番, テアオ, -0.3, 父Ya Primoはチリの種牡馬で日本の芝での実績が分からんし、ダートのG1も勝っとる芝ダート兼用の南米血統っちゃん。母父Seeking the DiaのStorm Cat系のスピードは少しプラスやけど、日本の高速芝に合うかは割り引いとる。<br><br>13番, アーバンシック, +0.4, 父スワーヴリチャードは自身がジャパンCを勝っとって、東京の左回り2400mは父の得意な舞台そのものっちゃん。母父ハービンジャーの重さが心配やったけど、東京の天皇賞秋で上がり32.2を出しとるけん、その心配は小さかと見直したとよ。<br><br>14番, タガノデュード, +0.1, 父ヤマカツエースは2000m前後が守備範囲やけど、母父ハーツクライから東京での末脚の持続力と距離の融通を受け継いどる。プラスはわずかやね。<br><br>15番, エキサイトバイオ, +0.3, レイデオロ×ゼンノロブロイで、東京2400のG1勝ち馬を父と母父に重ねた配合っちゃん。ただ東京を走ったことがなく、高速決着への適性は配合からの推測にとどまるけん、一段下げたとよ。<br><br>16番, ダノンデサイル, +0.5, 父エピファネイアは自身がジャパンCを勝っとって、東京の中長距離に強い血。母父Congratsの力強さも加わって、ダービー勝ちと昨年のジャパンC3着は血統どおりたい。<br><br>17番, ゴリアット, -0.4, Adlerflug（In the Wings系）はドイツの重いスタミナ血統で、日本の高速馬場では切れ負けしやすい。母父ShamardalがStorm Cat系のスピードを補う分は少し戻したけど、日本での1戦は掲示板外やけん、不利の見立ては残しとる。<br><br>18番, エシカルダイヤモン, -0.2, 父Awtaadはマイラー種牡馬やけど、本馬は2400mで1着と2着があって、距離の不安は実際の走りで薄れとる。それでも母父Areionのドイツ血統を含めて日本の高速芝に合う要素は乏しかけん、わずかに下げるだけにしたっちゃん。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.3, &quot;2&quot;: -0.3, &quot;3&quot;: -0.3, &quot;4&quot;: 0.5, &quot;5&quot;: 0.3, &quot;6&quot;: 0.6, &quot;7&quot;: 0.4, &quot;8&quot;: -0.4, &quot;9&quot;: 0.5, &quot;10&quot;: 0.1, &quot;11&quot;: 0.0, &quot;12&quot;: -0.3, &quot;13&quot;: 0.4, &quot;14&quot;: 0.1, &quot;15&quot;: 0.3, &quot;16&quot;: 0.5, &quot;17&quot;: -0.4, &quot;18&quot;: -0.2}, &quot;analysis_summary&quot;: &quot;批判を受けて次を見直した。9番カランダガンは東京2400のジャパンC勝ちで高速芝への適性が実証されとるけん+0.5に上げた。3番メイショウタバルは良馬場の大阪杯1:57.7・2着があるけん-0.3に緩め、母父ステイゴールドの1番ヘデントールも同じ目線で-0.3に揃えた。18番エシカルダイヤモンは父マイラーでも2400mで連対しとるけん-0.2に緩めた。17番ゴリアットは母父ShamardalのStorm Cat系スピードを認めて-0.4にした。13番アーバンシックは東京で上がり32.2を出しとってハービンジャーの重さの心配が薄れるけん+0.4に上げ、東京未経験で推測だけの15番エキサイトバイオは+0.3に下げて順序を入れ替えた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>陣営</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>陣営派の補正やけん、騎手の格・東京2400mでの実績・厩舎の力・継続騎乗かどうかだけで P を付けとるよ。<br><br>1番, ヘデントール, +0.4, 前走の吉田隼人からT.マーカンドに替わるのは鞍上強化で、陣営の勝負気配が見える。木村哲也厩舎は東京2400mのGIで結果を出してきた一流の厩舎っちゃん。<br><br>2番, コスモキュランダ, -0.3, 丹内祐次は2戦続けての騎乗で手の内は分かっとるけど、外国人のトップ騎手がそろう中では鞍上の格で見劣りする。加藤士津八厩舎も大舞台での実績はまだ足りんけん、少し割り引く。<br><br>3番, メイショウタバル, +0.4, 武豊がずっと乗り続けとって、GIを勝たせた手の内がある。ジャパンCを勝ったことのある名手が継続して乗るのは信頼できる材料。<br><br>4番, クロワデュノール, +0.4, C.デムーロは2戦続けての騎乗で、前走で癖をつかんだ上での再騎乗になる。斉藤崇史厩舎はGIで常に勝ち負けしとる一流の厩舎で、仕上げも信頼できる。<br><br>5番, シェイクユアハート, -0.2, 古川吉洋は長く乗り続けとって手の内を知り尽くしとるけど、東京GIでのトップ騎手との勝負となると鞍上の格で劣る。宮徹厩舎もこの舞台の実績は薄めになっとる。<br><br>6番, マスカレードボール, +0.8, C.ルメールが乗り続けとって、昨年のジャパンCでもこの馬で2着。ルメールは東京2400mのGIで最も勝っとる騎手で、手塚貴久厩舎とのコンビは陣営の評価として抜けとる。<br><br>7番, ファイアンクランツ, +0.5, 前走の岩田望来からJ.モレイラに替わるのは明らかな勝負の乗り替わり。堀宣行厩舎は東京の大レースで仕上げてくる名門で、陣営の本気度が高い。<br><br>8番, オンブズマン, +0.4, W.ビュイックが乗り続けて欧州のGIを連勝しとるコンビで、日本での騎乗経験も豊富。ゴドルフィンの一流陣営やけど、日本へ遠征してくるのは初めてやけん、上げるのは中くらいにとどめた。<br><br>9番, カランダガン, +0.6, M.バルザローナは主戦の騎手で、昨年のジャパンCを勝ったときと同じ鞍上に戻る。東京2400mを勝たせた経験を持つ陣営がそのまま来るのは、遠征馬の中でいちばん心強い。<br><br>10番, ミニーホーク, +0.4, R.ムーアは前走のGIを勝たせた鞍上で、日本の競馬にも精通しとる名手。A.オブライエン厩舎は世界最高峰やけど、ジャパンCでの実績はまだ無いけん、上げるのは中くらいにとどめた。<br><br>11番, ヴェルテンベルク, 0.0, 横山典弘への乗り替わりは、ベテランの一発の怖さと継続騎乗でない不利が打ち消し合っとる。宮本博厩舎もこの舞台で格を見込めるほどの実績は無いけん、陣営の面では中立。<br><br>12番, テアオ, -0.5, 南米の陣営で、日本への遠征経験も東京の芝の経験も無い。L.トーレスも日本では未知数で、陣営の後押しは期待しにくい。<br><br>13番, アーバンシック, +0.2, 前走の三浦皇成から、昨年の天皇賞（秋）で上がり32.2を引き出したA.プーシャンに戻るのは小幅な鞍上強化。武井亮厩舎はGIを勝たせた実績もあって、わずかに上げる。<br><br>14番, タガノデュード, +0.1, M.デムーロは2戦続けての騎乗で、前走の天皇賞（秋）で4着まで持ってきた手の内がある。東京GIで勝った経験のある騎手が継続するのはわずかなプラス。<br><br>15番, エキサイトバイオ, -0.3, 荻野極が乗り続けとって手の内は分かっとるけど、GI級の舞台では鞍上の格で劣る。今野貞一厩舎は11か月ぶりの休み明けで、仕上げ切れたかどうかの裏付けが乏しい。<br><br>16番, ダノンデサイル, +0.5, 戸崎圭太は東京を得意とするリーディング級の騎手で、乗り続けて前走の天皇賞（秋）を勝たせとる。昨年のジャパンCでも3着で、手の内を知り尽くした安田翔伍厩舎とのコンビは信頼できる。<br><br>17番, ゴリアット, +0.3, C.スミヨンが乗り続けとって、ジャパンCを知っとる経験豊富な名手。欧州のGIで結果を出しとる陣営やけん、少し上げる。<br><br>18番, エシカルダイヤモン, -0.2, 坂井瑠星への乗り替わりは初めて組むコンビで、手の内を知らん。陣営も日本への遠征経験が無く、後押しはしにくい。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.4, &quot;2&quot;: -0.3, &quot;3&quot;: 0.4, &quot;4&quot;: 0.4, &quot;5&quot;: -0.2, &quot;6&quot;: 0.8, &quot;7&quot;: 0.5, &quot;8&quot;: 0.4, &quot;9&quot;: 0.6, &quot;10&quot;: 0.4, &quot;11&quot;: 0.0, &quot;12&quot;: -0.5, &quot;13&quot;: 0.2, &quot;14&quot;: 0.1, &quot;15&quot;: -0.3, &quot;16&quot;: 0.5, &quot;17&quot;: 0.3, &quot;18&quot;: -0.2}, &quot;analysis_summary&quot;: &quot;東京2400mのGIで抜けた実績を持つC.ルメールが乗り続けるマスカレードボールを最上位に置いた。次に、昨年のジャパンCを勝ったときの鞍上に戻るカランダガン、モレイラへの勝負の乗り替わりで堀厩舎のファイアンクランツ、戸崎が乗り続けるダノンデサイルを上げた。マーカンドに替わるヘデントール、武豊が乗り続けるメイショウタバル、C.デムーロ2戦目のクロワデュノールも上げた。南米の陣営で日本の経験が無いテアオ、鞍上の格で劣るコスモキュランダとエキサイトバイオは割り引いた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①同じ宮徹厩舎なのに5番シェイクユアハートは厩舎を理由に減点、14番タガノデュードは触れずに+0.1。主戦の古川吉洋が5番を選んだことと14番の調教↗も陣営の材料として見直してはどうか。②去年のジャパンCで勝った9番カランダガン＋バルザローナ(+0.6)より、2着だった6番マスカレードボール＋ルメール(+0.8)が上なのは説明が足りないのでは。6番は近2走7着・11着で、継続騎乗が結果に出ていない。継続騎乗で天皇賞(秋)を勝った16番ダノンデサイル(+0.5)との差0.3も根拠が薄い。③初コンビの扱いが揃っていない。1番ヘデントールのマーカンドは加点、18番エシカルダイヤモンの坂井瑠星は減点。1番はルメールが抜けたあとの代役で、勝負気配とは読みにくい。7番ファイアンクランツのモレイラは前回乗ってセントライト記念12着なので、+0.5は高くないか。4番クロワデュノールは、GIを2勝させた北村友一が外れたことに触れず、C.デムーロの1戦だけで3番メイショウタバル(武豊がずっと継続)と同じ+0.4になっている。④17番ゴリアットは去年ジャパンCに来ていて陣営に日本への遠征経験があるのに、初遠征の8番オンブズマンより低い。12番テアオはGIを2勝させたトーレスが継続騎乗なのに一言も触れず、初コンビの18番より低い。8番・10番の厩舎の話は出馬表に載っていない。⑤15番エキサイトバイオは11か月ぶりで調教も割引なのに、2番コスモキュランダと同じ-0.3でよいか。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ヘデントール, +0.2, 吉田隼人からT.マーカンドへの乗り替わりは鞍上強化やけど、ルメールが抜けたあとの代役で初めて組むコンビやけん、勝負気配とまでは言えんっちゃん。木村哲也厩舎は大舞台で結果を出しとるけん、プラスは小さく残すね。<br><br>2番, コスモキュランダ, -0.3, 横山武史から丹内祐次に替わって今回が2戦目で、有馬記念2着の頃の鞍上より格は落ちとる。加藤士津八厩舎もGIでの裏付けがまだ薄いけん、少し割り引くね。<br><br>3番, メイショウタバル, +0.4, 武豊がずっと乗り続けとって、宝塚記念を2回勝たせた手の内がある。ジャパンCを勝ったことのある名手が継続して乗るのは信頼できる材料になっとるよ。<br><br>4番, クロワデュノール, +0.2, GIを3勝させてジャパンCでも4着に持ってきた北村友一が外れて、C.デムーロは前走5着の1戦しか乗っとらん。斉藤崇史厩舎は一流やけど、手の内の面では武豊が継続する3番より下に置くね。<br><br>5番, シェイクユアハート, -0.1, 古川吉洋が長く乗り続けて札幌記念・金鯱賞を勝たせとって、14番やなくてこっちを選んで乗っとる。東京GIでトップ騎手と比べると鞍上の格はやや劣るけん、わずかなマイナスにとどめるね。<br><br>6番, マスカレードボール, +0.6, C.ルメールが乗り続けとって、昨年の天皇賞（秋）1着、ジャパンC2着のコンビ。ただ近2走は継続騎乗でも7着・11着やけん、昨年のジャパンCを勝った9番の陣営よりは下に置いたっちゃん。<br><br>7番, ファイアンクランツ, +0.3, 岩田望来からJ.モレイラへの乗り替わりは鞍上強化で、堀宣行厩舎も東京の大レースで仕上げてくる名門。ただモレイラと組んだ前回はセントライト記念12着やけん、プラスは控えめにするね。<br><br>8番, オンブズマン, +0.3, W.ビュイックが乗り続けて欧州のGIを2勝しとるコンビで、ビュイックは日本での騎乗経験も豊富。陣営は今回が初めての日本遠征で、厩舎の情報も出馬表に無いけん、中くらいより少し下にとどめるね。<br><br>9番, カランダガン, +0.7, 前走のスミヨンから、昨年ジャパンCを勝たせた主戦のM.バルザローナに戻る。この舞台をこの馬で勝った鞍上と陣営がそのまま来るのは、陣営の面ではいちばん心強い材料っちゃん。<br><br>10番, ミニーホーク, +0.3, R.ムーアは前走のGIを勝たせた鞍上で、日本の競馬もよう知っとる名手。陣営は日本で走った経験が無くて厩舎の情報も出馬表に無いけん、中くらいより少し下にとどめるね。<br><br>11番, ヴェルテンベルク, 0.0, 横山典弘への乗り替わりは、ベテランの一発の怖さと継続騎乗でない不利が打ち消し合っとる。宮本博厩舎もこの舞台で上げられるほどの実績は無いけん、陣営の面では中立にするね。<br><br>12番, テアオ, -0.2, L.トーレスはGIを2勝させた継続騎乗で手の内は分かっとる。ただ騎手も陣営も日本と東京の芝での経験が無いけん、マイナスは小さめに残すね。<br><br>13番, アーバンシック, +0.2, 三浦皇成から、昨年の天皇賞（秋）で上がり32.2を引き出したA.プーシャンに戻るのは小幅な鞍上強化。武井亮厩舎もGIを勝たせた実績があるけん、わずかに上げるね。<br><br>14番, タガノデュード, +0.1, M.デムーロは2戦続けての騎乗で、前走の天皇賞（秋）で4着まで持ってきた手の内がある。宮徹厩舎は5番と同じやけん厩舎の面では差を付けんで、東京GIを勝ったことのある騎手が継続する分だけわずかにプラスにするね。<br><br>15番, エキサイトバイオ, -0.4, 荻野極が乗り続けとって手の内は分かっとるけど、GIの舞台では鞍上の格が劣る。今野貞一厩舎が11か月ぶりの休み明けを仕上げ切れるかの裏付けも無いけん、2番より一段下げるね。<br><br>16番, ダノンデサイル, +0.6, 戸崎圭太は東京を得意とするリーディング級の騎手で、乗り続けて前走の天皇賞（秋）を勝たせ、昨年のジャパンCでも3着。継続騎乗がそのまま結果に出とる安田翔伍厩舎とのコンビやけん、6番と同じところまで上げるね。<br><br>17番, ゴリアット, +0.4, C.スミヨンが乗り続けとるコンビで、陣営は昨年ジャパンCに来とって日本への遠征経験がある。初めて遠征してくる8番・10番より一段上に置くね。<br><br>18番, エシカルダイヤモン, -0.2, 坂井瑠星は東京をよう知っとるけど初めて組むコンビで、手の内はまだ分からん。陣営も日本への遠征経験が無いけん、後押しは期待しにくいっちゃん。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.2, &quot;2&quot;: -0.3, &quot;3&quot;: 0.4, &quot;4&quot;: 0.2, &quot;5&quot;: -0.1, &quot;6&quot;: 0.6, &quot;7&quot;: 0.3, &quot;8&quot;: 0.3, &quot;9&quot;: 0.7, &quot;10&quot;: 0.3, &quot;11&quot;: 0.0, &quot;12&quot;: -0.2, &quot;13&quot;: 0.2, &quot;14&quot;: 0.1, &quot;15&quot;: -0.4, &quot;16&quot;: 0.6, &quot;17&quot;: 0.4, &quot;18&quot;: -0.2}, &quot;analysis_summary&quot;: &quot;批判を受け入れたところ: 5番と14番は同じ宮徹厩舎やけん、5番だけ厩舎を理由に下げとったのをやめた（-0.2→-0.1）。9番は昨年ジャパンCを勝った主戦に戻るけん、6番より上にした（9番+0.7、6番+0.8→+0.6）。16番は継続騎乗で天皇賞（秋）を勝っとるけん+0.6に上げた。1番はルメールの代役で初めて組むコンビやけん+0.2、7番はモレイラと組んだ前回が12着やけん+0.3、4番は北村友一が外れたけん+0.2に下げた。8番・10番は出馬表に無い厩舎の話を消して+0.3にした。17番は陣営に日本への遠征経験があるけん+0.4、12番はトーレスの継続騎乗を評価して-0.2、15番は休み明けを仕上げ切れるかの裏付けが無いけん-0.4。受け入れんかったところ: 14番の調教↗は体調派の材料やけん、陣営の点には入れとらん。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>全体批判・純粋予想</summary>
+<p style="margin:4px 0;"><b>全体批判・裁定(critic_gousei):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、ジャパンCの合成スコアを見てみたっちゃん。上位3頭（16・9・4）はほぼ納得なんやけど、4〜5番手の2頭は過大評価になっとるとよ。<br><br>**合成への疑問**<br>- **6番マスカレードボールの16.9は高すぎ。** 昨年のJC2着（指数99.1）の印象に引っ張られとる感じがするっちゃん。今年はキングジョージ7着（2.4秒差）、天皇賞(秋)11着（1.1秒差）と2走続けて崩れとるし、追い切りでも左チークを着けてきとる。上積みの材料が見当たらんとよ。<br>- **3番メイショウタバルの15.2も高い。** 宝塚記念は重馬場の阪神での逃げ切りやった。良馬場の東京で上がり勝負になると、天皇賞(秋)6着・有馬記念13着の負け方を見る限り分が悪いっちゃん。凱旋門賞14着から中7週の遠征帰りも割り引いとる。<br>- **16番と9番の差（0.5）はほぼ横並びでよか。** 1位は動かさんけど、9番カランダガンを「外国馬だから」と割り引く理由は無いとよ。昨年このレースを勝っとるし、今年もG1で1-2-2着と堅実やけん。<br>- **6位以下では8番オンブズマンが要注意。** 英チャンピオンSで9番カランダガンに0.6秒差をつけて完勝しとる。ただ2400mは未経験で日本も初めてやけん、上位5頭には入れずに次点にとどめるね。<br><br>16番, ダノンデサイル, 25%, 天皇賞(秋)を上がり32.9の差し切りで指数94.5、今が一番ええ状態やし昨年のJCも3着（指数95.2）で距離も問題なか。8枠16番の外枠は少しマイナスやけど、2400mなら致命傷にならんけん◎はこの馬にするね。<br><br>9番, カランダガン, 24%, 昨年のJC勝ち馬で日本の速い馬場はもう証明済み、今年もサンクルー大賞1着・キングジョージ2着・英チャンピオンS2着と崩れとらん。合成とほぼ同じ評価で、1位との差は紙一重っちゃん。<br><br>4番, クロワデュノール, 22%, 大阪杯・天皇賞(春)を勝って宝塚記念2着、ダービー馬で東京2400mは得意な舞台やし、天皇賞(秋)5着は休み明けの叩きとして上々とよ。昨年JC4着は56kgやったけん、58kgの今年は少し割り引いて3番手。<br><br>6番, マスカレードボール, 14%, 昨年JC2着（指数99.1）の地力は認めるけど、今年の後半はキングジョージ7着・天皇賞(秋)11着と下降線になっとる。ルメール騎手と舞台適性の分だけ残すけど、合成の16.9からは下げるね。<br><br>3番, メイショウタバル, 10%, 宝塚記念の勝ちは重馬場の阪神での逃げ切りで、良馬場の東京で18頭立ての上がり勝負は向かんし、凱旋門賞14着からの遠征帰りもあるとよ。逃げて粘り込む可能性だけ見て、合成の15.2から大きく下げたっちゃん。<br><br>```json<br>{&quot;score&quot;: {&quot;16&quot;: 25, &quot;9&quot;: 24, &quot;4&quot;: 22, &quot;6&quot;: 14, &quot;3&quot;: 10}, &quot;analysis_summary&quot;: &quot;上位3頭（16番ダノンデサイル・9番カランダガン・4番クロワデュノール）は合成どおり妥当で、天皇賞(秋)を勝って状態が一番の16番を◎、昨年JC勝ちの9番を僅差の○、ダービー馬で東京2400m巧者の4番を▲とした。疑問は4・5番手で、6番マスカレードボールは昨年JC2着の印象に引っ張られており、キングジョージ7着・天皇賞(秋)11着の下降線を考えて16.9→14に下げた。3番メイショウタバルは重馬場の宝塚記念を逃げ切った馬で、良馬場の東京の上がり勝負と凱旋門賞帰りが不安なため15.2→10に下げた。6位以下では英チャンピオンSで9番を破った8番オンブズマンが次点だが、2400m未経験・初来日のため上位5頭には入れなかった。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>純粋予想(pure):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、ジャパンカップの全馬評価、出すね。<br><br>16番, ダノンデサイル, 20%, 4週前の天皇賞(秋)を14-16-16の後方から上がり32.9で突き抜け、スピード指数94.5の完勝。昨年のジャパンCも3着(指数95.2)で東京2400mの適性は証明済みやけん、8枠でも能力上位で中心視しとる。<br><br>9番, カランダガン, 17%, 昨年のジャパンC勝ち馬で、今年もサンクルー大賞1着、キングジョージ2着(0.2差)、英チャンピオンS2着とトップ級の安定感。東京芝で既に勝っとる点が外国馬の中では抜けた強み。<br><br>4番, クロワデュノール, 14%, 大阪杯・天皇賞(春)とGI連勝、宝塚記念も0.1差2着と今年の実績は最上位級。秋天5着(0.7差)はひと叩きの範囲で、昨年ジャパンC4着(指数95.0)の舞台に2番の好枠と強め追いの反応良化で巻き返し十分。<br><br>8番, オンブズマン, 10%, 英チャンピオンSで9番カランダガンを0.6秒突き放し、プリンスオブウェールズSも勝った欧州中距離の王者格。ただ近走は全部2000m前後で、2400mと日本の高速馬場が初めてな分だけ割り引いとる。<br><br>6番, マスカレードボール, 8%, 昨年のジャパンCで0.0差2着・指数99.1と舞台適性は出走馬随一。ただキングジョージ7着、秋天11着(1.1差)と下降線で、チーク着用の変化も含めて復調待ちの評価。<br><br>3番, メイショウタバル, 6%, 宝塚記念勝ち・大阪杯2着と今年の先行力は一級品。ただ凱旋門賞14着からの立て直しで、良馬場の東京2400mでは前に行って押し切るのが簡単やないけん一枚下げた。<br><br>17番, ゴリアット, 4%, キングジョージ勝ちの実績馬で、今年もオイロパ賞を逃げ切り。2400m戦の安定感はあるけど、キングジョージ5着(1.8差)を見ると一線級相手では少し足りず、8枠も不利。<br><br>5番, シェイクユアハート, 4%, 札幌記念・金鯱賞を勝ち、秋天も上がり34.0で0.8差6着。2000mでの好走が中心で、2400mのGIで頭まではもう一押しほしい。<br><br>14番, タガノデュード, 3%, 秋天で最後方から上がり33.3の4着(0.7差)と末脚は通用し、調教も更に上昇の↗。ただ勝ち切るには位置取りが後ろすぎる。<br><br>10番, ミニーホーク, 3%, 英チャンピオンF&amp;Mを逃げ切った牝馬で56kgの斤量恩恵あり。凱旋門賞10着、キングジョージ8着と牡馬一線級相手では詰め切れとらん。<br><br>7番, ファイアンクランツ, 3%, 東京2500mの目黒記念勝ちで舞台は合うし、モレイラ騎手への乗り替わりと叩き良化もプラス。ただ前走アルゼンチン共和国杯8着でGI勝ち負けには地力不足。<br><br>1番, ヘデントール, 2.5%, 天皇賞(春)勝ちの長距離馬で、京都大賞典5着も上がり34.2と脚は使えとる。2400mの瞬発力勝負ではスピード面で見劣り、最内枠を活かせても上位までが精一杯。<br><br>13番, アーバンシック, 1.5%, 菊花賞馬で調教は力強い脚捌き。ただ今年は金鯱賞14着、新潟記念5着と精彩を欠いとる。<br><br>2番, コスモキュランダ, 1.5%, 有馬記念2着の実績はあるけど、オールカマー11着、秋天9着と近走は下降気味で、上がり勝負の東京では分が悪い。<br><br>11番, ヴェルテンベルク, 1%, 天皇賞(春)2着の長距離型で、京都大賞典7着。調教もあまり変わり身無しで、2400mでは厳しい。<br><br>15番, エキサイトバイオ, 1%, 菊花賞3着の地力はあるけど11か月ぶりの休み明けで、調教でも久々で割引の評価。<br><br>18番, エシカルダイヤモン, 1%, 欧米の2400mでGIII勝ち・GII2着止まりで、BCターフも9着。気配今ひとつで8枠大外も厳しい。<br><br>12番, テアオ, 0.5%, 南米のGI3勝馬やけど相手関係の比較が難しく、日本の高速馬場への対応も未知数で最下位評価。<br><br>```json<br>{&quot;score&quot;: {&quot;16&quot;: 20, &quot;9&quot;: 17, &quot;4&quot;: 14, &quot;8&quot;: 10, &quot;6&quot;: 8, &quot;3&quot;: 6, &quot;17&quot;: 4, &quot;5&quot;: 4, &quot;14&quot;: 3, &quot;10&quot;: 3, &quot;7&quot;: 3, &quot;1&quot;: 2.5, &quot;13&quot;: 1.5, &quot;2&quot;: 1.5, &quot;11&quot;: 1, &quot;15&quot;: 1, &quot;18&quot;: 1, &quot;12&quot;: 0.5}, &quot;analysis_summary&quot;: &quot;秋天を後方一気で完勝し昨年JC3着の16番ダノンデサイルが中心。昨年JC覇者で欧州GIでも安定の9番カランダガン、今年GI2勝で好枠の4番クロワデュノールが続く。英チャンピオンS勝ちの8番オンブズマンは2400m初挑戦が課題、昨年JC2着の6番マスカレードボールは近走の下降で割引。宝塚記念馬の3番メイショウタバルは凱旋門賞からの立て直しと良馬場東京で一枚下げた。以下は実績・近走内容・距離適性から大きく離れる。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header final"><span>期待値分析 — CC推定勝率 vs 市場オッズ（単勝）</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>順位</th><th>馬番</th><th>馬名</th><th>CC推定勝率</th><th>単勝オッズ</th><th>人気</th><th>期待値</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>16</td><td class="left horse-name">ダノンデサイル</td><td>12.6%</td><td>4.8</td><td>2</td><td class="ev-low">0.60</td></tr><tr><td>2</td><td>9</td><td class="left horse-name">カランダガン</td><td>12.3%</td><td>4.9</td><td>3</td><td class="ev-low">0.60</td></tr><tr><td>3</td><td>4</td><td class="left horse-name">クロワデュノール</td><td>11.3%</td><td>6.0</td><td>5</td><td class="ev-low">0.68</td></tr><tr><td>4</td><td>6</td><td class="left horse-name">マスカレードボール</td><td>8.3%</td><td>5.8</td><td>4</td><td class="ev-low">0.48</td></tr><tr><td>5</td><td>8</td><td class="left horse-name">オンブズマン</td><td>7.8%</td><td>4.6</td><td>1</td><td class="ev-low">0.36</td></tr><tr><td>6</td><td>3</td><td class="left horse-name">メイショウタバル</td><td>7.0%</td><td>9.3</td><td>6</td><td class="ev-low">0.65</td></tr><tr><td>7</td><td>10</td><td class="left horse-name">ミニーホーク</td><td>5.5%</td><td>20.3</td><td>7</td><td class="ev-mid">1.11</td></tr><tr><td>8</td><td>5</td><td class="left horse-name">シェイクユアハート</td><td>5.4%</td><td>65.7</td><td>10</td><td class="ev-high">3.55</td></tr><tr><td>9</td><td>17</td><td class="left horse-name">ゴリアット</td><td>5.1%</td><td>74.4</td><td>11</td><td class="ev-high">3.83</td></tr><tr><td>10</td><td>14</td><td class="left horse-name">タガノデュード</td><td>4.8%</td><td>84.9</td><td>12</td><td class="ev-high">4.04</td></tr><tr><td>11</td><td>7</td><td class="left horse-name">ファイアンクランツ</td><td>4.3%</td><td>105.1</td><td>13</td><td class="ev-high">4.49</td></tr><tr><td>12</td><td>1</td><td class="left horse-name">ヘデントール</td><td>4.2%</td><td>37.0</td><td>8</td><td class="ev-mid">1.54</td></tr><tr><td>13</td><td>13</td><td class="left horse-name">アーバンシック</td><td>3.3%</td><td>110.9</td><td>14</td><td class="ev-high">3.67</td></tr><tr><td>14</td><td>2</td><td class="left horse-name">コスモキュランダ</td><td>2.4%</td><td>120.8</td><td>16</td><td class="ev-high">2.91</td></tr><tr><td>15</td><td>11</td><td class="left horse-name">ヴェルテンベルク</td><td>2.1%</td><td>154.1</td><td>17</td><td class="ev-high">3.29</td></tr><tr><td>16</td><td>12</td><td class="left horse-name">テアオ</td><td>1.5%</td><td>41.9</td><td>9</td><td class="ev-low">0.62</td></tr><tr><td>17</td><td>15</td><td class="left horse-name">エキサイトバイオ</td><td>1.1%</td><td>205.7</td><td>18</td><td class="ev-high">2.28</td></tr><tr><td>18</td><td>18</td><td class="left horse-name">エシカルダイヤモン</td><td>1.1%</td><td>119.6</td><td>15</td><td class="ev-mid">1.32</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header ev"><span>券種別実質期待値</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>券種</th><th>組合せ</th><th>確率</th><th>オッズ</th><th>NetEV</th></tr></thead>
+<tbody>
+<tr><td>単勝</td><td class="left">16 ダノンデサイル</td><td>12.6%</td><td>4.8</td><td class="ev-low">0.51</td></tr><tr><td>複勝</td><td class="left">16 ダノンデサイル</td><td>35.6%</td><td>1.6</td><td class="ev-low">0.53</td></tr><tr><td>馬連</td><td class="left">9 カランダガン-16 ダノンデサイル</td><td>3.5%</td><td>8.0</td><td class="ev-low">0.23</td></tr><tr><td>ワイド</td><td class="left">9 カランダガン-16 ダノンデサイル</td><td>9.9%</td><td>3.0</td><td class="ev-low">0.26</td></tr><tr><td>馬単</td><td class="left">16 ダノンデサイル→9 カランダガン</td><td>1.8%</td><td>16.1</td><td class="ev-low">0.23</td></tr><tr><td>3連複</td><td class="left">4 クロワデュノール-9 カランダガン-16 ダノンデサイル</td><td>1.6%</td><td>14.9</td><td class="ev-low">0.19</td></tr><tr><td>3連単</td><td class="left">16 ダノンデサイル→9 カランダガン→4 クロワデュノール</td><td>0.3%</td><td>67.8</td><td class="ev-low">0.15</td></tr>
+</tbody></table>
+<p style="font-size:11px;color:#8E8E93;margin-top:8px;">※ハーヴィル公式による的中確率 / NetEV = 税引後期待値</p>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header final">
+<span>私はこう買う</span>
+<span class="badge">予算 500円</span>
+</div>
+<div class="section-body">
+<table>
+<thead><tr>
+<th>券種</th><th>組合せ</th><th>オッズ</th><th>口数</th><th>金額</th><th>根拠</th>
+</tr></thead>
+<tbody>
+<tr><td>3連複</td><td class="left">4 クロワデュノール-9 カランダガン-16 ダノンデサイル</td><td>14.9</td><td>4</td><td style='text-align:right;font-weight:600;'>400円</td><td style="font-size:11px;color:#8E8E93;">3連複◎○▲</td></tr><tr><td>3連単</td><td class="left">16 ダノンデサイル→9 カランダガン→4 クロワデュノール</td><td>67.8</td><td>1</td><td style='text-align:right;font-weight:600;'>100円</td><td style="font-size:11px;color:#8E8E93;">3連単◎→○→▲</td></tr>
+</tbody></table>
+<p style="margin-top:12px;font-size:14px;font-weight:700;text-align:right;">
+合計: 500円
+</p>
+</div></div>
+
+<div class="footer-version">v4.1</div>
+</div>
+</body>
+</html>
