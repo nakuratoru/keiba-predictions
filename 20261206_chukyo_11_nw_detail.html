@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第27回チャンピオンズカップ 2026/12/06 CHUKYO 11R (12/06 02:34 予想 馬体重なし) — CCレポート</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: #F5F5F7; color: #1D1D1F; font-size: 14px; line-height: 1.6;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+  .race-header {
+    background: linear-gradient(135deg, #1D1D1F 0%, #2C2C2E 100%);
+    color: white; border-radius: 16px; padding: 28px 32px; margin-bottom: 28px;
+  }
+  .race-header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .race-header .meta { font-size: 13px; color: #EBEBF5; opacity: 0.8; }
+  .agent-section {
+    background: white; border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    margin-bottom: 20px; overflow: hidden;
+  }
+  .section-body { padding: 20px; }
+  .round-header {
+    background: #007AFF; color: white; padding: 12px 20px;
+    font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+  }
+  .round-header.critic { background: #AF52DE; }
+  .round-header.final { background: #1D1D1F; }
+  .round-header.ev { background: #FF9500; }
+  .round-header.diff { background: #34C759; }
+  .round-header .badge {
+    background: rgba(255,255,255,0.25); border-radius: 6px; padding: 2px 8px; font-size: 11px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #F2F2F7; padding: 8px 10px; text-align: center;
+    font-weight: 600; font-size: 12px; color: #3A3A3C;
+    border-bottom: 1px solid #E5E5EA; white-space: nowrap;
+  }
+  td {
+    padding: 8px 10px; border-bottom: 1px solid #F2F2F7;
+    text-align: center; vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F9F9FB; }
+  td.left { text-align: left; }
+  .horse-name { font-weight: 600; }
+  .waku-badge {
+    display: inline-block; min-width: 22px; height: 22px; border-radius: 4px;
+    padding: 0 3px; box-sizing: border-box;
+    font-size: 11px; font-weight: 700; text-align: center; line-height: 22px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .conf-bar { display: flex; align-items: center; gap: 6px; }
+  .conf-fill { height: 6px; border-radius: 3px; background: #007AFF; min-width: 2px; }
+  .conf-val { font-size: 12px; font-weight: 600; color: #3A3A3C; min-width: 32px; text-align: right; }
+  .trust-high { color: #34C759; font-weight: 600; }
+  .trust-mid { color: #FF9500; font-weight: 600; }
+  .trust-low { color: #FF3B30; font-weight: 600; }
+  .final-prediction {
+    background: #1D1D1F; color: white; border-radius: 12px;
+    padding: 24px; margin-bottom: 20px;
+  }
+  .final-prediction h2 { font-size: 16px; margin-bottom: 16px; color: #EBEBF5; }
+  .pick-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .pick-row:last-child { border-bottom: none; }
+  .pick-mark { font-size: 20px; width: 28px; text-align: center; }
+  .pick-name { font-size: 16px; font-weight: 700; flex: 1; }
+  .pick-jockey { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .pick-prob {
+    background: #007AFF; border-radius: 8px; padding: 4px 10px;
+    font-size: 13px; font-weight: 700;
+  }
+  .pick-pop {
+    background: rgba(255,255,255,0.12); border-radius: 8px; padding: 4px 10px;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .ev-high { color: #34C759; font-weight: 700; }
+  .ev-mid { color: #FF9500; font-weight: 600; }
+  .ev-low { color: #8E8E93; }
+  .analysis-text {
+    font-size: 14px; line-height: 1.8; color: #3A3A3C;
+    white-space: pre-wrap; margin-bottom: 16px;
+  }
+  .agent-section h3 {
+    font-size: 15px; font-weight: 600; color: #1D1D1F;
+    margin: 20px 0 8px;
+  }
+  .agent-section h3:first-of-type { margin-top: 12px; }
+  .diff-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .diff-card {
+    flex: 1; min-width: 200px; background: #F9F9FB;
+    border-radius: 10px; padding: 14px;
+  }
+  .diff-card .label { font-size: 11px; color: #8E8E93; margin-bottom: 4px; }
+  .diff-card .value { font-size: 15px; font-weight: 700; }
+  .diff-card .sub { font-size: 12px; color: #3A3A3C; margin-top: 2px; }
+  @media (max-width: 640px) {
+    .race-header { padding: 20px; }
+    .race-header h1 { font-size: 18px; }
+    .section-body { padding: 14px; }
+    td, th { padding: 6px 6px; font-size: 12px; }
+    .pick-name { font-size: 14px; }
+  }
+  .footer-version {
+    text-align: right; font-size: 11px; color: #999;
+    padding: 16px 0 0; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="race-header">
+  <h1>第27回チャンピオンズカップ 2026/12/06 CHUKYO 11R (12/06 02:34 予想 馬体重なし)</h1>
+  <div class="meta">ダート1800m（左） | 良 | 16頭立て | 4回 中京 2日目 サラ系3歳以上 オープン （国際）（指定） 定量 16頭</div>
+</div>
+
+<div class="final-prediction">
+  <h2>最終予想</h2>
+  <div class="pick-row">
+    <div class="pick-mark">◎</div>
+    <div>
+      <div class="pick-name">11. ミッキーファイト</div>
+      <div class="pick-jockey">戸崎 圭太</div>
+    </div>
+    <div class="pick-prob">15.9%</div>
+    <div class="pick-pop">1番人気</div>
+  </div>  <div class="pick-row">
+    <div class="pick-mark">○</div>
+    <div>
+      <div class="pick-name">13. ダブルハートボンド</div>
+      <div class="pick-jockey">坂井 瑠星</div>
+    </div>
+    <div class="pick-prob">11.0%</div>
+    <div class="pick-pop">2番人気</div>
+  </div>  <div class="pick-row">
+    <div class="pick-mark">▲</div>
+    <div>
+      <div class="pick-name">10. ロードクロンヌ</div>
+      <div class="pick-jockey">横山 和生</div>
+    </div>
+    <div class="pick-prob">10.6%</div>
+    <div class="pick-pop">5番人気</div>
+  </div>
+</div>
+
+<div class="agent-section">
+<div class="round-header"><span>出馬表</span><span class="badge">16頭</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>番</th><th>馬名</th><th>性齢</th><th>斤量</th><th>騎手</th><th>馬体重</th></tr></thead>
+<tbody>
+<tr><td><span class="waku-badge" style="background:#FFFFFF;color:#000000;">1</span></td><td class="left horse-name">ヴァルツァーシャル</td><td>牡7</td><td>58</td><td>斎藤 新</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FFFFFF;color:#000000;">2</span></td><td class="left horse-name">ドンインザムード</td><td>牡4</td><td>58</td><td>荻野 極</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#000000;color:#FFFFFF;">3</span></td><td class="left horse-name">テンカジョウ</td><td>牝5</td><td>56</td><td>池添 謙一</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#000000;color:#FFFFFF;">4</span></td><td class="left horse-name">パイロマンサー</td><td>牡3</td><td>57</td><td>C.ルメール</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF0000;color:#FFFFFF;">5</span></td><td class="left horse-name">シルバーレシオ</td><td>牡3</td><td>57</td><td>C.デムーロ</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF0000;color:#FFFFFF;">6</span></td><td class="left horse-name">カズタンジャー</td><td>牡5</td><td>58</td><td>田山 旺佑</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#0000FF;color:#FFFFFF;">7</span></td><td class="left horse-name">ラムジェット</td><td>牡5</td><td>58</td><td>三浦 皇成</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#0000FF;color:#FFFFFF;">8</span></td><td class="left horse-name">ペリエール</td><td>牡6</td><td>58</td><td>武 豊</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FFFF00;color:#000000;">9</span></td><td class="left horse-name">バトルクライ</td><td>牡7</td><td>58</td><td>原 優介</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FFFF00;color:#000000;">10</span></td><td class="left horse-name">ロードクロンヌ</td><td>牡5</td><td>58</td><td>横山 和生</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#00CC00;color:#FFFFFF;">11</span></td><td class="left horse-name">ミッキーファイト</td><td>牡5</td><td>58</td><td>戸崎 圭太</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#00CC00;color:#FFFFFF;">12</span></td><td class="left horse-name">ウィルソンテソーロ</td><td>牡7</td><td>58</td><td>川田 将雅</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF8C00;color:#000000;">13</span></td><td class="left horse-name">ダブルハートボンド</td><td>牝5</td><td>56</td><td>坂井 瑠星</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF8C00;color:#000000;">14</span></td><td class="left horse-name">ハピ</td><td>牡7</td><td>58</td><td>岩田 望来</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">15</span></td><td class="left horse-name">ルヴァレドクール</td><td>せん4</td><td>58</td><td>石川 裕紀人</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">16</span></td><td class="left horse-name">ムルソー</td><td>牡5</td><td>58</td><td>松山 弘平</td><td>未発表</td></tr>
+</tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>モンテカルロ各試行</span><span class="badge">4モンテ試行</span></div>
+<div class="section-body">
+<p>◎○▲のばらつきが予想の揺らぎ。</p>
+<table><thead><tr><th>モンテ試行</th><th>◎</th><th>○</th><th>▲</th></tr>
+</thead><tbody>
+<tr><td>0</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ミッキーファイト</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">10</span><span style="display:inline-block;margin-left:0.5em;">ロードクロンヌ</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">13</span><span style="display:inline-block;margin-left:0.5em;">ダブルハートボンド</span></td></tr>
+<tr><td>1</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ミッキーファイト</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">13</span><span style="display:inline-block;margin-left:0.5em;">ダブルハートボンド</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">10</span><span style="display:inline-block;margin-left:0.5em;">ロードクロンヌ</span></td></tr>
+<tr><td>2</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ミッキーファイト</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">10</span><span style="display:inline-block;margin-left:0.5em;">ロードクロンヌ</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">13</span><span style="display:inline-block;margin-left:0.5em;">ダブルハートボンド</span></td></tr>
+<tr><td>3</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ミッキーファイト</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">13</span><span style="display:inline-block;margin-left:0.5em;">ダブルハートボンド</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">10</span><span style="display:inline-block;margin-left:0.5em;">ロードクロンヌ</span></td></tr>
+</tbody></table>
+<p style="margin-top:1.5em;">
+券種別の一致度（◎○▲の組がどれだけ揃ったか、0〜1）。</p>
+<table><thead><tr>
+<th>単勝</th>
+<th>馬連</th>
+<th>馬単</th>
+<th>3連複</th>
+<th>3連単</th>
+</tr></thead><tbody><tr>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#8E8E93'>0.50</td>
+<td style='color:#8E8E93'>0.50</td>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#8E8E93'>0.50</td>
+</tr></tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>エージェント別評価（全モンテ試行平均）</span></div>
+<div class="section-body">
+<p>実績/展開/体調/血統/陣営=補正P(-1〜+1)、基本=実績Pを(100/N)×(1+P)で%化、合成=基本×(1+Σ補正P·係数)を全馬で正規化した%、批判=σ合わせ後の批判者単体評価を合成スケールで全馬正規化した%(上位5頭のみ)、純粋=レース情報だけ見た pure の独立採点を全馬で正規化した%、最終=合成→批判→純粋を合成→正規化した CC推定勝率%。</p>
+<table><thead><tr><th>馬</th>
+<th>実績</th>
+<th>展開</th>
+<th>体調</th>
+<th>血統</th>
+<th>陣営</th>
+<th>合成</th><th>批判</th><th>純粋</th><th>最終</th></tr></thead><tbody>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ミッキーファイト</span></td>
+<td>+0.90</td>
+<td>+0.08</td>
+<td>+0.65</td>
+<td>+0.35</td>
+<td>+0.57</td>
+<td>13.4</td>
+<td>13.4</td>
+<td>26.8</td>
+<td><b>15.9</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">13</span><span style="display:inline-block;margin-left:0.5em;">ダブルハートボンド</span></td>
+<td>+0.47</td>
+<td>+0.28</td>
+<td>+0.25</td>
+<td>+0.38</td>
+<td>+0.60</td>
+<td>10.5</td>
+<td>9.9</td>
+<td>13.7</td>
+<td><b>11.0</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">10</span><span style="display:inline-block;margin-left:0.5em;">ロードクロンヌ</span></td>
+<td>+0.45</td>
+<td>+0.40</td>
+<td>+0.43</td>
+<td>+0.33</td>
+<td>+0.47</td>
+<td>10.5</td>
+<td>10.4</td>
+<td>11.0</td>
+<td><b>10.6</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">12</span><span style="display:inline-block;margin-left:0.5em;">ウィルソンテソーロ</span></td>
+<td>+0.60</td>
+<td>+0.05</td>
+<td>-0.12</td>
+<td>+0.10</td>
+<td>+0.55</td>
+<td>9.7</td>
+<td>8.8</td>
+<td>8.4</td>
+<td><b>9.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">5</span><span style="display:inline-block;margin-left:0.5em;">シルバーレシオ</span></td>
+<td>+0.30</td>
+<td>+0.08</td>
+<td>+0.43</td>
+<td>+0.40</td>
+<td>+0.28</td>
+<td>8.6</td>
+<td>10.2</td>
+<td>9.6</td>
+<td><b>9.1</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">16</span><span style="display:inline-block;margin-left:0.5em;">ムルソー</span></td>
+<td>+0.23</td>
+<td>+0.05</td>
+<td>+0.28</td>
+<td>+0.23</td>
+<td>+0.33</td>
+<td>7.7</td>
+<td>-</td>
+<td>5.8</td>
+<td><b>7.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">4</span><span style="display:inline-block;margin-left:0.5em;">パイロマンサー</span></td>
+<td>+0.03</td>
+<td>+0.25</td>
+<td>-0.03</td>
+<td>+0.20</td>
+<td>+0.35</td>
+<td>6.6</td>
+<td>-</td>
+<td>4.3</td>
+<td><b>6.1</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">15</span><span style="display:inline-block;margin-left:0.5em;">ルヴァレドクール</span></td>
+<td>+0.12</td>
+<td>-0.12</td>
+<td>+0.23</td>
+<td>-0.05</td>
+<td>-0.38</td>
+<td>5.5</td>
+<td>-</td>
+<td>4.6</td>
+<td><b>5.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">1</span><span style="display:inline-block;margin-left:0.5em;">ヴァルツァーシャル</span></td>
+<td>-0.15</td>
+<td>+0.00</td>
+<td>+0.18</td>
+<td>+0.17</td>
+<td>+0.03</td>
+<td>4.9</td>
+<td>-</td>
+<td>3.5</td>
+<td><b>4.6</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">7</span><span style="display:inline-block;margin-left:0.5em;">ラムジェット</span></td>
+<td>-0.23</td>
+<td>-0.08</td>
+<td>-0.23</td>
+<td>+0.28</td>
+<td>+0.15</td>
+<td>4.1</td>
+<td>-</td>
+<td>2.8</td>
+<td><b>3.8</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">3</span><span style="display:inline-block;margin-left:0.5em;">テンカジョウ</span></td>
+<td>-0.25</td>
+<td>+0.03</td>
+<td>+0.12</td>
+<td>+0.12</td>
+<td>-0.15</td>
+<td>4.1</td>
+<td>-</td>
+<td>2.1</td>
+<td><b>3.8</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">8</span><span style="display:inline-block;margin-left:0.5em;">ペリエール</span></td>
+<td>-0.35</td>
+<td>+0.18</td>
+<td>-0.12</td>
+<td>-0.30</td>
+<td>+0.28</td>
+<td>3.6</td>
+<td>-</td>
+<td>2.0</td>
+<td><b>3.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">14</span><span style="display:inline-block;margin-left:0.5em;">ハピ</span></td>
+<td>-0.35</td>
+<td>-0.08</td>
+<td>-0.08</td>
+<td>+0.03</td>
+<td>+0.08</td>
+<td>3.5</td>
+<td>-</td>
+<td>1.7</td>
+<td><b>3.1</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">2</span><span style="display:inline-block;margin-left:0.5em;">ドンインザムード</span></td>
+<td>-0.30</td>
+<td>+0.05</td>
+<td>-0.25</td>
+<td>-0.12</td>
+<td>-0.03</td>
+<td>3.3</td>
+<td>-</td>
+<td>1.4</td>
+<td><b>3.0</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">9</span><span style="display:inline-block;margin-left:0.5em;">バトルクライ</span></td>
+<td>-0.53</td>
+<td>-0.28</td>
+<td>+0.25</td>
+<td>-0.33</td>
+<td>-0.25</td>
+<td>2.2</td>
+<td>-</td>
+<td>1.2</td>
+<td><b>2.0</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">6</span><span style="display:inline-block;margin-left:0.5em;">カズタンジャー</span></td>
+<td>-0.57</td>
+<td>-0.25</td>
+<td>-0.15</td>
+<td>+0.12</td>
+<td>-0.47</td>
+<td>1.9</td>
+<td>-</td>
+<td>1.2</td>
+<td><b>1.7</b></td>
+</tr>
+</tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>各エージェントの思考</span><span class="badge">モンテ試行2</span></div>
+<div class="section-body">
+<p>確定◎○▲に最も近いモンテ試行2の全文。クリックで展開。</p>
+<details><summary>実績</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ヴァルツァーシャル, -0.1, シリウスS(GIII)1着・平安S2着とGIII級では堅実で、スピード指数は89〜90で安定しとる。ただ前走みやこSはロードクロンヌに0.6秒差の4着で、GIの相手関係やと一枚足りんっちゃん。<br><br>2番, ドンインザムード, -0.4, 欅S1着(指数94.6)の実績は1400mのもので、1600mの武蔵野Sでは15着・1.1秒差と大敗しとる。1800mのGIで通用する実績は無いと。<br><br>3番, テンカジョウ, -0.2, 牝馬限定の交流重賞は勝っとるけど、混合の川崎記念では7着・1.8秒差。レディスプレ3着も0.9秒差で、牡馬GIの格では見劣るとよ。<br><br>4番, パイロマンサー, +0.1, 全日本2歳優(JpnI)勝ち、レパードS2着(0.0秒差・指数92.2)と世代上位の実績はあるとよ。ただジャパンDCでは5着でシルバーレシオに0.9秒負けとって、同世代の比較でも下になっとる。<br><br>5番, シルバーレシオ, +0.4, ジャパンDC(JpnI)1着、東京ダービー2着(0.2秒差)、ユニコーンS1着(指数92.4)と3歳ダートの頂点に立った実績がある。古馬GIは初めてやけん、その分を割り引いてこの値にしたと。<br><br>6番, カズタンジャー, -0.5, 近走はシリウスS12着・1.6秒差(指数79.1)、ブラジルC6着とリステッドでも勝ち切れとらん。帝王賞も7着・1.4秒差で、GIの格に届く実績が無いっちゃん。<br><br>7番, ラムジェット, -0.2, 昨年のこのレースで3着(指数92.4)の実績はあるけど、前走みやこSは12着・1.9秒差(指数81.0)。近走は下降気味で、額面通りには信用しにくいと。<br><br>8番, ペリエール, -0.3, 昨年のこのレースは10着(指数87.2)、MCS南部杯は5着・1.7秒差とGIでは通用しとらん。エルムS2着もGIII止まりの実績たい。<br><br>9番, バトルクライ, -0.4, 主な実績は1400〜1600mのOP・リステッドで、武蔵野Sも8着・0.6秒差。1800mのGIを裏付ける材料は無いとよ。<br><br>10番, ロードクロンヌ, +0.4, 前走みやこS(GIII・同距離)を0.2秒差で勝って指数93.9、平安Sも0.6秒差の圧勝(指数93.7)と、GIII級では抜けとる。ただ帝王賞6着、フェブラリー11着とGIではまだ掲示板止まりっちゃん。<br><br>11番, ミッキーファイト, +0.9, 14戦9勝で3着を外したことが一度も無く、JBCクラシック・帝王賞連覇・日本テレビ盃(0.6秒差)とJpnIを総なめにしとる。東京大賞典2着0.0秒差、かしわ記念2着0.1秒差で、実績はこのメンバーで頭ひとつ抜けとるとよ。<br><br>12番, ウィルソンテソーロ, +0.5, かしわ記念でミッキーファイトを0.1秒差で下して1着、フェブラリー2着(指数92.8)、JpnIで2・3・2着と安定しとる。ただ近走は1400〜1600mが中心で、1800mの裏付けはやや薄いと。<br><br>13番, ダブルハートボンド, +0.6, 昨年のこのレースの勝ち馬で(指数94.9)、みやこSでは指数95.9とメンバー最高の数字を出しとる。フェブラリーも3着・0.2秒差。休み明けの前走レディスプレは4着・0.9秒差に落ちたけん、満点までは付けんかったと。<br><br>14番, ハピ, -0.4, 近走はOP・GIIIで4着が続き、指数は86〜89止まり。7歳で上がり目も乏しくて、GIの格には届かんっちゃん。<br><br>15番, ルヴァレドクール, +0.1, 1勝クラスから5連勝級の勢いで武蔵野S(GIII)を勝ち、指数92.6まで伸ばしとる。ただ実績は全部東京の1600mで、GIの格と1800mは初めてやけん小幅にしとるとよ。<br><br>16番, ムルソー, +0.2, アンタレスS(GIII・同距離)を勝って指数94.2、仁川S2着(指数92.6)とGIII級の上位。前走みやこSは5着・0.6秒差で、GI実績はまだ無いと。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.1, &quot;2&quot;: -0.4, &quot;3&quot;: -0.2, &quot;4&quot;: 0.1, &quot;5&quot;: 0.4, &quot;6&quot;: -0.5, &quot;7&quot;: -0.2, &quot;8&quot;: -0.3, &quot;9&quot;: -0.4, &quot;10&quot;: 0.4, &quot;11&quot;: 0.9, &quot;12&quot;: 0.5, &quot;13&quot;: 0.6, &quot;14&quot;: -0.4, &quot;15&quot;: 0.1, &quot;16&quot;: 0.2}, &quot;analysis_summary&quot;: &quot;実績面ではミッキーファイト(JpnI4勝・全14戦3着内)が抜けて最上位。昨年覇者で指数94〜96を持つダブルハートボンド、JpnIで安定しかしわ記念でミッキーに先着したウィルソンテソーロが続く。みやこS勝ち(指数93.9)のロードクロンヌと3歳JDC馬シルバーレシオが中位上。短距離実績中心の馬(ドンインザムード・バトルクライ)と、OP・GIII止まりで近走凡走の馬(カズタンジャー・ハピ・ペリエール)は割り引く。&quot;}}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①前走レディスプレは3番テンカジョウ3着・13番ダブルハートボンド4着で、タイム1:52.5・0.9秒差まで同じ。3番は同じ結果で下げ、13番は休み明けで許しとるけん、0.8差の根拠を見直してほしい。②13番ダブルハートボンド(+0.6)&gt;12番ウィルソンテソーロ(+0.5)は、直近の直接対決のフェブラリー(12番2着92.8、13番3着92.0)や12番の安定したJpnI成績と逆。12番の『1800m薄い』も勝鞍のJBCクラシック・白山大賞典と合わん。③11番ミッキーファイトはかしわ記念で12番に0.1秒負けとるのに差0.4は広くないか。逆に10番ロードクロンヌには日テレ盃0.9秒・帝王賞0.8秒差で勝っとって、10番の理由にこの比較が抜けとる。④5番シルバーレシオ(+0.4)は古馬と未対戦で、測れた一番いい指数92.4は10番ロードクロンヌ(93.9)・16番ムルソー(94.2)より低いのに10番と同じ値・16番より上。⑤1番ヴァルツァーシャルと16番ムルソーはみやこSでタイム・着差・指数が同じなのに0.3差。14番ハピもシリウスSで1番に0.1秒差やのに0.3差。⑥事実の食い違い：10番の6着・11着は『掲示板止まり』やない。2番ドンインザムードにはレパードS(ダ1800)勝ちがある。7番ラムジェットは帝王賞で10番に先着、東京ダービー勝ちもある。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>批判者の指摘をひとつずつレース情報と照らし合わせたとよ。①②④⑤⑥は筋が通っとったけん受け入れて、③は一部だけ取り入れたと。<br><br>1番, ヴァルツァーシャル, -0.1, シリウスS(GIII)1着・平安S2着とGIIIでは堅実やけど、指数の最高は89.9止まり。みやこSは16番と同じ1:50.2・0.6秒差・89.9やったけど、16番には94.2があって力の上限が違うけん、この値のままにしとると。<br><br>2番, ドンインザムード, -0.3, レパードS(GIII・ダ1800)の勝ち鞍がある点を見落としとったけん、少しだけ戻したと。ただ近走は1400m中心で、武蔵野Sは15着・1.1秒差。GIで通用する裏付けはまだ無いっちゃん。<br><br>3番, テンカジョウ, -0.2, 前走レディスプレは13番と同じ1:52.5・0.9秒差で、そこは同じ評価に揃えたと。差を付けたのは他の実績で、混合のJpnIは川崎記念7着・1.8秒差だけ。牡馬相手のGIで走った実績が無いとよ。<br><br>4番, パイロマンサー, +0.1, 全日本2歳優(JpnI)1着、レパードS2着(0.0秒差・指数92.2)と世代上位の実績はある。ただジャパンDCでは5着で、5番に0.9秒負けとるっちゃん。<br><br>5番, シルバーレシオ, +0.3, ジャパンDC(JpnI)1着、東京ダービー2着0.2秒差と3歳ダートの頂点に立っとる。ただ古馬とはまだ走っとらんし、指数の最高も92.4で10番(93.9)・16番(94.2)より低いけん、10番より下に直したと。<br><br>6番, カズタンジャー, -0.5, シリウスS12着・1.6秒差(指数79.1)、ブラジルC6着とリステッドでも勝ち切れとらん。帝王賞も7着・1.4秒差で、GIに届く実績が無いと。<br><br>7番, ラムジェット, -0.1, 前走みやこSは12着・1.9秒差と崩れとる。それでも東京ダービー(JpnI)勝ち、昨年のこのレース3着(指数92.4)があるし、帝王賞5着0.8秒差では10番に先着しとる。そこを見直して少し戻したとよ。<br><br>8番, ペリエール, -0.3, 昨年のこのレースは10着(指数87.2)、MCS南部杯は5着・1.7秒差とGIでは通用しとらん。エルムS2着もGIII止まりの実績たい。<br><br>9番, バトルクライ, -0.4, 主な実績は1400〜1600mのOP・リステッドで、武蔵野Sも8着・0.6秒差。1800mのGIを裏付ける材料が無いっちゃん。<br><br>10番, ロードクロンヌ, +0.4, みやこS(GIII・同距離)を0.2秒差で勝って指数93.9、平安Sも0.6秒差勝ち(93.7)とGIIIでは抜けとる。ただGIはフェブラリー11着・帝王賞6着と掲示板にも届いとらんし、11番には日テレ盃で0.9秒、帝王賞で0.8秒負けとると。<br><br>11番, ミッキーファイト, +0.9, 14戦9勝でずっと3着以内。JBCクラシック・帝王賞連覇・日テレ盃(0.6秒差)とJpnIを総なめにしとって、10番には0.8〜0.9秒の差を付けとる。かしわ記念で12番に0.1秒負けたのは1600mでの話で、1800〜2000mの実績はこのメンバーで頭ひとつ抜けとるとよ。<br><br>12番, ウィルソンテソーロ, +0.6, かしわ記念で11番を0.1秒差で下して1着、フェブラリー2着(指数92.8)は13番に先着しとる。JpnIでも2・3・2着と安定しとる。JBCクラシック・白山大賞典の勝ち鞍があって1800m以上も裏付けがあるけん、上げたと。<br><br>13番, ダブルハートボンド, +0.5, 昨年のこのレースの勝ち馬で(指数94.9)、みやこSでは95.9とメンバー最高の数字を出しとる。ただ直近の直接対決のフェブラリーは12番に負けとるし、前走は3番と同じ0.9秒差の4着やけん、12番の下に下げたと。<br><br>14番, ハピ, -0.3, 近走はOP・GIIIで4着続きで、指数は86〜89止まり。シリウスSで1番に0.1秒差やった点は認めて差を詰めたけど、重賞の勝ち鞍は無くてGIの格には届かんっちゃん。<br><br>15番, ルヴァレドクール, +0.1, 1勝クラスから勢いのまま武蔵野S(GIII)を勝って、指数を92.6まで伸ばしとる。ただ実績は全部東京の1600mで、GIの格も1800mも初めてやけん小幅にしとると。<br><br>16番, ムルソー, +0.2, アンタレスS(GIII・同距離)を勝って指数94.2、マーキュリC2着0.2秒差、仁川S2着(92.6)とGIIIでは上位。前走みやこSは5着・0.6秒差で、GIの実績はまだ無いとよ。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.1, &quot;2&quot;: -0.3, &quot;3&quot;: -0.2, &quot;4&quot;: 0.1, &quot;5&quot;: 0.3, &quot;6&quot;: -0.5, &quot;7&quot;: -0.1, &quot;8&quot;: -0.3, &quot;9&quot;: -0.4, &quot;10&quot;: 0.4, &quot;11&quot;: 0.9, &quot;12&quot;: 0.6, &quot;13&quot;: 0.5, &quot;14&quot;: -0.3, &quot;15&quot;: 0.1, &quot;16&quot;: 0.2}, &quot;analysis_summary&quot;: &quot;②を受けて12番を+0.6・13番を+0.5に入れ替えた（フェブラリーで12番先着、JBCクラシックと白山大賞典の勝ち鞍で1800m以上も裏付けあり）。①は前走が同じ着差やけん13番を下げて差を詰め、3番は混合GIの実績不足で据え置き。④で5番を+0.3に下げた（古馬と未対戦、最高指数92.4）。⑥の事実誤りを直して2番（レパードS勝ち）と7番（東京ダービー勝ち、帝王賞で10番に先着）を+0.1ずつ戻し、10番の理由も直した（GIは着外、11番に0.8〜0.9秒負け）。⑤は14番を-0.3に詰め、1番と16番は最高指数の差（89.9と94.2）で0.3差を残した。③の11番は1800〜2000mのJpnI実績が抜けとるけん+0.9のまま。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>展開</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、チャンピオンズCの展開ば読んだっちゃん。<br><br>**想定展開**<br>中京ダ1800はスタンド前から始まって、最初のコーナーまで約300m。外枠の先行馬は脚を使わんとポジションが取れんコースになっとるとよ。ハナを狙えそうな馬は、内の2ドンインザムード・4パイロマンサー、外の16ムルソー・15ルヴァレドクール。外の2頭が内に切れ込もうとして前半はやや速くなりそう。そのすぐ後ろの好位に10ロードクロンヌ、11ミッキーファイト、13ダブルハートボンド、8ペリエールがつけて、5シルバーレシオ・12ウィルソンテソーロが中団、1・14・7・6・9が後方って並びになると思う。稍重で時計が速くなるけん、追込が直線だけで届くのは厳しかね。一番得をするのは、逃げ争いの直後で脚をためられる好位の馬っちゃん。<br>もうひとつの筋も見とるよ。15が無理せんで16がすんなりハナを切ったら、平均ペースのまま前が残る。その場合も好位勢が有利なのは変わらんけん、評価の軸はぶれんと見とる。<br><br>1番, ヴァルツァーシャル, -0.1, 中団後ろから差す馬が最内枠に入った。前が詰まったり外に出すのが遅れたりしやすく、稍重で前も止まりにくいけん少し割り引くね。<br><br>2番, ドンインザムード, -0.2, 内枠からすぐ前に行けるのは利点。ただ、短距離で見せる前半の速さのせいで1800のハナ争いに巻き込まれやすく、展開では苦しい立場になっとる。<br><br>3番, テンカジョウ, 0.0, 地方の重賞を中心に走っとって脚質の材料が少ない。内枠で包まれる可能性も考えると、展開ではプラスにもマイナスにも振れん。<br><br>4番, パイロマンサー, +0.4, 2-2-2-2で運べる先行力があって、2枠から脚を使わんで好位の内が取れる。逃げ争いの一列後ろでロスなく回れる、展開的においしい位置っちゃん。<br><br>5番, シルバーレシオ, +0.2, 9-9-9-5から差す馬。先行馬が多くてペースが上がりそうなのは追い風やね。稍重で前が止まりにくい点を差し引いて、小さめのプラスにするね。<br><br>6番, カズタンジャー, -0.3, いつも12〜15番手から運ぶ追込で、稍重の中京では直線410mだけで届かせるのは厳しか。<br><br>7番, ラムジェット, -0.1, 昨年このレースで3着しとるけど、最近は16-16と最後方からの競馬になっとる。前が残りやすい馬場で最後方からでは分が悪かね。<br><br>8番, ペリエール, +0.1, 3-3-4-3で運べる先行馬で、4枠から好位は取れる。ただ前に行きたい馬がひしめいて楽には運べんけん、プラスは少しだけにするね。<br><br>9番, バトルクライ, -0.3, 短距離〜マイルを15-14番手から追い込む馬。1800で前が残りやすい馬場やと、届く形がほとんど見えん。<br><br>10番, ロードクロンヌ, +0.4, 3-3-3-3でみやこSを勝ったように、好位で粘る形がこのコースにぴったり。5枠から無理せんで前の馬を見ながら運べて、稍重も後押しになっとる。<br><br>11番, ミッキーファイト, +0.3, 地方の大一番で前々につける脚質。6枠からでも好位の外にすんなり収まりそうで、逃げ争いからは少し離れて運べる位置になるはず。<br><br>12番, ウィルソンテソーロ, +0.1, 中団で脚をためて差すこともできる器用な馬。ペースが上がれば差しが届く目が出るけど、1400を続けて使ってきた後の距離延長で、前半の位置取りが安定するかは読み切れん。<br><br>13番, ダブルハートボンド, +0.2, 昨年このレースを2-3-3-3で勝った先行馬で、コースとの相性はよか。ただ今年は7枠で、外の15・16と一緒にポジションを取りに行くぶん、多少は脚を使わされそう。<br><br>14番, ハピ, -0.1, 12-11-12-12で運ぶ中団後ろの差し馬で、7枠からやと外を回らされやすか。ペースが上がれば差し込む余地はあるけど、全体では少しマイナスやね。<br><br>15番, ルヴァレドクール, -0.3, 武蔵野Sを1-1で逃げ切ったマイラーやけど、8枠からハナを取りに行けば、1800でペースを作る役を背負うことになる。後ろの馬に目標にされやすい展開で苦しかね。<br><br>16番, ムルソー, -0.2, 2-1-1-1で運べる先行力はある。ただ大外枠から内の先行勢と主導権争いになると、最初のコーナーまでに脚を使わされるのは避けられん。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.1, &quot;2&quot;: -0.2, &quot;3&quot;: 0.0, &quot;4&quot;: 0.4, &quot;5&quot;: 0.2, &quot;6&quot;: -0.3, &quot;7&quot;: -0.1, &quot;8&quot;: 0.1, &quot;9&quot;: -0.3, &quot;10&quot;: 0.4, &quot;11&quot;: 0.3, &quot;12&quot;: 0.1, &quot;13&quot;: 0.2, &quot;14&quot;: -0.1, &quot;15&quot;: -0.3, &quot;16&quot;: -0.2}, &quot;analysis_summary&quot;: &quot;前に行きたい馬が多い（2・4・16・15・10・13・8・11）ので前半はやや速めを想定。ただ稍重で時計が速く前が止まりにくいけん、追込は届きにくい。最初のコーナーまでが短い中京ダ1800では、外枠の逃げ馬（15・16）がポジション取りで脚を使わされて不利。一番得をするのは逃げ争いの直後で脚をためられる好位勢で、内からロスなく運べる4と、好位で粘る形が合う10を上位、11・13を次点に置いた。後方一辺倒の6・9は割り引き。15が無理せず平均ペースで流れた場合も、前残りで好位勢が有利なのは同じ。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①想定ペースが定まっていない：先行馬の加点には『稍重で前止まらず』、5番シルバーレシオの加点には『先行多数でハイペース』を使い分けている。主シナリオを一つ決めて付値を揃え直す余地はないか。②4番パイロマンサー+0.4：2-2-2-2の馬は15番・16番がハナを争えば当事者になりうる。『一列後ろ』は楽観的ではないか。③1番ヴァルツァーシャル-0.1と5番シルバーレシオ+0.2は位置取りがほぼ同じで、差0.3の根拠が枠だけ。流れるなら1番は最内で脚をためられ、シリウスSもその形で勝っている。④11番ミッキーファイトは通過データがないのに+0.3、3番テンカジョウは材料不足で0.0と、基準が揃っていない。⑤2番ドンインザムードの通過は6-4・3-3・6-6でハナを切る馬ではない。減点理由は展開より距離では。⑥7番ラムジェットは理由の文では6番カズタンジャーより後ろ(16-16)なのに減点が軽い。シリウスSの4-5-4-4を根拠にするなら明記を。⑦14番ハピは同じ中京1800の名古屋城Sで5-5-4-3。『外を回らされる差し馬』は早計では。⑧15番ルヴァレドクールが控えれば16番ムルソーの単騎逃げでペースが落ち着く筋書きもあり、5番の『追い風』が崩れる。⑨プラス上位が人気馬ばかりで、展開で浮上する穴(1番・14番など)の検討がない。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>批判者の指摘を一つずつ確かめて、納得できたところだけ直したけん、見てね。<br><br>まず主シナリオを一つに決めるね。先行したい馬が15・16・4・10・13・8と多くて、ペースは平均よりやや速めになりそう。ただ稍重で前もそう簡単には止まらんけん、一番おいしいのは「好位〜中団の前」で、最後方から追い込むのは苦しいって見立てにする。別の筋書きとして、15が控えて16がすんなり単騎で逃げる形も考えたけど、そのときも後ろに先行馬がたくさん控えとるけん、極端なスローにはなりにくかと思う。<br><br>指摘を受けて直したのは次のとおり。<br>- ③1番と5番の差: 流れれば最内で脚をためられるのは理にかなっとるけん、差を縮めた。<br>- ⑤2番: 通過順を見ると逃げ馬やなかったけん、減点の理由が展開から外れとった。撤回するね。<br>- ⑦14番: 同じコースの名古屋城Sで5-5-4-3と前目で運べとるけん、中立に戻した。<br>- ④11番: 通過順のデータが無いのに材料不足の3番より高く付けとった。基準を揃えて下げる。<br>- ②4番: ハナ争いに巻き込まれる危険を少し見込んで下げる。<br>- ⑧16番・15番: 単騎逃げの筋書きも入れて、減点を少し軽くする。<br><br>1番, ヴァルツァーシャル, 0.0, 平均より速い流れなら、最内で脚をためてシリウスSのように中団の内から差す形が作れる。前が詰まる危険と差し引いて中立にするね。<br><br>2番, ドンインザムード, +0.1, 通過は6-4・2-2・3-3で、ハナにこだわらん好位型やった。内枠から逃げ争いの後ろの好位を取れる形は展開で少しプラスっちゃん。<br><br>3番, テンカジョウ, 0.0, 地方の重賞が中心で通過順のデータが無い。展開でプラスにもマイナスにも振れんね。<br><br>4番, パイロマンサー, +0.3, 2-2-2-2で運べる先行力があって、2枠から内の好位をロスなく取れる。外の15・16がハナを争えば当事者になりかねんけん、少しだけ割り引くね。<br><br>5番, シルバーレシオ, +0.1, 9-9-9-5と3〜4コーナーで位置を上げられる中団型。主シナリオのやや速い流れなら合うけど、16が単騎で逃げてペースが落ち着くと効き目が薄れるけん、小さめにしとく。<br><br>6番, カズタンジャー, -0.3, 毎回12〜15番手から運ぶ追込で、前が簡単には止まらん稍重の中京の直線では届かせにくかね。<br><br>7番, ラムジェット, -0.1, 直近は16-16の最後方やけど、シリウスSでは4-5-4-4で運べとって位置取りが定まっとらん。前で運べる目もあるぶん、6番より減点を軽くしとる。<br><br>8番, ペリエール, +0.1, 3-3-4-3や2-2で運べる先行型で、4枠から好位は取れる。ただ先行馬が多くて楽には運べんけん、プラスは少しだけやね。<br><br>9番, バトルクライ, -0.3, 短距離〜マイルを15-14番手から追い込む馬。1800で前が粘る馬場やと、届く形がほとんど見えん。<br><br>10番, ロードクロンヌ, +0.4, 3-3-3-3や2-2-2-2で好位につけて粘る形が、主シナリオに一番合っとる。5枠から逃げ争いを見ながら一列後ろに収まれて、どっちの筋書きでも崩れにくかよ。<br><br>11番, ミッキーファイト, +0.1, 6枠は内の混み合いに巻き込まれにくい真ん中寄りの枠。ただ通過順のデータが無くて脚質を確かめられんけん、ごく小さいプラスにとどめるね。<br><br>12番, ウィルソンテソーロ, +0.1, 中団で脚をためる競馬もできる器用な馬で、流れれば差してこられる。1400を続けて使ってきた後の距離延長で、前半の位置取りが読み切れん。<br><br>13番, ダブルハートボンド, +0.2, 昨年このレースを2-3-3-3で勝った好位型で、コースの形に合っとる。7枠から外の15・16と一緒に位置を取りに行くぶん、多少は脚を使わされそう。<br><br>14番, ハピ, 0.0, 後方からの競馬が多い一方で、同じ中京1800の名古屋城Sでは5-5-4-3と前目で運べとる。7枠で外を回らされる不安と打ち消し合って中立やね。<br><br>15番, ルヴァレドクール, -0.2, 武蔵野Sを1-1で逃げ切ったマイラーで、8枠からハナを主張すれば1800で厳しい流れの的になる。3-3や4-4で控える形もあるけん、減点は少し軽くしたよ。<br><br>16番, ムルソー, -0.1, 2-1-1-1で運べる先行力はある。大外枠から主導権争いになれば脚を使わされるけど、15が控えれば単騎で逃げられる目もあるけん、減点は小さめにしとく。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.0, &quot;2&quot;: 0.1, &quot;3&quot;: 0.0, &quot;4&quot;: 0.3, &quot;5&quot;: 0.1, &quot;6&quot;: -0.3, &quot;7&quot;: -0.1, &quot;8&quot;: 0.1, &quot;9&quot;: -0.3, &quot;10&quot;: 0.4, &quot;11&quot;: 0.1, &quot;12&quot;: 0.1, &quot;13&quot;: 0.2, &quot;14&quot;: 0.0, &quot;15&quot;: -0.2, &quot;16&quot;: -0.1}, &quot;analysis_summary&quot;: &quot;主シナリオを『先行馬が多くペースはやや速め、ただし稍重で前もしぶとい→好位〜中団前が有利で追込は苦しい』の一つに揃え、16の単騎逃げでペースが落ち着く筋書きも別に考えた。指摘を受けて、1番(内で脚をためる形)と14番(中京で前目に運べた実績)を中立へ上げ、2番は逃げ馬ではない好位型なので減点を撤回した。通過データの無い11番は3番と基準を揃えて下げ、4番はハナ争いに巻き込まれる危険を見て下げた。5番は単騎逃げの筋書きで効き目が薄れるため小さくし、15・16番は控える形・単騎で逃げる形もあるため減点を軽くした。10番は展開に一番合うのでそのまま。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>体調</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、チャンピオンズCの体調面、しずくが見たけんね。馬体重は全頭まだ発表されとらんけん、ルールどおり前走から増減ゼロで読んどるよ。斤量は前走 57kg から今回 58kg になる馬が多くて、1kg はだいたい 0.2 馬身分。ただ全頭そろってかかる話やけん、大きくは振っとらんよ。<br><br>ステップ1. 各馬の評価<br><br>1番, ヴァルツァーシャル, +0.1, 前走 510kg は 500〜510kg の安定した範囲で、シリウスSを勝ったときの 506kg にも近いっちゃん。中3週で疲れの心配もなく、坂路は馬なりで力強い脚捌き、調子は横ばいやけん少しだけ上げとくね。<br><br>2番, ドンインザムード, -0.3, 中2週で、15着に大敗した後の調教が「さほど良化なく」の横ばいなんよ。立て直せとるサインが見えんけん下げとくね。<br><br>3番, テンカジョウ, +0.1, 前々走 +14kg から前走 -10kg で 493kg、勝ち鞍のころの 487〜489kg に戻りつつあるっちゃん。CWで反応良化の評価も出とるけん少しプラス。前走 55kg から 56kg に増えるけど、牝馬で軽いぶん大きな負担にはならんね。<br><br>4番, パイロマンサー, +0.1, 間隔2か月、前走 521kg はこれまでの 503〜524kg の範囲内で、57kg も据え置きなんよ。坂路を末一杯に追って力強い脚捌きやけん、仕上がりは平均よりちょっと上と見とるよ。<br><br>5番, シルバーレシオ, +0.5, 馬体重が 506→512→516kg と、成長しながら勝ち続けとる3歳馬らしい増え方になっとるっちゃん。坂路を馬なりで 53.5 の豪快な伸び脚、調子も上向きで、57kg 据え置きやけんはっきり上げるね。<br><br>6番, カズタンジャー, -0.2, 中6週で 514kg は許容範囲なんやけど、CWを一杯に追って 5F 69.9 は時計が地味なんよ。評価も「幾分上向くも」と煮え切らんけん、少し下げとくね。<br><br>7番, ラムジェット, -0.4, 昨年3着のときは 516kg やったのに、今は 530〜538kg までじわじわ増えとって、前走 +6kg の 538kg で大敗しとるっちゃん。「馬体はいいが」の一杯追いは太め残りを心配させるけん下げとくね。<br><br>8番, ペリエール, -0.2, 492→488→482kg と減り続けとって、消耗が気になるっちゃん。調教はまずまず仕上がっとるけど、前走 57kg から 58kg に増えるのもこの馬格には少し重いね。<br><br>9番, バトルクライ, +0.2, 508〜516kg で安定しとって、中2週でも疲れは見えんよ。美浦Wを馬なりで上積み十分の評価やけん、少しプラスにしとくね。<br><br>10番, ロードクロンヌ, +0.4, 500〜505kg の狭い幅を保っとって、中3週の 502kg で勝った前走の形を維持できとるっちゃん。CWを強めに追って終い 11.4、評価は「高いレベルで安定」で、58kg も据え置き。仕上がりに不安が無いけん上げとくね。<br><br>11番, ミッキーファイト, +0.7, 馬体重は 541〜553kg、前走 552kg とずっと一定で、間隔をあけても勝った実績があるけん休養明けの割引は要らんよ。美浦Wを馬なりで 64.9-11.6、評価「万全の態勢整う」に調子上向きと、今回の調教でいちばん良い内容やけん大きく上げるね。<br><br>12番, ウィルソンテソーロ, -0.2, 南部杯→JBCスプリント→ここと秋は詰めて使っとって、7歳の連戦疲れが気になるっちゃん。調教は遅れとるし、地方の交流重賞では 57kg やったけん、487kg の中型の体で 58kg を背負うのも少し割り引くね。<br><br>13番, ダブルハートボンド, +0.4, 7か月休んだ後のレディスプレリュードを +8kg の 484kg で叩いて、今回は叩き2走目になるっちゃん。調教は「上昇気配窺える」で調子も上向き、昨年勝ったときと同じ 56kg なんよ。当日の体重が勝ったときの 474〜476kg 寄りに絞れとれば、もう一段上がるね。<br><br>14番, ハピ, 0.0, 482〜488kg で安定しとって、調教も脚取り確かの横ばいなんよ。斤量は前走から +0.5kg だけで、体調面ではプラスもマイナスも無いね。<br><br>15番, ルヴァレドクール, +0.3, 496→502→508kg と増えながら勝ち続けとって、身が入ってきた増え方と読んどるっちゃん。中2週でも好調持続の評価が出とるけん、前走 57kg から 58kg に増えるぶんを引いても少しプラスにしとくね。<br><br>16番, ムルソー, +0.3, 3か月半ぶりのみやこSを 518kg で叩いて、今回は叩き2走目なんよ。坂路を一杯に追って「意欲的な攻め内容」やけん上昇を見込めるし、体重も 510〜518kg で安定しとるね。<br><br>ステップ2.<br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.1, &quot;2&quot;: -0.3, &quot;3&quot;: 0.1, &quot;4&quot;: 0.1, &quot;5&quot;: 0.5, &quot;6&quot;: -0.2, &quot;7&quot;: -0.4, &quot;8&quot;: -0.2, &quot;9&quot;: 0.2, &quot;10&quot;: 0.4, &quot;11&quot;: 0.7, &quot;12&quot;: -0.2, &quot;13&quot;: 0.4, &quot;14&quot;: 0.0, &quot;15&quot;: 0.3, &quot;16&quot;: 0.3}, &quot;analysis_summary&quot;: &quot;馬体重は全頭未発表のため前走から増減ゼロで評価。ミッキーファイトは馬体重が一定で、調教『万全の態勢整う』に調子上向きと仕上がり最上位。シルバーレシオは成長しながら勝ち続けとって調教も上向き。ロードクロンヌは体重を安定して保っとって調教も高値安定。ダブルハートボンドとムルソーは叩き2走目の上昇を見込む。ラムジェットは昨年3着時より20kg前後重く太め残りの懸念、ドンインザムードは大敗後の良化が乏しい。ペリエールは馬体減が続き、ウィルソンテソーロは秋の連戦疲れと58kgへの斤量増を少し割り引いた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①叩き2走目の扱いが一貫しとらん：13番ダブルハートボンドと16番ムルソーはプラスなのに、4か月ぶりを叩いた2番ドンインザムードはマイナス。13番も前走から2か月空いとる。②評価文が時計に勝ちすぎとる：栗東坂路では13番ダブルハートボンドの時計が最も遅い組（1F 13.0）なのに+0.4、時計で上回る2番ドンインザムードは-0.3。5番シルバーレシオは終いが12.4→12.8と鈍っとる。美浦坂路では1番ヴァルツァーシャル（馬なり53.2-25.0-12.1）が15番ルヴァレドクール（強め53.3-25.6-12.3）より時計が上なのに付値は逆。③馬体重増の解釈が着順頼みになっとる：7番ラムジェットの+6kgは太め、15番の+6kgは成長、と読み分けとる。7番は評価文に『馬体はいいが』とあり、1F 11.6で-0.4は下げすぎでは。13番ダブルハートボンドは勝ったときより8〜10kg重く、7番と同じ物差しを当てるべき。④斤量の理由がデータと合わん：12番ウィルソンテソーロはフェブラリーSを58kgで2着、8番ペリエールも58〜59kgで走った経験がある。12番は5週あいて馬体重も安定。⑤美浦組6頭の中京への長距離輸送に触れとらん。特に11番ミッキーファイト（552kg・2か月ぶり・地方続き）の+0.7と、8番ペリエールの馬体重減に輸送の負担を入れたか確認を。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ヴァルツァーシャル, +0.2, 前走 510kg は 500〜510kg の安定した範囲で、シリウスSを勝ったときの 506kg にも近いっちゃん。美浦坂路を馬なりで 53.2-12.1 は 15番を強めで追った時計より上やけん、指摘どおり少し上げ直すね。<br><br>2番, ドンインザムード, -0.2, 前走 536kg は 530〜540kg のいつもの範囲で、叩き2走目なのは 13番や16番と同じなんよ。ただ評価が「さほど良化なく」の横ばいで、叩いた上積みを示すサインが無いけん、マイナスは残して -0.3 から少し戻すね。<br><br>3番, テンカジョウ, +0.1, 前々走 +14kg から前走 -10kg で 493kg、勝っとったころの 487〜489kg に戻りつつあるっちゃん。CWで反応良化の評価も出とって、56kg は牝馬で軽いぶん大きな負担にはならんけん少しプラス。<br><br>4番, パイロマンサー, +0.1, 間隔2か月、前走 521kg はこれまでの 503〜524kg の範囲内で、57kg も据え置きなんよ。坂路を末一杯に追って力強い脚捌きやけん、仕上がりは平均よりちょっと上と見とるよ。<br><br>5番, シルバーレシオ, +0.4, 506→512→516kg と、成長しながら勝ち続けとる3歳馬らしい増え方で、調子も上向きっちゃん。ただ馬なりとはいえ終いが 12.4→12.8 と鈍っとる点は指摘どおりやけん、+0.5 から少し下げるね。<br><br>6番, カズタンジャー, -0.2, 中6週で 514kg は許容範囲なんやけど、CWを一杯に追って 5F 69.9 は時計が地味なんよ。評価も「幾分上向くも」と煮え切らんけん、少し下げとくね。<br><br>7番, ラムジェット, -0.3, 昨年3着のときの 516kg から 530〜538kg までじわじわ増えて、その間に指数が落ちとるけん、この馬にとっては今の体は重いと読むっちゃん。ただ「馬体はいいが」の評価で 1F 11.6 も出とるけん、指摘を受けて -0.4 は下げすぎと判断して少し戻すね。<br><br>8番, ペリエール, -0.1, 58〜59kg で走れとる実績があるけん、斤量の理由は取り下げるね。492→488→482kg の減り方は気になるけど、昨年このレースの 484kg とほぼ同じで、8週あいてまずまず仕上がっとるけん、マイナスは小さくしとくよ。<br><br>9番, バトルクライ, +0.2, 508〜516kg で安定しとって、中2週でも疲れは見えんよ。美浦Wを馬なりで上積み十分の評価やけん、少しプラスにしとくね。<br><br>10番, ロードクロンヌ, +0.4, 500〜505kg の狭い幅を保っとって、中3週の 502kg で勝った前走の形を崩しとらんっちゃん。CWを強めに追って終い 11.4、評価は「高いレベルで安定」で、58kg も据え置き。仕上がりに不安が無いけん上げとくね。<br><br>11番, ミッキーファイト, +0.6, 馬体重は 541〜553kg、前走 552kg とずっと一定で、間隔をあけて勝った実績もあるけん、休み明けを割り引く必要は無いんよ。美浦Wで 64.9-11.6 を馬なり、評価は「万全の態勢整う」で調子も上向きと、調教はいちばん良い内容。ただ近走は輸送の短い南関東ばかりで、中京への長距離輸送は確かめられとらんけん、少しだけ割り引くね。<br><br>12番, ウィルソンテソーロ, -0.1, フェブラリーSを 58kg で2着しとるけん、斤量の理由は取り下げるね。今回は5週あいて馬体重も 485〜492kg で安定しとるけん、マイナスは調教で遅れた分だけにとどめるよ。<br><br>13番, ダブルハートボンド, +0.2, 叩き2走目で評価は「上昇気配窺える」、調子も上向きなんやけど、坂路の 1F 13.0 は今回いちばん遅い組なんよ。馬体重は増減ゼロと仮定すると 484kg で、勝ったときの 474〜476kg より 8〜10kg 重いけん、7番と同じ物差しで見て +0.4 から下げるね。<br><br>14番, ハピ, 0.0, 482〜488kg で安定しとって、調教も脚取り確かの横ばいなんよ。体調面ではプラスもマイナスも無いね。<br><br>15番, ルヴァレドクール, +0.2, 496→502→508kg と増えるのに合わせて指数も上がっとるけん、身が入った増え方と読むのは変えんよ。ただ坂路の時計は強めに追って 1番の馬なりより下やけん、+0.3 から少し下げるね。<br><br>16番, ムルソー, +0.3, 3か月半ぶりのみやこSを 518kg で叩いて、今回は叩き2走目なんよ。坂路を一杯に追って 53.8-12.3、評価は「意欲的な攻め内容」やけん上がり目を見込めるし、体重も 510〜518kg で安定しとるね。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.2, &quot;2&quot;: -0.2, &quot;3&quot;: 0.1, &quot;4&quot;: 0.1, &quot;5&quot;: 0.4, &quot;6&quot;: -0.2, &quot;7&quot;: -0.3, &quot;8&quot;: -0.1, &quot;9&quot;: 0.2, &quot;10&quot;: 0.4, &quot;11&quot;: 0.6, &quot;12&quot;: -0.1, &quot;13&quot;: 0.2, &quot;14&quot;: 0.0, &quot;15&quot;: 0.2, &quot;16&quot;: 0.3}, &quot;analysis_summary&quot;: &quot;指摘を受け入れた点は次のとおり。斤量の理由がデータと合わない12番と8番は、その理由を取り下げてマイナスを縮めた。13番は坂路の時計が最も遅く、勝ったときより8〜10kg重い仮定になるため、7番と同じ物差しで+0.4から+0.2に下げた。7番は評価文と1F11.6を踏まえて-0.3に戻した。坂路の時計の逆転を受けて1番を+0.2に上げ、15番を+0.2に下げた。5番は終いの鈍りで+0.4、11番は長距離輸送が確かめられていない分で+0.6とした。2番は叩き2走目という条件は同じだが、良化を示す評価が無いので-0.2のマイナスは残した。最上位は11番で変わらず、10番と5番が続く。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>血統</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、チャンピオンズC（中京ダ1800m・稍重）の血統分析ができたけん、並べるね。中京ダ1800は坂があって、スタミナと持続力が要るコース。稍重で少し時計が速くなるけん、ダート向きのスピードも効くっちゃん。<br><br>1番, ヴァルツァーシャル, +0.1, 父マクフィはマイル寄りやけど、母父エンパイアメーカーがダートの持続力を足しとる。1800〜2000の実績どおりで、血統から見てもこの距離に不安は無かよ。上げるのはわずかだけ。<br><br>2番, ドンインザムード, -0.3, 父アジアエクスプレス（ヘニーヒューズ系）に母父アグネスタキオンで、スピード寄りの配合。最近は1400〜1600が中心やけん、中京1800のGIで坂と持続力を問われると、血統的には少し長いと見とる。<br><br>3番, テンカジョウ, 0.0, 父サンダースノー（ダンチヒ系）に母父エンパイアメーカーで、2100まで持つダート配合。この条件で目立って有利とも不利とも言えんけん中立にしとる。<br><br>4番, パイロマンサー, +0.2, 父パイロ（エーピーインディ系）に母父ハードスパンで、パワーのあるダート中距離型。パイロ産駒は湿ったダートにも強いけん、稍重はちょっとプラス。<br><br>5番, シルバーレシオ, +0.6, 父ルヴァンスレーヴは3歳でこのチャンピオンズCを勝っとって、母父クロフネもパワー型のダート血統。父と同じ「3歳秋に中京1800」の条件で、血統の向きがはっきり合っとる。<br><br>6番, カズタンジャー, +0.1, 父ドレフォンは中距離ダートでも走る産駒を出しとるし、母父アサクサキングスはスタミナ型。1800は合うけど、目立った上積みとまでは言えんけん小さめのプラス。<br><br>7番, ラムジェット, +0.3, 父マジェスティックウォリアー（エーピーインディ系）に母父ゴールドアリュールで、ゴールドアリュールは中京ダートGIに強い血。去年このレースで3着しとる裏付けもあって、コース適性は高かよ。<br><br>8番, ペリエール, -0.4, 父ヘニーヒューズに母父フジキセキで、スピード寄りのマイラー配合。去年このレースで10着しとるし、中京1800の坂と持続力は血統的に長いと見とる。<br><br>9番, バトルクライ, -0.4, 父イスラボニータは芝寄りの種牡馬で、母父キングカメハメハ。ダートの実績は1400〜1600に偏っとって、1800のGIは血統の向きと合わんっちゃん。<br><br>10番, ロードクロンヌ, +0.1, 父リオンディーズは芝寄りやけど、母父ブライアンズタイムがダートのスタミナと渋った馬場への強さを足しとる。不良馬場の実績もあって稍重は苦にせん。<br><br>11番, ミッキーファイト, +0.3, 父ドレフォンのダート向きのパワーに、母父スペシャルウィークのスタミナが合わさった中距離ダートに向く配合。1800〜2000にぴたっと合う。<br><br>12番, ウィルソンテソーロ, +0.2, 母父Uncle Moのダート向きのスピードに、父キタサンブラックの持久力と年を重ねても衰えにくい成長力。最近は短い距離を使っとるけど、1800に戻るのは血統的にプラス。<br><br>13番, ダブルハートボンド, +0.3, 父キズナに母父Smoke Glacken（米国の快速血統）で、スピードと持続力のバランスがよか。不良馬場のみやこSで速い時計を出して勝っとるけん、稍重で時計が速くなるのはこの馬に向いとる。<br><br>14番, ハピ, 0.0, 父キズナに母父キングカメハメハで、2000以上もこなす配合。中京1800で特に浮きも沈みもせんけん中立にしとる。<br><br>15番, ルヴァレドクール, +0.1, 父ルヴァンスレーヴは中京1800に向く血やけど、母父ヨハネスブルグはスプリンター。1600から200m延びるのは配合の上ではプラスマイナスが打ち消し合うけん、わずかなプラスにとどめとる。<br><br>16番, ムルソー, +0.2, 父レイデオロは芝のキングカメハメハ系やけど、母父エンパイアメーカーがダートのパワーと持続力を足しとる。1800〜2000で先行して押し切る形と、血統の向きが合っとる。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.1, &quot;2&quot;: -0.3, &quot;3&quot;: 0.0, &quot;4&quot;: 0.2, &quot;5&quot;: 0.6, &quot;6&quot;: 0.1, &quot;7&quot;: 0.3, &quot;8&quot;: -0.4, &quot;9&quot;: -0.4, &quot;10&quot;: 0.1, &quot;11&quot;: 0.3, &quot;12&quot;: 0.2, &quot;13&quot;: 0.3, &quot;14&quot;: 0.0, &quot;15&quot;: 0.1, &quot;16&quot;: 0.2}, &quot;analysis_summary&quot;: &quot;中京ダ1800mの稍重は、坂と持続力に加えて速い時計への対応も問われる。父ルヴァンスレーヴが3歳でこのレースを勝っていて、母父クロフネと合わせ条件にはっきり合うシルバーレシオを最上位に置いた。中京ダートGIに強いゴールドアリュールを母父に持つラムジェット、ドレフォン×スペシャルウィークのミッキーファイト、湿った速い馬場に強いダブルハートボンドがそれに続く。スピード寄りのペリエール、芝寄りの父を持つバトルクライ、短距離寄りのドンインザムードは、1800のGIだと距離が長いと見て下げた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①近走が短距離であることを、2番ドンインザムード・9番バトルクライでは減点、12番ウィルソンテソーロでは『1800に戻るのはプラス』と逆向きに使っている。母父Uncle Moのスピードと7歳での短距離寄りを踏まえて整合を取れないか。②2番ドンインザムードの母父アグネスタキオンは皐月賞馬で中距離の血で、本馬はレパードS(ダ1800)の勝ち馬。一方、15番ルヴァレドクールは母父ヨハネスブルグ(スプリンター)で1800未経験なのに+0.1。2番の-0.3と15番の+0.1の並びは妥当か。③5番シルバーレシオの+0.6は『父が3歳でこのレースを勝った』という父の戦績の話に頼っていて、遺伝する適性の根拠としては弱くないか。11番ミッキーファイトを『ぴたっと合う』と書きながら+0.3で、言葉の強さと付値が食い違う。④去年の勝ち馬13番ダブルハートボンドと3着の7番ラムジェットが同じ+0.3。また13番の父キズナが芝の種牡馬である点を、母父がどこまで補うかの読みが抜けている。⑤芝の父＋ダートの母父という同じ型の中で、ダ1800〜1900の重賞を3勝している10番ロードクロンヌ(+0.1)が16番ムルソー(+0.2)より下である理由を、母父の違いで説明できるか。⑥同じ父ドレフォンの6番カズタンジャー(+0.1)と11番ミッキーファイト(+0.3)は理由がほぼ同じで、差は血統ではなく実績の格から来ていないか。⑦稍重のプラスが4番パイロマンサー・10番ロードクロンヌ・13番ダブルハートボンドにしか付いておらず、重・不良で実績のある5番シルバーレシオ・11番ミッキーファイトに馬場の言及がない。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ヴァルツァーシャル, +0.1, 父マクフィのマイル寄りの血を、母父エンパイアメーカーがダートの持続力で補っとる配合で、1800〜2000にちゃんと届く。稍重のマーチSと平安Sでも崩れとらんけん馬場も心配なかけど、上げるのはわずかだけにしとるよ。<br><br>2番, ドンインザムード, -0.1, 指摘どおり、母父アグネスタキオンは中距離の血で、本馬もレパードS（ダ1800）を勝っとる。父アジアエクスプレスのスピードで最近は短い距離に寄っとるけど、血統だけで1800を長いと決めつけるのは言い過ぎやったけん、小さいマイナスに直したっちゃん。<br><br>3番, テンカジョウ, 0.0, 父サンダースノー（ダンチヒ系）に母父エンパイアメーカーで、2100までこなすダート配合。この条件で浮きも沈みもせんけん中立のままにしとる。<br><br>4番, パイロマンサー, +0.2, 父パイロ（エーピーインディ系）に母父ハードスパンで、パワーのあるダート中距離型。パイロ産駒は湿ったダートにも強くて、本馬も稍重で2勝しとるけん、稍重はちょっとプラス。<br><br>5番, シルバーレシオ, +0.5, 「父がこのレースを勝った」は父自身の戦績で、遺伝する適性の根拠としては弱かったけん、そこは外したよ。それでも、父ルヴァンスレーヴの産駒の中距離ダート志向と、母父クロフネのパワーが噛み合っとる。重と稍重で勝ち負けしとるけん、湿った馬場もはっきり向いとって、ここは+0.5にしとる。<br><br>6番, カズタンジャー, +0.2, 父ドレフォンに母父アサクサキングス（菊花賞馬のスタミナ型）で、11番と同じ「ドレフォン＋スタミナの母父」の型。11番との差は実績の格から来とったけん、血統の評価をそろえて少し上げたっちゃん。<br><br>7番, ラムジェット, +0.3, 父マジェスティックウォリアー（エーピーインディ系）に母父ゴールドアリュールで、ゴールドアリュールは中京ダートのGIに強い血。父も母父もダートの血でそろっとるけん、コースへの向きは高かよ。<br><br>8番, ペリエール, -0.3, 父ヘニーヒューズに母父フジキセキで、スピード寄りのマイラー配合。中京1800の坂と持続力は血統的に少し長いと見とる。ただ、去年10着の着順は血統の話やないけん、そこは外して少し戻したよ。<br><br>9番, バトルクライ, -0.3, 父イスラボニータ（フジキセキ系、芝マイル型）で、ダートの実績も1400〜1600に偏っとる。母父キングカメハメハが距離をいくらか支えるけん、2番・8番と見比べて-0.3にそろえたっちゃん。<br><br>10番, ロードクロンヌ, +0.3, 父リオンディーズは芝寄りやけど、母父ブライアンズタイムがダートのスタミナと渋った馬場への強さを、エンパイアメーカーよりはっきり足しとる。稍重の平安Sを勝って、不良の日本テレビ盃でも3着しとって血統と実績が合っとるけん、16番より上に直したよ。<br><br>11番, ミッキーファイト, +0.3, 父ドレフォンのダート向きのパワーに、母父スペシャルウィークのスタミナが合わさった中距離ダート型。不良と稍重でも勝っとって湿った馬場は苦にせん。「ぴたっと合う」は言い過ぎやったけん、言葉のほうを付けた値に合わせたっちゃん。<br><br>12番, ウィルソンテソーロ, +0.1, 父キタサンブラックの持久力と母父Uncle Moのスピードで、配合としては1800に届く。ただ、7歳で短い距離に寄ってきとるのは2番・9番と同じ見方をせんといかんけん、「1800に戻るのはプラス」は取り下げて、わずかなプラスにしたよ。<br><br>13番, ダブルハートボンド, +0.3, 父キズナは芝の種牡馬やけど、母父Smoke Glacken（米国の快速ダート血統）がダートのスピードをしっかり補っとって、ダ1800で重賞を2勝しとる。不良で速い時計を出しとるけん、稍重はこの馬に向いとる。7番と同じ値なのは、血統から見た向きが同じくらいやけんで、去年の着順の差は血統の話やなかけん。<br><br>14番, ハピ, 0.0, 父キズナに母父キングカメハメハで、2000以上もこなす配合。中京1800で特に浮きも沈みもせんけん中立にしとる。<br><br>15番, ルヴァレドクール, 0.0, 父ルヴァンスレーヴは1800向きの血やけど、母父ヨハネスブルグはスプリンターで、本馬は1800を走ったことがない。プラスと言える根拠が薄かったけん、中立に直したっちゃん。<br><br>16番, ムルソー, +0.2, 父レイデオロ（キングカメハメハ系）の芝の血を、母父エンパイアメーカーがダートのパワーと持続力で補っとる。1800〜2000で先行して押し切る形と血統の向きが合っとるけど、湿った馬場の裏付けは10番より薄かよ。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.1, &quot;2&quot;: -0.1, &quot;3&quot;: 0.0, &quot;4&quot;: 0.2, &quot;5&quot;: 0.5, &quot;6&quot;: 0.2, &quot;7&quot;: 0.3, &quot;8&quot;: -0.3, &quot;9&quot;: -0.3, &quot;10&quot;: 0.3, &quot;11&quot;: 0.3, &quot;12&quot;: 0.1, &quot;13&quot;: 0.3, &quot;14&quot;: 0.0, &quot;15&quot;: 0.0, &quot;16&quot;: 0.2}, &quot;analysis_summary&quot;: &quot;批判者の指摘を受けて見直した。近走の距離の使い方を各馬でそろえた（12番を+0.2→+0.1、2番を-0.3→-0.1に戻した）。15番は母父がスプリンターで1800を走ったことがないため+0.1→0.0。5番は父自身の戦績を根拠から外し、配合と湿った馬場への強さで+0.6→+0.5。同じ父ドレフォンの6番と11番は、差が実績の格から来ていたので6番を+0.2に上げてそろえた。湿った馬場への強さを10番（母父ブライアンズタイム）・11番・5番にも反映し、10番を+0.3に上げた。8番・9番は着順に頼った分を外して-0.3にした。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>陣営</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、チャンピオンズカップを陣営の目で見たっちゃん。今年は乗り替わりがかなり多くて、騎手の取り合いがそのまま陣営の差になっとるとよ。<br><br>1番, ヴァルツァーシャル, +0.1, 斎藤新は4戦続けて乗っとって、シリウスSも勝たせとる。馬の癖は分かっとる騎手やけど、G1で格上の騎手と比べると後押しは小さめ。<br><br>2番, ドンインザムード, 0.0, 荻野極が5戦以上続けて乗っとるのは良い材料。ただG1の舞台での騎手の格は見劣りするけん、差し引きで中立にしたとよ。<br><br>3番, テンカジョウ, -0.1, 主戦の松山弘平がムルソーに回って、池添謙一に替わる。池添は大舞台に強いベテランやけど、手の内を知る主戦が離れたぶんだけ少し下げるね。<br><br>4番, パイロマンサー, +0.5, ルメールが前走のジャパンDCに続いて乗る。リーディング級の騎手が乗り続けるんは、陣営からの信頼の表れになっとる。<br><br>5番, シルバーレシオ, +0.3, ジャパンDCを勝たせた横山武史からC.デムーロへの乗り替わり。一流の短期免許騎手を呼んで乗せるあたり、陣営の勝負気配が見えるっちゃん。<br><br>6番, カズタンジャー, -0.4, 毎走のように騎手が替わったうえ、今回は若手の田山旺佑。G1で騎手の格がはっきり劣るけん、下げとくね。<br><br>7番, ラムジェット, +0.1, 三浦皇成がずっと乗り続けとって、去年のこのレースも3着に連れてきとる。継続騎乗のぶんだけ少し上げるけど、G1で勝ち切った実績はまだ薄いとよ。<br><br>8番, ペリエール, +0.2, 主戦の佐々木大輔から武豊へ乗り替わり。名手を乗せてくるのは陣営が狙っとる合図やけど、初めて乗るぶん少し割り引いたとよ。<br><br>9番, バトルクライ, -0.3, 原優介が続けて乗っとるけど、G1の大舞台やと騎手の格が足りん。陣営の後押しは期待しにくいっちゃん。<br><br>10番, ロードクロンヌ, +0.3, 横山和生が5戦以上続けて乗っとって、ルヴァレドクールやなくてこっちを選んどる。騎手が選んだ馬で、四位厩舎とのコンビも安定しとるとよ。<br><br>11番, ミッキーファイト, +0.5, 帝王賞と日本テレビ盃を勝たせた戸崎圭太が続けて乗る。田中博康厩舎は今ダートの大レースでいちばん勢いがある厩舎で、陣営の格は十分やね。<br><br>12番, ウィルソンテソーロ, +0.5, トップ騎手の川田将雅が5戦以上続けて乗っとって、ずっと手綱を任されとる。高木登厩舎の看板馬に川田が乗り続けとるのは心強いっちゃん。<br><br>13番, ダブルハートボンド, +0.6, デビューからずっと坂井瑠星が乗っとって、去年はこのレースをこのコンビ、この大久保厩舎で勝っとる。主戦がムルソーやなくてこっちを選んだのも大きいとよ。<br><br>14番, ハピ, 0.0, 前走は川田、今回は岩田望来に乗り替わり。騎手の格は悪くないけど上積みも無いけん、陣営の面では差が出らんね。<br><br>15番, ルヴァレドクール, -0.4, 主戦の横山和生がロードクロンヌに回って、石川裕紀人に替わる。騎手の格が下がって、手の内を知る主戦も手放したけん、はっきり下げるね。<br><br>16番, ムルソー, +0.2, 池江泰寿厩舎は名門で、松山弘平は前走に続いて2回目の騎乗。ただ主戦の坂井瑠星がダブルハートボンドを選んで離れとるけん、上げ幅は控えめにしたとよ。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.1, &quot;2&quot;: 0.0, &quot;3&quot;: -0.1, &quot;4&quot;: 0.5, &quot;5&quot;: 0.3, &quot;6&quot;: -0.4, &quot;7&quot;: 0.1, &quot;8&quot;: 0.2, &quot;9&quot;: -0.3, &quot;10&quot;: 0.3, &quot;11&quot;: 0.5, &quot;12&quot;: 0.5, &quot;13&quot;: 0.6, &quot;14&quot;: 0.0, &quot;15&quot;: -0.4, &quot;16&quot;: 0.2}, &quot;analysis_summary&quot;: &quot;騎手の取り合いがそのまま陣営の差になったレース。去年このレースを勝った坂井瑠星×大久保厩舎で継続騎乗のダブルハートボンドがいちばん上。継続騎乗のトップ騎手（川田のウィルソンテソーロ、ルメールのパイロマンサー）と、戸崎×田中博康厩舎のミッキーファイトがそれに続く。横山和生が選んだロードクロンヌ、C.デムーロへの乗り替わりで勝負気配のシルバーレシオも上げた。主戦がほかの馬に回ったルヴァレドクールとテンカジョウ、G1で騎手の格が足りないカズタンジャーとバトルクライは下げた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①主戦に選ばれた/離れられたの物差しが11番ミッキーファイトに当たっとらん。JBCクラシックなど3走乗ったルメールが4番パイロマンサーを選んだ点が減点されとらんのでは。②4番パイロマンサー(+0.5)はルメール2回目の騎乗で、16番ムルソー(松山2回目で+0.2)と理屈がずれとる。主戦の岩田望来から替わった点も触れとらん。5戦以上の継続に加えて主戦に選ばれた10番ロードクロンヌ(+0.3)より上にくる根拠が見えん。③初騎乗の割り引きが8番ペリエール(武豊)にだけかかって5番シルバーレシオ(C.デムーロ)にはかかっとらん。JpnIを勝たせた横山武史を手放した5番のほうが手放したものは大きいのでは。④厩舎の加点が11番・12番・13番だけ。同じ厩舎の1番・9番(高木登)や14番(大久保)との扱いの差を説明できるか。⑤9番バトルクライ(-0.3)と2番ドンインザムード(0.0)の差、15番ルヴァレドクールと6番カズタンジャーが同じ-0.4でよいか、14番ハピの乗り替わりを幸英明から見れば上積みと取れないか、を見直す余地あり。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ヴァルツァーシャル, +0.1, 斎藤新が4戦続けて乗っとって、シリウスSも勝たせとる。高木登厩舎の加点は同じ厩舎の3頭とも差を付けんことにしたけん、継続騎乗のぶんだけ少し上げるね。<br><br>2番, ドンインザムード, -0.1, 荻野極は5戦以上続けて乗っとって手の内は分かっとる。ただG1で騎手の格が見劣りするけん、9番と同じく少しだけ下げるね。<br><br>3番, テンカジョウ, -0.1, 主戦の松山弘平がムルソーに回って、池添謙一に替わる。池添は大舞台に強いベテランやけど、手の内を知る主戦が離れたぶんだけ少し下げるね。<br><br>4番, パイロマンサー, +0.3, ルメールの騎乗は2回目で、JpnIを勝たせた主戦の岩田望来から替わったもんやけん、+0.5 は付けすぎやった。それでもルメールがミッキーファイトやなくてこっちを選んだのは陣営にとって良い材料やけん、+0.3 に直したとよ。<br><br>5番, シルバーレシオ, +0.2, ジャパンDCを勝たせた横山武史を手放して、C.デムーロは今回が初めての騎乗。一流の短期免許騎手を呼んだ勝負気配はあるけど、ペリエールと同じように初騎乗のぶん割り引くね。<br><br>6番, カズタンジャー, -0.4, 毎走のように騎手が替わったうえ、今回は若手の田山旺佑。手の内を知る騎手がおらんし格もはっきり劣るけん、下げたままにしとくね。<br><br>7番, ラムジェット, +0.1, 三浦皇成がずっと乗り続けとって、去年のこのレースも3着に連れてきとる。継続騎乗のぶんだけ少し上げるけど、G1を勝ち切った実績はまだ薄いとよ。<br><br>8番, ペリエール, +0.2, 主戦の佐々木大輔から武豊へ乗り替わり。名手を乗せてくるのは陣営が狙っとる合図やけど、初めて乗るぶん少し割り引いとるとよ。<br><br>9番, バトルクライ, -0.2, 原優介が続けて乗っとるのはドンインザムードと同じで、G1で騎手の格が足りんのも同じ。差を付ける理由が無かったけん、2番に近づけて -0.2 にしたとよ。<br><br>10番, ロードクロンヌ, +0.4, 横山和生が5戦以上続けて乗っとって、ルヴァレドクールやなくてこっちを選んどる。継続騎乗に加えて主戦に選ばれたのは陣営の面でいちばん分かりやすい材料やけん、一段上げるね。<br><br>11番, ミッキーファイト, +0.4, 帝王賞と日本テレビ盃を勝たせた戸崎圭太が続けて乗るのは心強いっちゃん。ただJBCクラシックを勝たせたルメールがパイロマンサーに回っとるけん、主戦に離れられたぶんを他の馬と同じ物差しで少し引いたとよ。<br><br>12番, ウィルソンテソーロ, +0.5, トップ騎手の川田将雅が5戦以上続けて乗っとって、ずっと手綱を任されとる。厩舎の加点やなくて、トップ騎手が乗り続けとることだけで付けた +0.5 やけん、このままにするね。<br><br>13番, ダブルハートボンド, +0.6, デビューからずっと坂井瑠星が乗っとって、去年はこのレースをこのコンビとこの大久保厩舎で勝っとる。主戦がムルソーやなくてこっちを選んだのも大きいとよ。<br><br>14番, ハピ, +0.1, 4戦乗っとった幸英明から見たら、岩田望来は格が上がる乗り替わりになっとる。大久保厩舎は去年このレースを勝っとるけん、13番とそろえて厩舎のぶんも少し足したとよ。<br><br>15番, ルヴァレドクール, -0.3, 主戦の横山和生がロードクロンヌに回って、石川裕紀人に替わる。ただ石川は中堅の確かな騎手で、田山旺佑のカズタンジャーよりは一段ましやけん、-0.3 にしたとよ。<br><br>16番, ムルソー, +0.2, 池江泰寿厩舎は名門で、松山弘平は前走に続いて2回目の騎乗。ただ主戦の坂井瑠星がダブルハートボンドを選んで離れとるけん、上げ幅は控えめにしとるとよ。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.1, &quot;2&quot;: -0.1, &quot;3&quot;: -0.1, &quot;4&quot;: 0.3, &quot;5&quot;: 0.2, &quot;6&quot;: -0.4, &quot;7&quot;: 0.1, &quot;8&quot;: 0.2, &quot;9&quot;: -0.2, &quot;10&quot;: 0.4, &quot;11&quot;: 0.4, &quot;12&quot;: 0.5, &quot;13&quot;: 0.6, &quot;14&quot;: 0.1, &quot;15&quot;: -0.3, &quot;16&quot;: 0.2}, &quot;analysis_summary&quot;: &quot;主戦に選ばれたか、主戦に離れられたかを全馬同じ物差しで見直した。4番は2回目の騎乗で、主戦の岩田望来から替わっとることを入れて+0.5から+0.3に、11番はルメールに離れられたぶん+0.5から+0.4に、10番は継続騎乗のうえ主戦に選ばれとることを評価して+0.3から+0.4に変えた。初騎乗の割り引きは5番にもかけて+0.2にした。厩舎の加点は同じ厩舎どうしでそろえて、12番は川田の継続騎乗だけで+0.5のまま、14番は幸英明からの格上の乗り替わりと大久保厩舎のこのレースでの勝ちで+0.1にした。騎手の格が近い2番と9番は-0.1と-0.2に近づけ、15番は石川の格を6番より上に見て-0.3にした。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>全体批判・純粋予想</summary>
+<p style="margin:4px 0;"><b>全体批判・裁定(critic_gousei):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、チャンピオンズカップの合成スコアを見直したけん、結果を書くね。<br><br>**合成スコアで気になったところ**<br><br>- **12番ウィルソンテソーロ（19.0）は高すぎると思う。** 最近5走はJBCスプリント（1400m）、さきたま杯（1400m）、南部杯（1600m）、かしわ記念（1600m）と、ぜんぶ短い距離を使われとる。今回は前走から400mの距離延長になるし、7歳で調教も「遅れも実戦タイプ」止まりやけん、上位3頭の争いからは一歩下げるね。<br>- **13番ダブルハートボンド（19.9）は昨年の勝ち馬やけど、2位は少し高いと思う。** フェブラリーS3着のあと7か月休んで、復帰戦のレディスプレリュードは4着（0.9秒差）やった。叩き2戦目で調教も上向きの評価はあるけど、昨年のような出来に戻ったかはまだ分からん。<br>- **5番シルバーレシオ（16.7）は低すぎると思う。** ジャパンDCを勝った3歳馬で、東京ダービー2着、ユニコーンS1着と崩れとらん。調教は「豪快な伸び脚」で調子も上向き。斤量も57kgで1kg軽いけん、3着以内に入る力は十分あると見とる。<br>- **10番ロードクロンヌは、合成の3位よりもう少し上でよかと思う。** 4週前のみやこS（同じ1800m）を先行して勝って、スピード指数93.9。調教も「高いレベルで安定」。先行できる脚質は今回の稍重の馬場にも合っとるけん、2番手に上げるね。<br>- **6位以下では16番ムルソーに注意しとってね。** アンタレスSを逃げ切ったときのスピード指数94.2は、出走馬の中でも上の方。前走のみやこSは5着やけど0.6秒差やったけん、展開しだいで上位5頭に食い込むかもしれん。<br>- **11番ミッキーファイトの1位は妥当やね。** 通算14戦で3着を外したことがなくて、今年は帝王賞と日本テレビ盃を勝っとる。調教は「万全の態勢整う」。人気を考えても過信とは言えんけん、少し上積みしたよ。<br><br>**しずくの確定スコア**<br><br>11番, ミッキーファイト, 27%, 通算14戦で3着を外したことがなく、帝王賞と日本テレビ盃を連勝。調教も最上級の評価で、本命は動かさん。<br><br>10番, ロードクロンヌ, 20%, 前走のみやこSを先行して勝ち、スピード指数93.9。調教は安定しとって、稍重の馬場で先行できる強みもあるけん2番手に上げた。<br><br>5番, シルバーレシオ, 18%, ジャパンDCを勝った3歳馬で崩れが少なく、調教は「豪快な伸び脚」で上向き。合成では見落とされとった妙味のある1頭やけん、3番手に入れた。<br><br>13番, ダブルハートボンド, 17%, 昨年の勝ち馬で、このコースでのスピード指数94.9はメンバー最上位級。ただ休み明けの前走が4着で、出来が戻ったかはまだ分からんけん少し下げた。<br><br>12番, ウィルソンテソーロ, 12%, 最近は1400〜1600mばかりで、今回は400mの距離延長。7歳で調教も遅れとるけん、合成の評価は高すぎると判断した。<br><br>```json<br>{&quot;score&quot;: {&quot;11&quot;: 27, &quot;10&quot;: 20, &quot;5&quot;: 18, &quot;13&quot;: 17, &quot;12&quot;: 12}, &quot;analysis_summary&quot;: &quot;11番ミッキーファイトは崩れ知らずの安定感で本命のまま。10番ロードクロンヌはみやこS快勝の勢いと先行力を評価して2番手。合成で低かった3歳馬5番シルバーレシオ（ジャパンDC勝ち・調教上向き）を3番手に上げた。13番ダブルハートボンドは昨年の勝ち馬だが休み明けの前走4着で状態が不確かなため4番手。12番ウィルソンテソーロは最近1400〜1600mしか使っておらず距離延長と7歳を嫌って大きく下げた。6位以下では16番ムルソーの先行力に注意。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>純粋予想(pure):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、チャンピオンズCの全馬評価を出したけん見てね。中京1800mの稍重やけん、先行力と1800での実績を重く見たっちゃん。<br><br>11番, ミッキーファイト, 28%, 14戦して3着を外したことがなくて、帝王賞・日本テレビ盃・JBCクラシックとJpnIを勝ち続けとる。調教も「万全の態勢整う」で上向き（↗）やけん、ここは軸で間違いないと思うとよ。<br><br>13番, ダブルハートボンド, 17%, 去年のこのレースの勝ち馬で、中京1800mでスピード指数94.9を出しとる。休み明け2戦目で調子も↗、牝馬で56kgなのもプラスになっとるよ。<br><br>10番, ロードクロンヌ, 11%, 前走のみやこSを3番手から抜け出して指数93.9。平安Sも勝っとって先行力が安定しとるけん、稍重の中京でも崩れにくいと思うっちゃん。<br><br>5番, シルバーレシオ, 10%, 3歳でジャパンDCと東京ダービー2着の実績があって57kgで出られる。調教も「豪快な伸び脚」で↗やけん、古馬相手でも通用する可能性は十分あるよ。<br><br>12番, ウィルソンテソーロ, 8%, JpnIで2着が多くて力は一線級。ただ7歳になって最近は1400〜1600が中心やけん、1800での決め手は少し割り引いたっちゃん。<br><br>16番, ムルソー, 6%, アンタレスSを逃げ切って指数94.2を出しとるけど、前走のみやこSは2番手から5着。同じく前に行きたい10番ロードクロンヌとの兼ね合いが鍵になるとよ。<br><br>15番, ルヴァレドクール, 5%, 武蔵野Sを逃げ切って5連勝級の勢いがある。でも全部1600mでしか走っとらんけん、200m延びる今回は未知数として見たっちゃん。<br><br>4番, パイロマンサー, 5%, ルメール騎手が乗る3歳馬で、レパードSは僅差の2着。ただ前走のジャパンDCで5番シルバーレシオに0.7秒負けとるけん、その下に置いたよ。<br><br>1番, ヴァルツァーシャル, 3%, シリウスSを勝ってみやこSでも4着と堅実やけど、GIで勝ち負けするには決め手が一枚足らんと思うとよ。<br><br>7番, ラムジェット, 2.5%, 去年このレースで3着やったけど、前走のみやこSで12着と最近は崩れとる。調教の評価も「馬体はいいが」と歯切れが悪いっちゃん。<br><br>3番, テンカジョウ, 2%, 牝馬限定の交流重賞では堅実やけど、牡馬混合のJpnI（川崎記念）で7着に負けとるけん、ここでは力が足らんと見たよ。<br><br>8番, ペリエール, 2%, エルムSで2着はあったけど、GIではフェブラリーS10着、去年のこのレースも10着と壁に当たっとるっちゃん。<br><br>14番, ハピ, 1.5%, オープン特別やGIIIでは掲示板に来るけど勝ち切れん。7歳になって上積みも薄いと思うとよ。<br><br>2番, ドンインザムード, 1%, 1400〜1600mが主戦場で、前走の武蔵野Sは15着と大敗しとる。1800mへの距離延長も不安やけん低くしたっちゃん。<br><br>9番, バトルクライ, 1%, 根岸S2着のように短めの距離向きで、近走も勝ち切れとらんけん、GIの1800mは厳しいと見たよ。<br><br>6番, カズタンジャー, 1%, 近走は後方のまま伸びきれず、シリウスSで12着と精彩を欠いとるっちゃん。<br><br>```json<br>{&quot;score&quot;: {&quot;11&quot;: 28, &quot;13&quot;: 17, &quot;10&quot;: 11, &quot;5&quot;: 10, &quot;12&quot;: 8, &quot;16&quot;: 6, &quot;15&quot;: 5, &quot;4&quot;: 5, &quot;1&quot;: 3, &quot;7&quot;: 2.5, &quot;3&quot;: 2, &quot;8&quot;: 2, &quot;14&quot;: 1.5, &quot;2&quot;: 1, &quot;9&quot;: 1, &quot;6&quot;: 1}, &quot;analysis_summary&quot;: &quot;JpnIで崩れたことがなく調教も万全の11番ミッキーファイトが中心。対抗は中京1800mで去年勝った13番ダブルハートボンド。3番手は先行力が安定しとる10番ロードクロンヌと、3歳で上り調子の5番シルバーレシオ。12番ウィルソンテソーロは力上位でも距離適性で、15番ルヴァレドクールは距離延長で、16番ムルソーは先行争いで割り引いた。短距離型と近走で崩れとる馬は低評価。&quot;}<br>```<br><br>本命は11番ミッキーファイト、対抗は13番ダブルハートボンドで、そのあとに10番ロードクロンヌと5番シルバーレシオが続く形になったよ。<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header final"><span>期待値分析 — CC推定勝率 vs 市場オッズ（単勝）</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>順位</th><th>馬番</th><th>馬名</th><th>CC推定勝率</th><th>単勝オッズ</th><th>人気</th><th>期待値</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>11</td><td class="left horse-name">ミッキーファイト</td><td>15.9%</td><td>2.1</td><td>1</td><td class="ev-low">0.33</td></tr><tr><td>2</td><td>13</td><td class="left horse-name">ダブルハートボンド</td><td>11.0%</td><td>5.7</td><td>2</td><td class="ev-low">0.63</td></tr><tr><td>3</td><td>10</td><td class="left horse-name">ロードクロンヌ</td><td>10.6%</td><td>11.3</td><td>5</td><td class="ev-mid">1.20</td></tr><tr><td>4</td><td>12</td><td class="left horse-name">ウィルソンテソーロ</td><td>9.3%</td><td>8.2</td><td>4</td><td class="ev-low">0.76</td></tr><tr><td>5</td><td>5</td><td class="left horse-name">シルバーレシオ</td><td>9.1%</td><td>6.7</td><td>3</td><td class="ev-low">0.61</td></tr><tr><td>6</td><td>16</td><td class="left horse-name">ムルソー</td><td>7.4%</td><td>27.4</td><td>8</td><td class="ev-high">2.01</td></tr><tr><td>7</td><td>4</td><td class="left horse-name">パイロマンサー</td><td>6.1%</td><td>23.8</td><td>7</td><td class="ev-mid">1.46</td></tr><tr><td>8</td><td>15</td><td class="left horse-name">ルヴァレドクール</td><td>5.4%</td><td>50.7</td><td>12</td><td class="ev-high">2.71</td></tr><tr><td>9</td><td>1</td><td class="left horse-name">ヴァルツァーシャル</td><td>4.6%</td><td>36.1</td><td>9</td><td class="ev-mid">1.67</td></tr><tr><td>10</td><td>7</td><td class="left horse-name">ラムジェット</td><td>3.8%</td><td>44.7</td><td>11</td><td class="ev-mid">1.71</td></tr><tr><td>11</td><td>3</td><td class="left horse-name">テンカジョウ</td><td>3.8%</td><td>102.0</td><td>14</td><td class="ev-high">3.84</td></tr><tr><td>12</td><td>8</td><td class="left horse-name">ペリエール</td><td>3.3%</td><td>20.1</td><td>6</td><td class="ev-low">0.66</td></tr><tr><td>13</td><td>14</td><td class="left horse-name">ハピ</td><td>3.1%</td><td>87.9</td><td>13</td><td class="ev-high">2.75</td></tr><tr><td>14</td><td>2</td><td class="left horse-name">ドンインザムード</td><td>3.0%</td><td>37.0</td><td>10</td><td class="ev-mid">1.09</td></tr><tr><td>15</td><td>9</td><td class="left horse-name">バトルクライ</td><td>2.0%</td><td>129.8</td><td>15</td><td class="ev-high">2.56</td></tr><tr><td>16</td><td>6</td><td class="left horse-name">カズタンジャー</td><td>1.7%</td><td>197.4</td><td>16</td><td class="ev-high">3.42</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header ev"><span>券種別実質期待値</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>券種</th><th>組合せ</th><th>確率</th><th>オッズ</th><th>NetEV</th></tr></thead>
+<tbody>
+<tr><td>単勝</td><td class="left">11 ミッキーファイト</td><td>15.9%</td><td>2.1</td><td class="ev-low">0.30</td></tr><tr><td>複勝</td><td class="left">11 ミッキーファイト</td><td>43.4%</td><td>1.2</td><td class="ev-low">0.50</td></tr><tr><td>馬連</td><td class="left">11 ミッキーファイト-13 ダブルハートボンド</td><td>4.0%</td><td>6.2</td><td class="ev-low">0.21</td></tr><tr><td>ワイド</td><td class="left">11 ミッキーファイト-13 ダブルハートボンド</td><td>11.2%</td><td>3.0</td><td class="ev-low">0.29</td></tr><tr><td>馬単</td><td class="left">11 ミッキーファイト→13 ダブルハートボンド</td><td>2.1%</td><td>9.0</td><td class="ev-low">0.15</td></tr><tr><td>3連複</td><td class="left">10 ロードクロンヌ-11 ミッキーファイト-13 ダブルハートボンド</td><td>1.7%</td><td>17.7</td><td class="ev-low">0.24</td></tr><tr><td>3連単</td><td class="left">11 ミッキーファイト→13 ダブルハートボンド→10 ロードクロンヌ</td><td>0.3%</td><td>46.8</td><td class="ev-low">0.11</td></tr>
+</tbody></table>
+<p style="font-size:11px;color:#8E8E93;margin-top:8px;">※ハーヴィル公式による的中確率 / NetEV = 税引後期待値</p>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header final">
+<span>私はこう買う</span>
+<span class="badge">予算 0円</span>
+</div>
+<div class="section-body">
+<p style="font-size:14px;color:#8E8E93;">今回は購入見送り</p>
+</div></div>
+
+<div class="footer-version">v4.1</div>
+</div>
+</body>
+</html>
