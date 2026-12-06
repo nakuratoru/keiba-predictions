@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>りんくうステークス 2026/12/06 HANSHIN 11R (12/06 14:18 予想) — CCレポート</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: #F5F5F7; color: #1D1D1F; font-size: 14px; line-height: 1.6;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+  .race-header {
+    background: linear-gradient(135deg, #1D1D1F 0%, #2C2C2E 100%);
+    color: white; border-radius: 16px; padding: 28px 32px; margin-bottom: 28px;
+  }
+  .race-header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .race-header .meta { font-size: 13px; color: #EBEBF5; opacity: 0.8; }
+  .agent-section {
+    background: white; border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    margin-bottom: 20px; overflow: hidden;
+  }
+  .section-body { padding: 20px; }
+  .round-header {
+    background: #007AFF; color: white; padding: 12px 20px;
+    font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+  }
+  .round-header.critic { background: #AF52DE; }
+  .round-header.final { background: #1D1D1F; }
+  .round-header.ev { background: #FF9500; }
+  .round-header.diff { background: #34C759; }
+  .round-header .badge {
+    background: rgba(255,255,255,0.25); border-radius: 6px; padding: 2px 8px; font-size: 11px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #F2F2F7; padding: 8px 10px; text-align: center;
+    font-weight: 600; font-size: 12px; color: #3A3A3C;
+    border-bottom: 1px solid #E5E5EA; white-space: nowrap;
+  }
+  td {
+    padding: 8px 10px; border-bottom: 1px solid #F2F2F7;
+    text-align: center; vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F9F9FB; }
+  td.left { text-align: left; }
+  .horse-name { font-weight: 600; }
+  .waku-badge {
+    display: inline-block; min-width: 22px; height: 22px; border-radius: 4px;
+    padding: 0 3px; box-sizing: border-box;
+    font-size: 11px; font-weight: 700; text-align: center; line-height: 22px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .conf-bar { display: flex; align-items: center; gap: 6px; }
+  .conf-fill { height: 6px; border-radius: 3px; background: #007AFF; min-width: 2px; }
+  .conf-val { font-size: 12px; font-weight: 600; color: #3A3A3C; min-width: 32px; text-align: right; }
+  .trust-high { color: #34C759; font-weight: 600; }
+  .trust-mid { color: #FF9500; font-weight: 600; }
+  .trust-low { color: #FF3B30; font-weight: 600; }
+  .final-prediction {
+    background: #1D1D1F; color: white; border-radius: 12px;
+    padding: 24px; margin-bottom: 20px;
+  }
+  .final-prediction h2 { font-size: 16px; margin-bottom: 16px; color: #EBEBF5; }
+  .pick-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .pick-row:last-child { border-bottom: none; }
+  .pick-mark { font-size: 20px; width: 28px; text-align: center; }
+  .pick-name { font-size: 16px; font-weight: 700; flex: 1; }
+  .pick-jockey { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .pick-prob {
+    background: #007AFF; border-radius: 8px; padding: 4px 10px;
+    font-size: 13px; font-weight: 700;
+  }
+  .pick-pop {
+    background: rgba(255,255,255,0.12); border-radius: 8px; padding: 4px 10px;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .ev-high { color: #34C759; font-weight: 700; }
+  .ev-mid { color: #FF9500; font-weight: 600; }
+  .ev-low { color: #8E8E93; }
+  .analysis-text {
+    font-size: 14px; line-height: 1.8; color: #3A3A3C;
+    white-space: pre-wrap; margin-bottom: 16px;
+  }
+  .agent-section h3 {
+    font-size: 15px; font-weight: 600; color: #1D1D1F;
+    margin: 20px 0 8px;
+  }
+  .agent-section h3:first-of-type { margin-top: 12px; }
+  .diff-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .diff-card {
+    flex: 1; min-width: 200px; background: #F9F9FB;
+    border-radius: 10px; padding: 14px;
+  }
+  .diff-card .label { font-size: 11px; color: #8E8E93; margin-bottom: 4px; }
+  .diff-card .value { font-size: 15px; font-weight: 700; }
+  .diff-card .sub { font-size: 12px; color: #3A3A3C; margin-top: 2px; }
+  @media (max-width: 640px) {
+    .race-header { padding: 20px; }
+    .race-header h1 { font-size: 18px; }
+    .section-body { padding: 14px; }
+    td, th { padding: 6px 6px; font-size: 12px; }
+    .pick-name { font-size: 14px; }
+  }
+  .footer-version {
+    text-align: right; font-size: 11px; color: #999;
+    padding: 16px 0 0; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="race-header">
+  <h1>りんくうステークス 2026/12/06 HANSHIN 11R (12/06 14:18 予想)</h1>
+  <div class="meta">ダート1200m（右） | 不良 | 16頭立て | 5回 阪神 2日目 サラ系3歳以上 オープン （国際）（特指） ハンデ 16頭</div>
+</div>
+
+<div class="final-prediction">
+  <h2>最終予想</h2>
+  <div class="pick-row">
+    <div class="pick-mark">◎</div>
+    <div>
+      <div class="pick-name">11. ショウナンアビアス</div>
+      <div class="pick-jockey">北村 友一</div>
+    </div>
+    <div class="pick-prob">12.3%</div>
+    <div class="pick-pop">4番人気</div>
+  </div>  <div class="pick-row">
+    <div class="pick-mark">○</div>
+    <div>
+      <div class="pick-name">6. ファムエレガンテ</div>
+      <div class="pick-jockey">鮫島 克駿</div>
+    </div>
+    <div class="pick-prob">11.7%</div>
+    <div class="pick-pop">1番人気</div>
+  </div>  <div class="pick-row">
+    <div class="pick-mark">▲</div>
+    <div>
+      <div class="pick-name">3. メイショウホウレン</div>
+      <div class="pick-jockey">浜中 俊</div>
+    </div>
+    <div class="pick-prob">10.4%</div>
+    <div class="pick-pop">2番人気</div>
+  </div>
+</div>
+
+<div class="agent-section">
+<div class="round-header"><span>出馬表</span><span class="badge">16頭</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>番</th><th>馬名</th><th>性齢</th><th>斤量</th><th>騎手</th><th>馬体重</th></tr></thead>
+<tbody>
+<tr><td><span class="waku-badge" style="background:#FFFFFF;color:#000000;">1</span></td><td class="left horse-name">ムーヴ</td><td>牡7</td><td>55</td><td>西村 淳也</td><td>480(-16)</td></tr><tr><td><span class="waku-badge" style="background:#FFFFFF;color:#000000;">2</span></td><td class="left horse-name">ゲッティヴィラ</td><td>牡4</td><td>55</td><td>幸 英明</td><td>460(+6)</td></tr><tr><td><span class="waku-badge" style="background:#000000;color:#FFFFFF;">3</span></td><td class="left horse-name">メイショウホウレン</td><td>牡5</td><td>57</td><td>浜中 俊</td><td>516(-8)</td></tr><tr><td><span class="waku-badge" style="background:#000000;color:#FFFFFF;">4</span></td><td class="left horse-name">ドンレパルス</td><td>牡7</td><td>55</td><td>小崎 綾也</td><td>524(0)</td></tr><tr><td><span class="waku-badge" style="background:#FF0000;color:#FFFFFF;">5</span></td><td class="left horse-name">プレゼンティーア</td><td>牝5</td><td>52</td><td>松本 大輝</td><td>498(+4)</td></tr><tr><td><span class="waku-badge" style="background:#FF0000;color:#FFFFFF;">6</span></td><td class="left horse-name">ファムエレガンテ</td><td>牝4</td><td>54</td><td>鮫島 克駿</td><td>484(-2)</td></tr><tr><td><span class="waku-badge" style="background:#0000FF;color:#FFFFFF;">7</span></td><td class="left horse-name">エコロエイト</td><td>牡5</td><td>54</td><td>江田 照男</td><td>506(-2)</td></tr><tr><td><span class="waku-badge" style="background:#0000FF;color:#FFFFFF;">8</span></td><td class="left horse-name">エンヤラヴフェイス</td><td>牡5</td><td>55</td><td>川須 栄彦</td><td>506(+2)</td></tr><tr><td><span class="waku-badge" style="background:#FFFF00;color:#000000;">9</span></td><td class="left horse-name">ジョーメッドヴィン</td><td>牡5</td><td>57</td><td>吉村 誠之助</td><td>520(-2)</td></tr><tr><td><span class="waku-badge" style="background:#FFFF00;color:#000000;">10</span></td><td class="left horse-name">カルプスペルシュ</td><td>牝4</td><td>54</td><td>富田 暁</td><td>476(0)</td></tr><tr><td><span class="waku-badge" style="background:#00CC00;color:#FFFFFF;">11</span></td><td class="left horse-name">ショウナンアビアス</td><td>牡6</td><td>56</td><td>北村 友一</td><td>500(0)</td></tr><tr><td><span class="waku-badge" style="background:#00CC00;color:#FFFFFF;">12</span></td><td class="left horse-name">ポールセン</td><td>牡4</td><td>56</td><td>田口 貫太</td><td>486(-2)</td></tr><tr><td><span class="waku-badge" style="background:#FF8C00;color:#000000;">13</span></td><td class="left horse-name">エティエンヌ</td><td>せん7</td><td>54</td><td>吉田 隼人</td><td>512(-6)</td></tr><tr><td><span class="waku-badge" style="background:#FF8C00;color:#000000;">14</span></td><td class="left horse-name">グッジョブ</td><td>牡6</td><td>55</td><td>M.デムーロ</td><td>458(+4)</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">15</span></td><td class="left horse-name">グランフォーブル</td><td>牡6</td><td>54</td><td>酒井 学</td><td>482(-2)</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">16</span></td><td class="left horse-name">マニバドラ</td><td>牡6</td><td>57</td><td>松若 風馬</td><td>522(-2)</td></tr>
+</tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>モンテカルロ各試行</span><span class="badge">3モンテ試行</span></div>
+<div class="section-body">
+<p>◎○▲のばらつきが予想の揺らぎ。</p>
+<table><thead><tr><th>モンテ試行</th><th>◎</th><th>○</th><th>▲</th></tr>
+</thead><tbody>
+<tr><td>0</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ショウナンアビアス</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">6</span><span style="display:inline-block;margin-left:0.5em;">ファムエレガンテ</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">3</span><span style="display:inline-block;margin-left:0.5em;">メイショウホウレン</span></td></tr>
+<tr><td>1</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ショウナンアビアス</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">6</span><span style="display:inline-block;margin-left:0.5em;">ファムエレガンテ</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">3</span><span style="display:inline-block;margin-left:0.5em;">メイショウホウレン</span></td></tr>
+<tr><td>2</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ショウナンアビアス</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">6</span><span style="display:inline-block;margin-left:0.5em;">ファムエレガンテ</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">3</span><span style="display:inline-block;margin-left:0.5em;">メイショウホウレン</span></td></tr>
+</tbody></table>
+<p style="margin-top:1.5em;">
+券種別の一致度（◎○▲の組がどれだけ揃ったか、0〜1）。</p>
+<table><thead><tr>
+<th>単勝</th>
+<th>馬連</th>
+<th>馬単</th>
+<th>3連複</th>
+<th>3連単</th>
+</tr></thead><tbody><tr>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#34C759'>1.00</td>
+</tr></tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>エージェント別評価（全モンテ試行平均）</span></div>
+<div class="section-body">
+<p>実績/展開/体調/血統/陣営=補正P(-1〜+1)、基本=実績Pを(100/N)×(1+P)で%化、合成=基本×(1+Σ補正P·係数)を全馬で正規化した%、批判=σ合わせ後の批判者単体評価を合成スケールで全馬正規化した%(上位5頭のみ)、純粋=レース情報だけ見た pure の独立採点を全馬で正規化した%、最終=合成→批判→純粋を合成→正規化した CC推定勝率%。</p>
+<table><thead><tr><th>馬</th>
+<th>実績</th>
+<th>展開</th>
+<th>体調</th>
+<th>血統</th>
+<th>陣営</th>
+<th>合成</th><th>批判</th><th>純粋</th><th>最終</th></tr></thead><tbody>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">11</span><span style="display:inline-block;margin-left:0.5em;">ショウナンアビアス</span></td>
+<td>+0.52</td>
+<td>+0.33</td>
+<td>+0.23</td>
+<td>+0.40</td>
+<td>+0.10</td>
+<td>11.8</td>
+<td>11.4</td>
+<td>14.6</td>
+<td><b>12.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">6</span><span style="display:inline-block;margin-left:0.5em;">ファムエレガンテ</span></td>
+<td>+0.45</td>
+<td>+0.30</td>
+<td>+0.53</td>
+<td>+0.13</td>
+<td>-0.10</td>
+<td>10.8</td>
+<td>11.4</td>
+<td>14.8</td>
+<td><b>11.7</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">3</span><span style="display:inline-block;margin-left:0.5em;">メイショウホウレン</span></td>
+<td>+0.35</td>
+<td>+0.07</td>
+<td>+0.23</td>
+<td>+0.23</td>
+<td>+0.40</td>
+<td>10.0</td>
+<td>9.6</td>
+<td>12.2</td>
+<td><b>10.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">9</span><span style="display:inline-block;margin-left:0.5em;">ジョーメッドヴィン</span></td>
+<td>+0.13</td>
+<td>+0.27</td>
+<td>+0.43</td>
+<td>+0.23</td>
+<td>-0.10</td>
+<td>8.5</td>
+<td>8.4</td>
+<td>9.3</td>
+<td><b>8.6</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">12</span><span style="display:inline-block;margin-left:0.5em;">ポールセン</span></td>
+<td>+0.10</td>
+<td>+0.03</td>
+<td>+0.08</td>
+<td>+0.33</td>
+<td>-0.03</td>
+<td>7.5</td>
+<td>7.8</td>
+<td>7.9</td>
+<td><b>7.7</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">10</span><span style="display:inline-block;margin-left:0.5em;">カルプスペルシュ</span></td>
+<td>-0.03</td>
+<td>+0.07</td>
+<td>+0.20</td>
+<td>-0.10</td>
+<td>-0.17</td>
+<td>5.7</td>
+<td>-</td>
+<td>4.6</td>
+<td><b>5.5</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">4</span><span style="display:inline-block;margin-left:0.5em;">ドンレパルス</span></td>
+<td>-0.20</td>
+<td>-0.07</td>
+<td>+0.13</td>
+<td>+0.43</td>
+<td>-0.17</td>
+<td>5.5</td>
+<td>-</td>
+<td>5.0</td>
+<td><b>5.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">16</span><span style="display:inline-block;margin-left:0.5em;">マニバドラ</span></td>
+<td>-0.17</td>
+<td>-0.13</td>
+<td>+0.07</td>
+<td>+0.17</td>
+<td>+0.00</td>
+<td>5.2</td>
+<td>-</td>
+<td>5.6</td>
+<td><b>5.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">2</span><span style="display:inline-block;margin-left:0.5em;">ゲッティヴィラ</span></td>
+<td>-0.20</td>
+<td>-0.03</td>
+<td>+0.10</td>
+<td>+0.17</td>
+<td>+0.03</td>
+<td>5.2</td>
+<td>-</td>
+<td>5.3</td>
+<td><b>5.2</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">1</span><span style="display:inline-block;margin-left:0.5em;">ムーヴ</span></td>
+<td>-0.07</td>
+<td>-0.13</td>
+<td>+0.13</td>
+<td>-0.07</td>
+<td>+0.20</td>
+<td>5.7</td>
+<td>-</td>
+<td>3.0</td>
+<td><b>5.2</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">5</span><span style="display:inline-block;margin-left:0.5em;">プレゼンティーア</span></td>
+<td>-0.23</td>
+<td>+0.00</td>
+<td>+0.17</td>
+<td>+0.03</td>
+<td>+0.00</td>
+<td>4.8</td>
+<td>-</td>
+<td>5.6</td>
+<td><b>5.0</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">14</span><span style="display:inline-block;margin-left:0.5em;">グッジョブ</span></td>
+<td>-0.30</td>
+<td>-0.10</td>
+<td>+0.10</td>
+<td>+0.10</td>
+<td>+0.30</td>
+<td>4.6</td>
+<td>-</td>
+<td>3.2</td>
+<td><b>4.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">8</span><span style="display:inline-block;margin-left:0.5em;">エンヤラヴフェイス</span></td>
+<td>-0.20</td>
+<td>-0.10</td>
+<td>+0.10</td>
+<td>-0.10</td>
+<td>+0.00</td>
+<td>4.6</td>
+<td>-</td>
+<td>3.0</td>
+<td><b>4.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">7</span><span style="display:inline-block;margin-left:0.5em;">エコロエイト</span></td>
+<td>-0.37</td>
+<td>+0.07</td>
+<td>-0.12</td>
+<td>+0.30</td>
+<td>-0.23</td>
+<td>3.9</td>
+<td>-</td>
+<td>2.5</td>
+<td><b>3.6</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">13</span><span style="display:inline-block;margin-left:0.5em;">エティエンヌ</span></td>
+<td>-0.40</td>
+<td>-0.20</td>
+<td>+0.10</td>
+<td>-0.10</td>
+<td>+0.23</td>
+<td>3.5</td>
+<td>-</td>
+<td>1.5</td>
+<td><b>3.1</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">15</span><span style="display:inline-block;margin-left:0.5em;">グランフォーブル</span></td>
+<td>-0.43</td>
+<td>-0.20</td>
+<td>-0.15</td>
+<td>-0.13</td>
+<td>+0.03</td>
+<td>2.7</td>
+<td>-</td>
+<td>2.0</td>
+<td><b>2.5</b></td>
+</tr>
+</tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>各エージェントの思考</span><span class="badge">モンテ試行1</span></div>
+<div class="section-body">
+<p>確定◎○▲に最も近いモンテ試行1の全文。クリックで展開。</p>
+<details><summary>実績</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、りんくうSを実績の目で見たけん、結果を書くね。今回は不良馬場のダ1200で、ダートのオープン実績と指数がそろっとる馬を上にしとるよ。<br><br>1番, ムーヴ, -0.2, 3月の千葉S(OP)で2着0.1差、指数89.3があるけど、その後は京葉S(L)6着、水無月S8着、ラジオ日本賞11着と下り坂になっとる。昨年のりんくうSも13着やけん少し下げるね。<br><br>2番, ゲッティヴィラ, -0.3, オープンでは6着0.4差(指数87.9)が一番よくて、8着、10着、9着、7着と掲示板に一度も入っとらん。この格ではまだ足りん数字やね。<br><br>3番, メイショウホウレン, +0.2, 昨年のりんくうSの勝ち馬で、福島テレビ賞4着0.1差(91.0)、藤森S3着0.4差(87.6)とオープンで通用しとる。ただ前走の室町Sは12着2.1差(65.9)で、トップハンデの57kgやけん上げるのは少しだけにしとる。<br><br>4番, ドンレパルス, -0.2, 初風S(3勝)を勝ったときの指数は86.3。オープンに上がった藤森Sは9着1.1差(79.9)で、格の壁がまだ残っとる7歳馬やね。<br><br>5番, プレゼンティーア, -0.2, 3勝を勝ってから上がったオープンでは7着0.4差(87.9)が一番で、前走のラジオ日本賞は15着2.0差(69.9)。52kgの軽ハンデでも実績面の裏付けは弱いと。<br><br>6番, ファムエレガンテ, +0.5, 前走の室町S(OP)で2着0.3差(87.0)、福島テレビ賞は3着0.0差で指数92.0と、オープンの上位で走れとる。4歳で上り調子なうえ54kgやけん、はっきり上げるね。<br><br>7番, エコロエイト, -0.4, 3勝の勝ち鞍は指数81.8止まり。オープンでは京葉S9着0.9差、藤森S12着1.8差(71.8)と通用しとらん。<br><br>8番, エンヤラヴフェイス, -0.2, 上越S(3勝)を勝ったときの指数は79.2と低めで、初めてのオープンの藤森Sは7着0.9差(82.2)。上の格ではまだ一枚足りんね。<br><br>9番, ジョーメッドヴィン, +0.2, 前走の室町S(OP)で3着0.5差(84.8)。芝の重賞やオープンでも青函S6着0.2差(87.6)があって、相手の格には慣れとる。ダートでの指数はまだ中くらいやけん、少しだけ上げるね。<br><br>10番, カルプスペルシュ, +0.1, 芝ではシルクロードS(GIII)4着0.1差(92.9)、函館SS(GIII)5着0.3差(88.8)と重賞級の数字がある。ただダートで走った実績が見えんけん、上げるのは少しにとどめとる。<br><br>11番, ショウナンアビアス, +0.6, 同じ阪神ダ1200の水無月S(稍重)で2着0.0差、指数92.4。重馬場のラジオ日本賞も5着0.2差(90.0)で、ダート組では指数が一番高かよ。なにわSも勝っとって、このコースの実績もしっかりしとる。<br><br>12番, ポールセン, +0.1, オープンとリステッドで4着、4着、5着、7着と安定して0.5〜0.7差に来とって、指数は86〜88。前走の芝1000m・17着は条件が違いすぎるけん度外視しとる。<br><br>13番, エティエンヌ, -0.5, オープンとリステッドで11着、13着、6着、11着、7着。前走の室町Sも11着1.4差(74.7)で、オープンの壁がはっきりしとる。<br><br>14番, グッジョブ, -0.4, 前走の藤森S5着0.8差(83.3)が一番よくて、ほかのオープン・リステッドは9〜15着と大敗が続いとる。<br><br>15番, グランフォーブル, -0.5, 14か月ぶりの実戦で、初めてのオープン。3勝はダ1400(87.2)で勝っとるけど、1200では8着や15着と大敗が多いと。<br><br>16番, マニバドラ, -0.2, 京葉S(L)3着0.2差(89.5)の一発はあるけど、ほかは13着、13着、16着、10着とムラが大きか。57kgのハンデも楽やないね。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.2, &quot;2&quot;: -0.3, &quot;3&quot;: 0.2, &quot;4&quot;: -0.2, &quot;5&quot;: -0.2, &quot;6&quot;: 0.5, &quot;7&quot;: -0.4, &quot;8&quot;: -0.2, &quot;9&quot;: 0.2, &quot;10&quot;: 0.1, &quot;11&quot;: 0.6, &quot;12&quot;: 0.1, &quot;13&quot;: -0.5, &quot;14&quot;: -0.4, &quot;15&quot;: -0.5, &quot;16&quot;: -0.2}, &quot;analysis_summary&quot;: &quot;実績の上位はショウナンアビアス(同じ阪神ダ1200の水無月S2着0.0差・指数92.4、重馬場のOPも5着0.2差)とファムエレガンテ(室町S2着、福島テレビ賞3着0.0差・指数92.0)。昨年の覇者メイショウホウレンと室町S3着のジョーメッドヴィンを少し上げた。カルプスペルシュは芝重賞級の指数があるがダート実績が無いため少しだけ。OPで掲示板に乗れていないエティエンヌ・グッジョブ・エコロエイトと、14か月ぶりのグランフォーブルを下げた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>(1)3番メイショウホウレン: 抑えた理由の『トップハンデ57kg』は9番・16番も同じ57kg。好走した3走(91.0/88.7/87.6)はどれも58kgで、今回は1kg軽くなる。6番の92.0は55kgで出した数字なので、斤量を考えると3番はほぼ同等以上。+0.2で6番(+0.5)と0.3差がつく理由が説明できていない。(2)12番ポールセン+0.1と2番ゲッティヴィラ-0.3: 同じラジオ日本賞で86.8と85.8、指数の差は1.0だけ。2番の減点は着順(掲示板外)に寄りすぎていないか。(3)9番ジョーメッドヴィン+0.2: ダートは室町Sの84.8の1走だけ。10番には『ダート実績なし』の割引をかけたのに、9番は芝OPの数字で上げていて扱いがそろっていない。3着の着順に引っ張られていないか。(4)10番カルプスペルシュ: ダートで能力を示した証拠がないのにプラスにしてよいか、±0以下が筋ではないか。(5)1番ムーヴ-0.2: OPで89.3(2着)と88.4を出しているのに、OPで通用した数字のない4番・8番と同じ値になっている。(6)11番ショウナンアビアス+0.6: 福島テレビ賞14着(78.1)と芝13着が理由に書かれていない。ムラの大きさが同程度の6番・3番との並びは、最高値だけで決めていないか見直す余地がある。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ムーヴ, -0.1, 3月の千葉S(OP)で2着0.1差・指数89.3、京葉S(L)で6着0.3差・88.4と、オープンで通用する数字は持っとる。ただ近2走は83.6と83.9まで落ちとる7歳馬やけん、オープン実績の無い4番・8番よりは上にして、少しだけ下げるね。<br><br>2番, ゲッティヴィラ, -0.2, ラジオ日本賞の85.8は12番の86.8と1.0しか差が無くて、福島テレビ賞でも6着0.4差・87.9を出しとるけん、着順で引きすぎとった分は戻すね。それでも栗東Sの75.3、天王山Sの77.6と崩れる回があって、まだ少し割り引く。<br><br>3番, メイショウホウレン, +0.35, 好走した3走(91.0/88.7/87.6)はどれも58kgで出した数字で、今回は57kg。オープン上位で走れる力は6番とほぼ同じ水準やね。前走の室町S12着・65.9と千葉S12着・74.9の大敗が2回あるけん、6番より少し下に置いとる。<br><br>4番, ドンレパルス, -0.2, 初風S(3勝)を勝ったときの指数は86.3。オープンに上がった藤森Sは9着1.1差・79.9で、格の壁がまだ残っとる7歳馬やね。<br><br>5番, プレゼンティーア, -0.2, 3勝を勝ってから上がったオープンでは福島テレビ賞の7着0.4差・87.9が一番で、前走のラジオ日本賞は15着2.0差・69.9。52kgの軽ハンデでも実績の裏付けは弱かよ。<br><br>6番, ファムエレガンテ, +0.45, 前走の室町S(OP)で2着0.3差・87.0、福島テレビ賞は3着0.0差・92.0とオープンの上位で走れとる。ただ92.0は55kgで出した数字で、天王山S7着・79.9や大和S15着もあるけん、3番との差は詰めたね。<br><br>7番, エコロエイト, -0.4, 3勝の勝ち鞍は指数81.8止まり。オープンでは京葉S9着0.9差、藤森S12着1.8差・71.8と通用しとらん。<br><br>8番, エンヤラヴフェイス, -0.2, 上越S(3勝)を勝ったときの指数は79.2と低めで、初めてのオープンの藤森Sは7着0.9差・82.2。上の格ではまだ一枚足りんね。<br><br>9番, ジョーメッドヴィン, 0.0, ダートで走ったのは室町Sの3着0.5差・84.8の1回だけで、指数はオープンの平均くらい。芝のオープンの数字で上げとったのは10番の扱いと揃っとらんかったけん、中立に戻すね。<br><br>10番, カルプスペルシュ, 0.0, 芝ではシルクロードS(GIII)4着0.1差・92.9と重賞級の数字があるけど、ダートで能力を示した実績が一走も無か。過去の実績からは強いとも弱いとも言えんけん、中立にしとる。<br><br>11番, ショウナンアビアス, +0.55, ダートの4走は92.4、90.0、87.9、78.1で、福島テレビ賞14着の崩れを入れても平均87.1は出走馬で一番高か(6番は81.9、3番は81.6)。同じ阪神ダ1200の水無月Sで2着0.0差、重馬場のラジオ日本賞でも5着0.2差やけん、上位は変わらん。ただムラの分は少し引いとる。<br><br>12番, ポールセン, +0.1, オープンとリステッドで4着、4着、5着、7着と0.5〜0.7差に来続けとって、指数は86〜88で安定しとる。前走の芝1000m・17着は条件が違いすぎるけん度外視しとるよ。<br><br>13番, エティエンヌ, -0.5, オープンとリステッドで11着、13着、6着、11着、7着。前走の室町Sも11着1.4差・74.7で、オープンの壁がはっきりしとる。<br><br>14番, グッジョブ, -0.4, 前走の藤森S5着0.8差・83.3が一番よくて、ほかのオープン・リステッドは9〜15着と大敗が続いとる。<br><br>15番, グランフォーブル, -0.5, 14か月ぶりの実戦で、初めてのオープン。3勝はダ1400(87.2)で勝っとるけど、1200では8着や15着と大敗が多かよ。<br><br>16番, マニバドラ, -0.2, 京葉S(L)3着0.2差・89.5が一回あるだけで、ほかは13着、13着、16着、10着とムラが大きか。57kgのハンデも楽やないね。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.1, &quot;2&quot;: -0.2, &quot;3&quot;: 0.35, &quot;4&quot;: -0.2, &quot;5&quot;: -0.2, &quot;6&quot;: 0.45, &quot;7&quot;: -0.4, &quot;8&quot;: -0.2, &quot;9&quot;: 0.0, &quot;10&quot;: 0.0, &quot;11&quot;: 0.55, &quot;12&quot;: 0.1, &quot;13&quot;: -0.5, &quot;14&quot;: -0.4, &quot;15&quot;: -0.5, &quot;16&quot;: -0.2}, &quot;analysis_summary&quot;: &quot;批判を検証して6点とも見直した。3番は58kgで91.0/88.7/87.6を出しとって今回は1kg軽いけん+0.35に上げ、92.0が55kgの数字やった6番は+0.45にして差を0.1まで詰めた。2番は12番との指数差が1.0しか無いけん-0.2に戻した。ダートの実績が1走(84.8)だけの9番と、ダートで走っとらん10番は、扱いを揃えて0.0にした。1番はOPで89.3/88.4を出した実績を認めて、OP実績の無い馬より上の-0.1。11番は福島テレビ賞の崩れを入れてもダート4走の平均87.1が出走馬で一番高く首位は変えんけど、ムラの分を引いて+0.55にした。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>展開</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキー、りんくうSを展開の目で読んでみたけん、見てね。<br><br>**想定シナリオ**：阪神ダ1200mは、2コーナー奥の芝からスタートして下り坂を走り、直線が短いうえにゴール前に急坂があるコースっちゃん。今日は不良馬場やけん脚抜きが良くて時計は速くなる。基本は前が止まりにくい馬場になっとるとよ。<br>ただ、今回はハナ候補がかなり多いと。3メイショウホウレン、5プレゼンティーア、12ポールセン、15グランフォーブル、16マニバドラがおって、そこに7エコロエイトと、初ダートの10カルプスペルシュも前に行きそう。芝スタートで外枠の15と16が勢いよく出て、内から3と5も譲らんかったら、テンの3Fは33秒台の速い流れになりそうっちゃん。<br>前の集団はやり合って脚を使うけん、一番得をするのは「その直後の4〜7番手で脚をためる好位差し」と読んだと。後方一気の馬は、速い馬場と短い直線のせいで届ききらん可能性も残るけん、上げ幅は控えめにしとる。<br>別のシナリオとして、内の3と5が楽にハナを取って隊列がすんなり決まれば、前残りもありうる。だけん逃げ馬を大きくは下げとらんよ。<br><br>1番, ムーヴ, -0.2, 後方から脚を伸ばす追込型で、最内枠やけん馬群に包まれやすく芝を走る距離も短いと。ハイペースは追い風やけど、捌けるかどうかのリスクのほうが大きい。<br><br>2番, ゲッティヴィラ, -0.2, 中団より後ろで運ぶタイプで内枠、テンの加速で外の馬に被されやすいけん、位置を取れん懸念があると。<br><br>3番, メイショウホウレン, 0.0, 内枠の逃げ・先行馬で、不良馬場とラチ沿いは追い風。ただ外から速い馬が何頭も来るけん楽な単騎逃げは望めんし、前走は位置を落としとる。プラスとマイナスで相殺して中立にしたと。<br><br>4番, ドンレパルス, -0.2, 最近は中団より後ろからの競馬が中心で、内枠から外へ出すのにロスが出やすいと。速い馬場で後ろからでは苦しい。<br><br>5番, プレゼンティーア, +0.1, 52kgの軽ハンデで前に行けるけん、内からハナや2番手は取りやすいと。ただ先行争いに巻き込まれる形になるけん、上げ幅はわずかにしとる。<br><br>6番, ファムエレガンテ, +0.5, 3〜5番手で運べる好位型で、中ほどの枠から先行集団の直後で脚をためられるっちゃん。ハイペースで前がやり合う展開には一番はまる位置取りとよ。<br><br>7番, エコロエイト, 0.0, 3勝クラスでは逃げとったけど、オープンでは中団より前どまり。今回は先行馬が多くて主導権は取れんし、展開での上積みも削られもない。<br><br>8番, エンヤラヴフェイス, +0.1, 後方から上がり34秒台の脚を使う馬で、ハイペースになれば差し込める余地があるとよ。ただ速い馬場と短い直線やけん、届ききらんこともあるけん小幅のプラス。<br><br>9番, ジョーメッドヴィン, +0.3, 6〜7番手の中団前で運べて、芝のスプリントを使ってきたけん芝スタートでの加速も見込めるっちゃん。先行争いの直後で待てる、ちょうどいい位置取りになる。<br><br>10番, カルプスペルシュ, +0.1, 芝スタートなら芝馬のスピードで楽に好位を取れるし、不良の速いダートは芝的なスピードが活きるとよ。ただ初ダートで砂をかぶったときの反応は分からんけん、わずかなプラス。<br><br>11番, ショウナンアビアス, +0.3, 5〜8番手の中団前で運べて、外寄りの枠やけん芝を長く走れるっちゃん。重・稍重のダートで2着、5着と、脚抜きのいい馬場での好走歴もあると。<br><br>12番, ポールセン, +0.1, 先行力があって外寄りの枠から芝スタートで前を取りやすいと。重馬場でも2-2の位置で運べとるけど、先行争いに加わる分、上げ幅は小さめ。<br><br>13番, エティエンヌ, -0.3, 16-16の最後方から運ぶ追込型で、外枠やけん距離のロスも大きいと。速い馬場で前が止まりにくいけん、展開面では厳しい。<br><br>14番, グッジョブ, 0.0, 中団より後ろからの差しで、外枠から外を回して脚を伸ばす形になると。ハイペースなら差せる余地はあるけど決め手は控えめで、中立。<br><br>15番, グランフォーブル, -0.3, 逃げてこそのタイプで、外枠の芝スタートで前には行けるとよ。ただ1年2か月ぶりの休み明けで、先行馬だらけのハナ争いを主導すると脚を使わされて、最後の坂で止まりやすい。<br><br>16番, マニバドラ, -0.1, 先行力はあって大外の芝スタートは加速に有利。ただハナを取れんかったら3〜4コーナーで外を回らされるし、先行争いにも巻き込まれるけん、わずかに割引。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.2, &quot;2&quot;: -0.2, &quot;3&quot;: 0.0, &quot;4&quot;: -0.2, &quot;5&quot;: 0.1, &quot;6&quot;: 0.5, &quot;7&quot;: 0.0, &quot;8&quot;: 0.1, &quot;9&quot;: 0.3, &quot;10&quot;: 0.1, &quot;11&quot;: 0.3, &quot;12&quot;: 0.1, &quot;13&quot;: -0.3, &quot;14&quot;: 0.0, &quot;15&quot;: -0.3, &quot;16&quot;: -0.1}, &quot;analysis_summary&quot;: &quot;阪神ダ1200m不良で脚抜きが良く時計は速いが、3・5・12・15・16に7・10も加わって先行勢が多く、テン33秒台のハイペースを想定。先行争いの直後で脚をためられる好位・中団前の6ファムエレガンテを最上位に、9ジョーメッドヴィンと11ショウナンアビアスを上げた。ハナ争いを主導しそうな休み明けの15と大外の16、内枠の追込・差し勢(1・2・4)、最後方の13は割引。内の逃げ馬がすんなり隊列を決める前残りシナリオも残るので、逃げ馬は大きく下げていない。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①前提が混ざっている：4番ドンレパルス・13番エティエンヌは『速い不良馬場で前が止まらない』で減点、8番エンヤラヴフェイスは『ハイペースで差せる』で加点、14番グッジョブも下げていない。どちらの決着を想定するか一つに決めて揃え直す余地はないか。②8番エンヤラヴフェイス(+0.1)と13番エティエンヌ(-0.3)は通過順がほぼ同じ追込で、0.4差の説明がつかない。上がり34秒台も2走だけ。1番ムーヴの末脚とも大差がない。③7番エコロエイトもOPで3-5の位置を取れているのに0.0。6番ファムエレガンテ(+0.5)と同じ『主導権を取らない』が逆向きに評価されている。④6番ファムエレガンテは3枠で内寄り。2番ゲッティヴィラの減点理由（内枠で外に被される）が当てはまらないか。前に行きすぎた天王山Sは7着で、6〜8番手の9番ジョーメッドヴィン・11番ショウナンアビアスより上に置く根拠は弱くないか。⑤3番メイショウホウレン(0.0)と5番プレゼンティーア(+0.1)は内の先行馬どうしで理由が逆を向いている。5番プレゼンティーアは前走の重馬場で4-5から15着。⑥誰がハナで誰が番手かが決まっていない。15番グランフォーブルの減点は休み明けという状態面が主で、16番マニバドラ(-0.1、京葉Sは3-3で3着)との差を展開面で説明できるか。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>批判者の指摘を受けて、展開の想定を一つに決めて全馬を揃え直したと。<br><br>**想定する展開**<br>- 15番グランフォーブルが外の芝スタートからハナを取りに行って、内の3番メイショウホウレンも引かんけん、この2頭でハナを争うと。<br>- 外の2列目には12番ポールセンと16番マニバドラ、内の2列目には5番プレゼンティーア。そのすぐ後ろの好位に6番ファムエレガンテと7番エコロエイト。<br>- 9番ジョーメッドヴィンと11番ショウナンアビアスは6〜8番手。<br>- 先行馬が多いけんペースは速くなるけど、不良の速い馬場で前もそう止まらん。勝負になるのは「先行争いの直後〜中団の前」で、最後方からの追込は届きにくいと見とる。この想定を全馬に当てはめたと。<br><br>**指摘ごとの判断**<br>- **①前提の混在**：受け入れたと。追込馬（1・4・8・13・14番）を同じ理由でそろって小さく割り引いたけん、8番だけ加点になっとった矛盾は消えとる。<br>- **②8番と13番の0.4差**：納得したと。どっちも追込やけん差は枠の内外だけにして、8番 −0.1、13番 −0.2 に詰めた。<br>- **③7番エコロエイト**：OPでも3〜5番手は取れとるけん、+0.2 に上げたと。<br>- **④6番ファムエレガンテ**：内寄りの枠で外から来る先行馬に寄られる可能性と、天王山Sで前に行きすぎて7着やった件を汲んで、+0.3 に下げて9番・11番と同じ幅にしたと。<br>- **⑤3番と5番**：内の先行馬どうしは同じ理屈で 0.0 にそろえた。12番も先行争いの当事者として同じ扱いで 0.0。<br>- **⑥15番グランフォーブル**：減点理由から休み明け（体調派の領域）を外したと。展開面の理由として、ハナ以外に形が無いけん8枠から内へ切れ込んで脚を使わされる点だけを残して −0.2。16番マニバドラは3番手でも運べる分、−0.1 のまま。<br><br>1番, ムーヴ, -0.2, 最後方近くから運ぶ追込で、不良の速い馬場ではハイペースでも前が止まりきらんと。最内枠やけん包まれて捌けんリスクもあって、割引。<br><br>2番, ゲッティヴィラ, -0.2, 中団より後ろで運ぶタイプで、1枠から外の速い馬に被されて位置を下げやすいと。前が残りやすい馬場では不利。<br><br>3番, メイショウホウレン, 0.0, 内の逃げ・先行馬で、ラチ沿いと前が止まりにくい馬場は追い風になると。ただ15番とのハナ争いで脚を使わされるけん、プラスとマイナスで中立。<br><br>4番, ドンレパルス, -0.2, 最近は14-14など中団より後ろからの競馬で、前が残りやすい不良馬場ではそこから届きにくいと。内枠から外へ出すロスもある。<br><br>5番, プレゼンティーア, 0.0, 52kgで内から2列目を取れるけど、先行争いの当事者になるのは3番と同じ構図になると。前走の重馬場で4-5から失速しとって、内の先行馬としては3番と同じ評価にしたと。<br><br>6番, ファムエレガンテ, +0.3, 3〜5番手で脚をためられる好位型で、ハナ争いの直後に収まれれば一番おいしい位置になると。ただ内寄りの枠で外の先行馬に寄られる恐れと、天王山Sのように前に行きすぎて失速する形もあって、上げ幅は抑えたと。<br><br>7番, エコロエイト, +0.2, OPでも3-5や9-7の位置を取れとって、自分でハナを切らんでも好位で運べると。先行争いの直後で待てる位置取りが見込めるけん、小幅のプラス。<br><br>8番, エンヤラヴフェイス, -0.1, 後方からの追込で、速い不良馬場では前が止まりきらず届きにくいと。中ほどの枠で外へ出しやすい分、13番より割引は小さめ。<br><br>9番, ジョーメッドヴィン, +0.3, 6〜7番手の中団前で運べて、芝のスプリントを使ってきたけん芝スタートの加速も見込めるっちゃん。先行争いの直後で待てる、今回の展開にちょうどいい位置取りになる。<br><br>10番, カルプスペルシュ, +0.1, 芝馬のスピードで芝スタートから楽に好位を取れるし、速い不良ダートも合いそうと。ただ初ダートで砂をかぶったときの反応は読めんけん、わずかなプラス。<br><br>11番, ショウナンアビアス, +0.3, 5〜8番手の中団前で運べて、外寄りの枠やけん芝を長く走れるっちゃん。重・稍重での好走歴もあって、先行争いの直後を取れる位置取りが今回の展開に合うと。<br><br>12番, ポールセン, 0.0, 2-2で運ぶ先行馬で、外寄りの枠から芝スタートで前は取れると。ただ15番・3番のハナ争いのすぐ外に付き合う形になるけん、前残りの利と競り合いの損で中立。<br><br>13番, エティエンヌ, -0.2, 16-16の最後方から運ぶ追込で、前が止まりにくい馬場では届きにくいと。外枠で距離ロスも出る分、8番より少し重めの割引。<br><br>14番, グッジョブ, -0.1, 中団より後ろからの差しで、外枠から外を回す形になると。前が残りやすい馬場では差し届く余地が小さいけん、わずかに割引。<br><br>15番, グランフォーブル, -0.2, ハナ以外に形が無い逃げ一辺倒で、8枠から内の3番を制してハナを取るには最初から脚を使わされると。ハイペースを自分で作る立場になって、直線の坂で苦しくなる。<br><br>16番, マニバドラ, -0.1, 大外の芝スタートで前は取れるし、京葉Sのように3番手でも運べる融通はあると。ただ先行集団の外を回らされる距離ロスがあるけん、わずかに割引。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.2, &quot;2&quot;: -0.2, &quot;3&quot;: 0.0, &quot;4&quot;: -0.2, &quot;5&quot;: 0.0, &quot;6&quot;: 0.3, &quot;7&quot;: 0.2, &quot;8&quot;: -0.1, &quot;9&quot;: 0.3, &quot;10&quot;: 0.1, &quot;11&quot;: 0.3, &quot;12&quot;: 0.0, &quot;13&quot;: -0.2, &quot;14&quot;: -0.1, &quot;15&quot;: -0.2, &quot;16&quot;: -0.1}, &quot;analysis_summary&quot;: &quot;展開を一本化:15番と3番がハナ争いして12・16・5番が2列目で先行争い、ペースは速いが不良の速い馬場で前も止まりにくいため、先行争いの直後〜中団前が最適で最後方の追込は届きにくいと統一。追込馬(1・4・8・13・14)はそろって小幅減点にし、8番加点の矛盾と8番/13番の0.4差を解消。7番は好位を取れるため+0.2に上げ、6番は内寄りの枠と前に行きすぎるリスクで+0.5→+0.3にして9・11番と同列に。内の先行馬3・5番と先行争いの当事者12番を0.0にそろえた。15番の減点は休み明けではなく、8枠から逃げるために脚を使わされるという展開面の理由だけにした。&quot;}}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>体調</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>体調面から全16頭を見たけん、補正ポイントを付けるね。<br><br>1番, ムーヴ, +0.3, 前走は3か月ぶりで496kg(+14)の太め残りやったけど、今回は480kg(-16)で2着した千葉S(488kg)や水無月S(482kg)の体重帯に戻っとる。休み明け2戦目で絞れたうえに斤量も57→55kgで2kg軽くなる（約1馬身分）けん、上積みはあると見とる。<br><br>2番, ゲッティヴィラ, +0.2, 460kg(+6)は普段の460〜464kg帯に戻っただけで問題なし。調教は「立て直し良化」、斤量も57→55kgで2kg減るけん、わずかに上向きっちゃん。<br><br>3番, メイショウホウレン, +0.4, 前走の室町Sは524kg(+10)で太め残りの12着。今回は516kgまで絞れて、藤森S 3着(514kg)や福島TV賞 4着(518kg)と同じくらいになっとる。中4週の叩き2走目で調教も「変わりなく順調」、立て直しのサインがはっきり出とる。<br><br>4番, ドンレパルス, +0.2, 522〜524kgでずっと安定しとって、調教も強めに追って「まずまず仕上がる」。57→55kgで2kg減る分だけ少しプラスにするね。<br><br>5番, プレゼンティーア, +0.3, 498kg(+4)はいつもの492〜496kgより少し重めやけど、3か月の休み明けなら許容範囲。CWの末一杯でラスト1F 11.6秒、「反応良し」と動けとって、斤量も55→52kgと3kg減る（約1.5馬身分）けん、これは大きいとよ。<br><br>6番, ファムエレガンテ, +0.7, 3か月ぶりやった室町Sの2着を叩いて、中4週の2走目。体重も484kg(-2)で好走したときと同じくらいに保てとる。坂路は馬なりで3F 25.1秒・1F 12.6秒、評価は「体も動きも良く」で、調子が↗なのはこの馬だけ。叩き2走目の上昇がいちばんはっきり出とる。<br><br>7番, エコロエイト, -0.1, 506kg(-2)で体重は安定しとるし、斤量も57→54kgで3kg減る。それでも調教が「反応ひと息」で仕上がりに物足りなさがあって、斤量の恩恵より不安のほうが少し勝つっちゃん。<br><br>8番, エンヤラヴフェイス, +0.1, 1年かけて520kgから504kgまで少しずつ減ってきとったけど、今回506kg(+2)で下げ止まった。一杯に追って「順調に乗り込む」、斤量も2kg減るけん、ほんの少しだけプラスにするね。<br><br>9番, ジョーメッドヴィン, +0.4, 体重は520〜522kgでずっと崩れとらん。芝の短距離を使ったあとダートに戻した室町Sで3着、今回は中4週の2走目。坂路は馬なりで3F 25.1秒・1F 12.6秒、評価も「好調持続」で、状態はかなり高いところで保てとる。<br><br>10番, カルプスペルシュ, +0.2, 476kg(0)で470〜476kgの範囲に収まっとるし、馬なりで「仕上がり良好」。3か月ぶりやけど仕上がりに不安はなく、斤量も1kg減るけん、わずかにプラス。<br><br>11番, ショウナンアビアス, +0.3, 500kg(0)で500〜506kgの安定圏。坂路は馬なりで5F 52.6秒と時計を出しとって、評価も「活気十分」。中2か月で斤量も前走と同じ56kgやけん、状態は良好と見とる。<br><br>12番, ポールセン, -0.1, 体重は486kg(-2)で安定しとる。ただ前走は芝1000mの不良馬場で3.8秒差の17着と大敗しとって、ダメージが残っとらんか気になる。一杯に追っても評価は「多少上向く」止まりで、まだ戻りきっとらんかもしれん。<br><br>13番, エティエンヌ, 0.0, 512kg(-6)は510〜518kgの範囲内。チークピーシズを着けるけど調子は→のままで、体調面ではプラスにもマイナスにも振れん。<br><br>14番, グッジョブ, +0.1, 458kg(+4)で、454kg前後の小柄な馬にしては少し戻した形。57→55kgで2kg減るのは小柄な馬ほど効く。ただ調教は「脚取り確か」程度で時計も平凡やけん、上積みはわずかやね。<br><br>15番, グランフォーブル, -0.4, 14か月ぶりの長期休み明け。体重は482kg(-2)で増えとらんし、坂路は一杯に追って3F 24.4秒、評価も「この一追いで良化」と動けとる。それでも1年以上の空白で実戦の勘や息づくりが戻っとるかは疑わしいけん、はっきりマイナスにしとる。<br><br>16番, マニバドラ, +0.1, 好走した京葉S 3着は516kg、大敗した藤森S・大和Sは534〜536kgで、軽いほうが走れる馬。今回の522kgはその中間で、調教の「毛ヅヤ良化」を少し評価する程度にしとる。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.3, &quot;2&quot;: 0.2, &quot;3&quot;: 0.4, &quot;4&quot;: 0.2, &quot;5&quot;: 0.3, &quot;6&quot;: 0.7, &quot;7&quot;: -0.1, &quot;8&quot;: 0.1, &quot;9&quot;: 0.4, &quot;10&quot;: 0.2, &quot;11&quot;: 0.3, &quot;12&quot;: -0.1, &quot;13&quot;: 0.0, &quot;14&quot;: 0.1, &quot;15&quot;: -0.4, &quot;16&quot;: 0.1}, &quot;analysis_summary&quot;: &quot;体調面の最上位は6番ファムエレガンテ。叩き2走目で体重を保ち、調子が↗なのはこの馬だけ。3番メイショウホウレンは前走の太め残りから絞れ、9番ジョーメッドヴィンは好調を保っとる。1番ムーヴは休み明け2戦目で絞れて斤量も2kg減る。5番プレゼンティーアは斤量3kg減と調教の反応の良さを評価。マイナスは14か月ぶりの15番グランフォーブル、調教の反応がひと息の7番エコロエイト、前走大敗のダメージが心配な12番ポールセン。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①3番メイショウホウレン+0.4は根拠が弱い。1F 13.4秒は14番グッジョブ(『時計平凡』で+0.1)・2番ゲッティヴィラと同じ遅さで、評価も『変わりなく順調』。520kgでも5着・12着と両方あるので、前走の12着を太めだけで説明できるか疑問。②13番エティエンヌも叩き2走目で518→512kgと普段の帯に戻り、チークピーシズも着けるのに0.0。3番と同じ材料なのに上積みを見ていない。③12番ポールセンは一杯で52.5/25.4/12.5と8番エンヤラヴフェイス(+0.1)より全部速く評価も上向きなのに-0.1。前走の惨敗は初芝1000m・不良馬場のせいとも読め、ダメージと決める根拠が薄い。④大敗の扱いがそろっていない。5番プレゼンティーアの前走15着・2.0秒差(その後3か月休養)には触れていない。498kgは過去最重で、52kgの水無月Sも10着だった。⑤1番ムーヴは調教(一杯で最も遅い時計・『攻め動かぬタイプ』)を見ておらず、480kgは凡走時の478/482kgに近い。2着は488kgのときだけで、体重帯の引用が都合よく選ばれている。⑥16番マニバドラ・2番は3か月ぶりの休み明けなのに理由で触れていない。⑦6番ファムエレガンテと9番ジョーメッドヴィンは調教時計が同じで、差は調子の矢印だけ。0.3差は大きすぎないか。休み明け2着の反動(2走ボケ)も考える余地がある。⑧15番グランフォーブル-0.4は、調教が最速で体重も勝ったときと同じ。調教に出ない不安だけでの減点が、7番エコロエイト-0.1との比較で見合うか。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>批判者の 8 点はどれも数字で裏が取れたけん、ほとんど受け入れて見直したよ。<br><br>1番, ムーヴ, +0.1, 480kg(-16)は前走の+14を戻した形やけど、2着の千葉Sは488kgで、480kgに近い478kg(13着)・482kg(8着)はどっちも凡走やけん、体重帯の根拠は弱かった。調教は美Wで1F 12.2秒の遅めやけど「攻め動かぬタイプ」で判断材料にならんけん、上積みは叩き2走目と斤量2kg減（約1馬身）の分だけに絞るね。<br><br>2番, ゲッティヴィラ, +0.1, 12週ぶりの休み明けで460kg(+6)は普段の460〜464kg帯に戻っとる。「立て直し良化」とは言うても馬なりで1F 13.4秒と時計は平凡やけん、斤量2kg減を足してもわずかなプラスにとどめるね。<br><br>3番, メイショウホウレン, +0.2, 524kgから516kgに絞れて、藤森S 3着(514kg)・福島TV賞 4着(518kg)の間に戻ったのは良い材料。ただ520kgでも5着と12着の両方があって、前走の2.1秒差を太めだけで説明しきれんし、1F 13.4秒・「変わりなく順調」で上昇の裏付けまではないけん下げるね。<br><br>4番, ドンレパルス, +0.2, 522〜524kgでずっと安定しとって、坂路で強めに追って「まずまず仕上がる」。57→55kgの2kg減の分だけ少しプラスのままにしとくね。<br><br>5番, プレゼンティーア, +0.1, 498kgは過去最重で、勝ったときの492〜494kgより重いうえに前走15着(2.0秒差)からの3か月休養明け。52kgで走った水無月Sも10着やけん斤量減を大きくは見られん。CWで末一杯ラスト1F 11.6秒「反応良し」の動きだけを少し評価するね。<br><br>6番, ファムエレガンテ, +0.5, 中4週の叩き2走目で484kg(-2)は好走時と同じ帯、調子↗はこの馬だけ。ただ坂路の時計は9番と全く同じで、休み明けで2着に走った反動も考えんといかんけん、9番との差は詰めるね。<br><br>7番, エコロエイト, -0.15, 506kg(-2)で体重は安定、斤量も57→54kgで3kg減る。それでも前走12着(1.8秒差)のあとで調教が「反応ひと息」と物足りんけん、少しマイナスにしとるっちゃん。<br><br>8番, エンヤラヴフェイス, +0.1, 1年かけて520kgから504kgまで減ってきたのが506kg(+2)で下げ止まった。一杯に追って「順調に乗り込む」、斤量2kg減でほんの少しだけプラス。<br><br>9番, ジョーメッドヴィン, +0.4, 520〜522kgでずっと崩れとらんし、ダートに戻した室町S 3着から中4週。坂路で馬なり3F 25.1秒・1F 12.6秒、「好調持続」で状態は高いところで保てとる。<br><br>10番, カルプスペルシュ, +0.2, 476kg(0)で470〜476kgの範囲内。3か月ぶりでも馬なりで「仕上がり良好」、斤量も1kg減るけんわずかにプラス。<br><br>11番, ショウナンアビアス, +0.3, 500kg(0)で500〜506kgの安定圏。坂路で馬なり5F 52.6秒と時計を出して「活気十分」、中2か月で斤量も同じ56kgやけん状態は良好と見とる。<br><br>12番, ポールセン, +0.15, 前走17着は初めての芝1000m・不良馬場で条件のせいと読むほうが自然やし、6週空いて回復の時間もある。坂路で一杯に52.5/25.4/12.5と8番より全部速くて「多少上向く」、体重も486〜490kgで安定しとるけんプラスに直すね。<br><br>13番, エティエンヌ, +0.1, 叩き2走目で518kgから512kgに絞れて、CWで強めに1F 12.2秒。ただこの馬は510〜518kgのどこでも着順が変わっとらんけん体重の上積みは読みにくく、チークピーシズの効果込みでわずかなプラスにとどめるね。<br><br>14番, グッジョブ, +0.1, 458kg(+4)と小柄な馬が少し戻した形で、57→55kgの2kg減は小柄な馬ほど効く。調教は馬なりで1F 13.4秒「脚取り確か」程度やけん上積みはわずか。<br><br>15番, グランフォーブル, -0.25, 調教は坂路一杯で3F 24.4秒と全体最速、体重も勝った京都戦(484kg)と同じ482kgで、仕上げ自体はできとる。それでも14か月の空白で実戦の息づくりまで戻っとるかは調教では見えんし、「この一追いで良化」は直前まで物足りんかった裏返しでもあるけん、減点は軽くしたうえで残すね。<br><br>16番, マニバドラ, +0.1, 3か月ぶりの休み明けやけど、好走した京葉S 3着は516kg、大敗した藤森S・大和Sは534〜536kgの軽いほうが走れる馬で、今回の522kgはその中間。坂路で末強め3F 25.4秒「毛ヅヤ良化」と仕上がりは悪くないけん、わずかなプラス。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.1, &quot;2&quot;: 0.1, &quot;3&quot;: 0.2, &quot;4&quot;: 0.2, &quot;5&quot;: 0.1, &quot;6&quot;: 0.5, &quot;7&quot;: -0.15, &quot;8&quot;: 0.1, &quot;9&quot;: 0.4, &quot;10&quot;: 0.2, &quot;11&quot;: 0.3, &quot;12&quot;: 0.15, &quot;13&quot;: 0.1, &quot;14&quot;: 0.1, &quot;15&quot;: -0.25, &quot;16&quot;: 0.1}, &quot;analysis_summary&quot;: &quot;批判者の指摘を数値で検証し大半を受け入れた。1番は2着時の体重を都合よく引用していたため+0.3→+0.1。3番は1F13.4秒と520kgでの着順のばらつきから+0.4→+0.2。5番は過去最重498kg・前走15着からの休養明け・52kgでも10着を踏まえ+0.3→+0.1。12番は前走惨敗を芝1000m不良の条件要因と読み直し、坂路一杯の好時計から-0.1→+0.15。13番は叩き2走目の絞れを評価して0→+0.1。6番と9番は調教時計が同一で叩き2走目の反動もあり得るため差を0.1に縮小(+0.7→+0.5)。15番は仕上げ自体はできているため長期休み明けの減点を-0.4→-0.25に軽減し、7番も-0.15に揃えた。2番は休み明けと平凡な時計を踏まえ+0.1。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>血統</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>阪神ダート1200mの不良馬場。時計が速くなるけん、米国系のスピード血統と、芝のスピードを持った血統が浮きやすい条件っちゃん。逆に、芝寄りの差し血統と、中長距離向きでスタミナ寄りの血統は下げとるとよ。<br><br>1番, ムーヴ, -0.1, 父ラニはタピット系でも中長距離ダート寄りの血統やけん、高速の不良スプリントには少し合いにくいとよ。母父ワイルドラッシュのパワーがあって1200m実績もあるけん、下げ幅は小さめにしとる。<br><br>2番, ゲッティヴィラ, +0.2, 父Frosted×母父Into Mischiefの米国ダート血統で、母父のスピードは湿ったダートで活きやすいっちゃん。重馬場のラジオ日本賞でも0.6秒差で走れとるけん、少しだけ上げとるとよ。<br><br>3番, メイショウホウレン, +0.3, 父エスポワールシチーのダートのパワーに、母父ハードスパン（ダンチヒ系）の前向きなスピードが合わさっとる配合っちゃん。前年のりんくうSを勝っとって、稍重の藤森Sでも3着やけん、このコースと湿った馬場に合っとるとよ。<br><br>4番, ドンレパルス, +0.4, 父ディスクリートキャット×母父サウスヴィグラスで、ダート短距離にかなり寄った配合っちゃん。特にサウスヴィグラスは脚抜きのよか馬場で強い系統で、重馬場の初風Sも勝っとるけん、不良は歓迎になるとよ。<br><br>5番, プレゼンティーア, 0.0, 父マジェスティックウォリアー×母父ゴールドアリュールで、ダートのパワーは十分あるっちゃん。ただ重馬場で大敗した例もあるけん、血統だけで道悪をプラスとは言い切れんとよ。<br><br>6番, ファムエレガンテ, +0.1, 父Tiz the Law×母父Twirling Candyの米国ダート配合で、ダート適性そのものは確かっちゃん。ただ父は中距離寄りで、道悪での上積みは小さめに見とるとよ。<br><br>7番, エコロエイト, +0.4, 母父Speightstownが短距離のスピードを強く伝えとって、父Take Charge Indyのダートのパワーとよう噛み合っとるっちゃん。重馬場のブラッドストーンSを逃げ切り、稍重でも2着があるけん、道悪の高速ダートで上げとるとよ。<br><br>8番, エンヤラヴフェイス, -0.3, 父エイシンヒカリはディープインパクト系の芝馬で、しかもこの馬は後方から差す脚質っちゃん。前が止まらん不良の高速ダートやと、血統的にも届きにくいとよ。<br><br>9番, ジョーメッドヴィン, +0.3, 父ドレフォンは芝もダートもこなす短距離血統で、芝の重賞でも戦えるスピードを持っとるっちゃん。時計の速い不良ダートは、こういう芝のスピードが活きる条件やけん少し上げとるとよ。<br><br>10番, カルプスペルシュ, -0.3, 父シュヴァルグランは芝の長距離血統で、今回が初めてのダートになるっちゃん。母父ロードカナロアはダートもいけるけど、ダートの血は薄くて、初ダートで一気に変わる根拠は乏しいとよ。<br><br>11番, ショウナンアビアス, +0.4, 父ドレフォン×母父キングカメハメハで、ダートの短距離に向いて道悪もこなせる配合っちゃん。重馬場で0.2秒差の5着、阪神の稍重で2着と、湿ったダートでの実績が血統どおりに出とるとよ。<br><br>12番, ポールセン, +0.3, 父Into Mischief×母父Candy Rideで、米国スピード血統の王道の配合っちゃん。ダートの重馬場では1200mも1400mも崩れとらんけん、上げとるとよ。直前の大敗は芝なけん、今回は割り引かんかった。<br><br>13番, エティエンヌ, -0.3, 父ジョーカプチーノは芝の短距離・マイル寄りで、母父メイショウサムソンは芝の中長距離血統っちゃん。後方からの差し一辺倒で、重馬場の天保山Sでも13着やけん、不良の高速ダートは合わんとよ。<br><br>14番, グッジョブ, +0.1, 父ベストウォーリアの産駒はダートの短距離・マイルで走るけん、方向性は悪くないっちゃん。ただ母父ネオユニヴァースで少し重さがあって、道悪での上積みは小さいとよ。<br><br>15番, グランフォーブル, -0.3, 父タリスマニック（Medaglia d&#x27;Oro系）は芝の中距離寄りの血統で、勝ちも1400mの逃げで挙げとるっちゃん。重馬場の1200mで大敗しとるけん、不良の速い時計への対応には不安があるとよ。<br><br>16番, マニバドラ, +0.3, 父Speightstownは短距離のスピードが純度高くて、脚抜きのよかダートを得意にする系統っちゃん。ただ重馬場の藤森Sで大敗した例もあるけん、上げ幅は抑えとるとよ。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.1, &quot;2&quot;: 0.2, &quot;3&quot;: 0.3, &quot;4&quot;: 0.4, &quot;5&quot;: 0.0, &quot;6&quot;: 0.1, &quot;7&quot;: 0.4, &quot;8&quot;: -0.3, &quot;9&quot;: 0.3, &quot;10&quot;: -0.3, &quot;11&quot;: 0.4, &quot;12&quot;: 0.3, &quot;13&quot;: -0.3, &quot;14&quot;: 0.1, &quot;15&quot;: -0.3, &quot;16&quot;: 0.3}, &quot;analysis_summary&quot;: &quot;阪神ダ1200m不良は時計が速くなり、米国系スプリント血統と芝スピード血統が有利。サウスヴィグラス母父のドンレパルス、Speightstown母父のエコロエイト、ドレフォン×キンカメのショウナンアビアスを上位に置き、Into Mischief系のポールセン、前年覇者メイショウホウレン、ドレフォン産駒ジョーメッドヴィン、Speightstown産駒マニバドラも上げた。初ダートで父が芝長距離血統のカルプスペルシュ、芝寄りの差し血統のエンヤラヴフェイスとエティエンヌ、芝中距離寄りのグランフォーブルは下げた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①同じ材料を馬によって数えたり数えなかったりしている。16番マニバドラは藤森Sの大敗で上げ幅を抑えているが、7番エコロエイトも稍重の藤森Sで12着・1.8秒差なのに触れず+0.4のまま。16番の方が Speightstown を父に持ち血が濃いのに、7番より下になっている。②後方からの差しを理由に8番エンヤラヴフェイスと13番エティエンヌを-0.3にしているが、4番ドンレパルス（藤森Sで通過14-14）、1番ムーヴ、14番グッジョブには同じ減点を当てていない。全馬に揃えて当てるか、脚質の減点を外すかを検討してはどうか。③8番エンヤラヴフェイスは母父 Devil&#x27;s Bag（米国ダート）を見落としており、ダ1200mの3勝クラス勝ちがある。13番エティエンヌはダートで11勝している。どちらも父系の看板と実際の成績が食い違うのに、初ダートで裏付けがない10番カルプスペルシュと同じ-0.3になっているのは説明がつかない。④9番ジョーメッドヴィンは芝のスピードを理由に+0.3としているが、10番カルプスペルシュは同じ芝のスピード（母父ロードカナロア）を下げる材料にしており矛盾している。9番は重・不良のダートで走った例がなく、同じ父ドレフォンで湿ったダートの実績が揃った11番ショウナンアビアスに迫る点数は高すぎないか。⑤1番ムーヴは Tapit 系の父を理由に下げているが、2番ゲッティヴィラの父 Frosted も Tapit 系なのに触れていない。12番ポールセンは母父 Candy Ride を評価しているが、6番ファムエレガンテの母父 Twirling Candy（同じ Candy Ride 系）は数えていない。15番グランフォーブルの父タリスマニックは、日本での産駒にダート寄りの傾向がないか確認してほしい。⑥3番メイショウホウレンの前年りんくうS勝ちは良馬場で、湿った馬場が合う根拠にはならない。12番ポールセンの前走の大敗は不良馬場で、不良そのものを嫌った可能性を消せていない。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ムーヴ, -0.1, 父ラニは同じタピット系でもベルモントSを勝ったスタミナ型やけん、不良の速いスプリントには少し合いにくいっちゃん。重で0.8秒差、稍重で0.8秒差と、湿った馬場で良馬場ほど走れとらんけん、小さく下げたままにしとるとよ。<br><br>2番, ゲッティヴィラ, +0.1, 父Frostedは同じタピット系でもマイルのスピード型で、ラニとは向きが違うけん下げんかったと。母父Into Mischiefのスピードはあるけど、稍重の天王山Sで1.3秒差の9着があるけん、+0.2から+0.1に下げとるとよ。<br><br>3番, メイショウホウレン, +0.2, 父エスポワールシチー×母父ハードスパンで、ダートのパワーとスピードがそろっとる配合っちゃん。前年のりんくうS勝ちは良馬場やけん道悪の根拠からは外したと。稍重で3着と0.3秒差の5着があるぶんだけ、+0.3から+0.2にしとるとよ。<br><br>4番, ドンレパルス, +0.4, 父ディスクリートキャット×母父サウスヴィグラスで、脚抜きのよか馬場に強いダート短距離の配合っちゃん。重の初風Sを勝って稍重でも4着があるけん、血統と実績がそろっとってそのままにしとるとよ。<br><br>5番, プレゼンティーア, 0.0, 父マジェスティックウォリアー×母父ゴールドアリュールでダートのパワーは十分っちゃん。ただ重で2.0秒差の15着があって、稍重の結果もまちまちやけん、道悪をプラスとは言えんとよ。<br><br>6番, ファムエレガンテ, +0.1, 母父Twirling CandyはCandy Ride系のスピードやけん、ポールセンと同じ物差しでプラスに数えたと。ただ父Tiz the Lawは中距離のスタミナ型で、稍重の天王山Sで1.1秒差の7着やけん、上げ幅は小さいままにしとるとよ。<br><br>7番, エコロエイト, +0.3, 母父Speightstownの短距離スピードに父Take Charge Indyのダートのパワーが合わさっとる配合っちゃん。重の勝ちと稍重の2着はあるけど、稍重の藤森Sで1.8秒差の12着もあるけん、+0.4から+0.3に下げとるとよ。<br><br>8番, エンヤラヴフェイス, 0.0, 母父Devil&#x27;s BagはHalo系の米国ダート血統で、父エイシンヒカリも母系にStorm Catを持っとるけん、見落としを認めて芝馬扱いはやめたと。ダ1200mで3勝クラスを勝っとって、稍重の藤森Sでも0.9秒差やけん、脚質の減点も外して中立にしとるとよ。<br><br>9番, ジョーメッドヴィン, +0.2, 父ドレフォンはダート短距離の土台があって、そこに芝のスピードが乗る血統っちゃん。速い時計の不良ダートには合いそうやけど、重や不良のダートを走った例がないけん、湿ったダートの実績がそろった11番より下の+0.2にしとるとよ。<br><br>10番, カルプスペルシュ, -0.2, 母父ロードカナロアの芝スピードは不良の速いダートで少し助けになるけん、9番と同じ物差しで減点を減らしたっちゃん。ただ父シュヴァルグランは芝の長距離型でダートの土台が薄くて、初ダートで裏付けもないけん、マイナスは残しとるとよ。<br><br>11番, ショウナンアビアス, +0.4, 父ドレフォン×母父キングカメハメハで、ダート短距離に向いて道悪もこなせる配合っちゃん。稍重で0.0秒差の2着と3着、重で0.2秒差の5着と、湿ったダートの実績が一番そろっとるとよ。<br><br>12番, ポールセン, +0.2, 父Into Mischief×母父Candy Rideで、米国スピード血統の王道の配合っちゃん。前走の不良は芝の1000mで、時計がかかる不良の芝と速くなる不良のダートは別物やけど、不良を嫌った可能性は消しきれんし、重のダートも0.5〜0.7秒差どまりやけん+0.2に下げとるとよ。<br><br>13番, エティエンヌ, -0.1, ダートで11勝しとるけん、父ジョーカプチーノの芝の看板だけで下げるのはやめて、脚質の減点も外したっちゃん。それでも母父メイショウサムソンは重めで、重の天保山Sで13着、稍重で1.0秒差やけん、少しだけ下げとるとよ。<br><br>14番, グッジョブ, +0.1, 父ベストウォーリアの産駒はダート短距離・マイル向きで、方向性は悪くないっちゃん。母父ネオユニヴァースの重さがあって、稍重でも0.8秒差と1.2秒差やけん、上げ幅は小さいままにしとるとよ。<br><br>15番, グランフォーブル, -0.1, 父タリスマニックの日本の産駒はダートで勝ち上がる子が多いけん、芝中距離寄りと見たのは間違いやったと認めて減点を減らしたっちゃん。重の初風Sで1.5秒差の8着があるけん、そのぶんだけ少し下げとるとよ。<br><br>16番, マニバドラ, +0.2, 父Speightstownは脚抜きのよかダートに強い短距離の血が濃いっちゃん。ただ重の藤森Sで13着、稍重のエニフSで0.9秒差と、湿った馬場で血統どおりに走れた例がないけん、実績の物差しを7番とそろえて+0.2にしとるとよ。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: -0.1, &quot;2&quot;: 0.1, &quot;3&quot;: 0.2, &quot;4&quot;: 0.4, &quot;5&quot;: 0.0, &quot;6&quot;: 0.1, &quot;7&quot;: 0.3, &quot;8&quot;: 0.0, &quot;9&quot;: 0.2, &quot;10&quot;: -0.2, &quot;11&quot;: 0.4, &quot;12&quot;: 0.2, &quot;13&quot;: -0.1, &quot;14&quot;: 0.1, &quot;15&quot;: -0.1, &quot;16&quot;: 0.2}, &quot;analysis_summary&quot;: &quot;脚質は血統の軸やないけん8番・13番の差し減点を外し、8番は母父Devil&#x27;s Bagとダートの勝ち、13番はダート11勝を見て減点を減らした。湿った馬場の実績は全馬で同じように数え、7番は藤森S12着を入れて+0.3、16番は道悪の好走がないけん+0.2。芝のスピードは不良の速いダートでの小さなプラスとして9番・10番にそろえて当て、9番は+0.2、10番は-0.2。Tapit系はスタミナ型のラニ・Tiz the Lawとマイル型のFrostedで分け、Candy Ride系は6番にも数えた。15番は父タリスマニックの日本の産駒がダート寄りなけん減点を減らした。3番のりんくうS勝ちは良馬場やけん道悪の根拠から外して+0.2、12番は不良の芝での大敗を消しきれんけん+0.2にした。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>陣営</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ムーヴ, +0.3, 前走の横山琉人から、関西リーディング上位の西村淳也に乗り替わる。陣営の勝負気配と見て、騎手の格で上げる。<br><br>2番, ゲッティヴィラ, +0.1, 乗り替わりで迎えるのは、阪神ダートの経験が豊富なベテランの幸英明。上積みはわずかなものにとどまる。<br><br>3番, メイショウホウレン, +0.4, 浜中俊が継続して騎乗し、昨年のりんくうSもこのコンビで勝っている。手の内を知る主戦の継続騎乗で、信頼度は高い。<br><br>4番, ドンレパルス, -0.3, 高木登厩舎はダート短距離に実績があるが、鞍上は小崎綾也で、オープンでは格が見劣りする。手綱の面で下げる。<br><br>5番, プレゼンティーア, 0.0, 3勝クラスをこのコンビで勝った松本大輝が継続して騎乗する。52kgのハンデを生かせる若手で、プラスとマイナスが打ち消し合う。<br><br>6番, ファムエレガンテ, -0.1, 前走で2着に導いた松山弘平から、鮫島克駿に乗り替わる。鮫島も関西の中堅として堅実だが、わずかな割引とする。<br><br>7番, エコロエイト, -0.2, 江田照男が継続して騎乗するが、関東のベテランで阪神では実績が薄い。オープンでの手綱の後押しは乏しい。<br><br>8番, エンヤラヴフェイス, 0.0, 鞍上は上越Sを勝ったときの川須栄彦に戻る。手の内は知っているが、騎手の格では中立とする。<br><br>9番, ジョーメッドヴィン, 0.0, 前走で3着の幸英明から、若手の吉村誠之助に乗り替わる。吉村は伸び盛りで清水久詞厩舎との縁もあり、差し引きゼロと見る。<br><br>10番, カルプスペルシュ, -0.1, 横山武史や西村淳也が乗っていた馬で、今回は中堅の富田暁に乗り替わる。陣営として勝負をかけたと読める材料は薄い。<br><br>11番, ショウナンアビアス, +0.3, 北村友一が継続して騎乗し、この馬に乗った経験も豊富。関西のベテランが手の内を知っている点で上げる。<br><br>12番, ポールセン, 0.0, 斎藤新から若手の田口貫太に乗り替わる。斎藤誠厩舎の格は確かだが、騎手の面では中立とする。<br><br>13番, エティエンヌ, +0.2, 長岡禎仁が3走続けて乗っていたが、今回は重賞でも実績のある吉田隼人に替わる。乗り替わりで格が上がる。<br><br>14番, グッジョブ, +0.5, 前走で5着だったM.デムーロが継続して騎乗する。トップ騎手が手の内を知っており、この組み合わせを最も強く上げる。<br><br>15番, グランフォーブル, -0.1, 勝ったときの鞍上の酒井学が継続して騎乗する。ただ松山将樹厩舎は関東の厩舎で、阪神のオープンでの陣営の後押しは弱い。<br><br>16番, マニバドラ, -0.1, 森秀行厩舎はダート短距離で定評がある。ただ鞍上は西村淳也から松若風馬に替わり、わずかに格が下がる。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.3, &quot;2&quot;: 0.1, &quot;3&quot;: 0.4, &quot;4&quot;: -0.3, &quot;5&quot;: 0.0, &quot;6&quot;: -0.1, &quot;7&quot;: -0.2, &quot;8&quot;: 0.0, &quot;9&quot;: 0.0, &quot;10&quot;: -0.1, &quot;11&quot;: 0.3, &quot;12&quot;: 0.0, &quot;13&quot;: 0.2, &quot;14&quot;: 0.5, &quot;15&quot;: -0.1, &quot;16&quot;: -0.1}, &quot;analysis_summary&quot;: &quot;陣営の軸では、トップ騎手M.デムーロが継続して乗るグッジョブを最も上げ、昨年の覇者で主戦の浜中俊が続けて乗るメイショウホウレンが続く。西村淳也に乗り替わるムーヴと、北村友一が継続して乗るショウナンアビアスも上げる。小崎綾也に替わるドンレパルスは下げる。全体として騎手の格の差は中程度で、大半の馬は0付近に置いた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>批判:</b><br>(1) 判断基準の不統一：1番ムーヴは西村淳也が乗ることを勝負気配として+0.3にしたが、西村が選ばなかった16番マニバドラ・10番カルプスペルシュ、幸英明が乗り替わった9番ジョーメッドヴィン→2番ゲッティヴィラには同じ見方を使っていない。「関東厩舎は阪神OPで後押しが弱い」も15番グランフォーブルにしか使っておらず、美浦で調整している1番ムーヴ・4番ドンレパルス・11番ショウナンアビアス・12番ポールセンには使っていない（11番は+0.3）。(2) 順位の逆転：14番グッジョブ+0.5の「手の内」の根拠はM.デムーロの騎乗1回だけ。浜中俊が直近5走中4走に乗り、昨年のこのレースも勝った3番メイショウホウレン+0.4を上回る理由が見当たらず、牧浦厩舎の評価もない。(3) 11番ショウナンアビアスの「北村友一の騎乗経験が豊富」は、直近5走では芝の1回だけ。勝ったときの川須栄彦に戻る8番エンヤラヴフェイス0.0との釣り合いも見直してほしい。(4) 事実の確認：5番プレゼンティーアは直近2走が大野拓弥なので継続ではなく松本大輝に戻る乗り替わりで、松本は阪神の水無月Sで10着。9番の「清水厩舎との縁」はデータから確かめられない。(5) 評価の抜け：15番グランフォーブルの14か月ぶりにOPで使う陣営の判断が評価されていない。4番ドンレパルスの小崎綾也を富田暁・松若風馬より0.2低く見る根拠と、高木登厩舎のプラスが点数に入っていない。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>1番, ムーヴ, +0.3, 前走の横山琉人から関西リーディング上位の西村淳也に乗り替わる。西村は前走で騎乗した10番と16番ではなくこの馬を選んでおり、陣営の勝負気配と騎手の格の上積みを認めて据え置く。<br><br>2番, ゲッティヴィラ, +0.1, 阪神ダートの経験が豊富な幸英明に乗り替わる。幸は前走3着の9番からこちらに回っており、わずかな上積みとして据え置く。<br><br>3番, メイショウホウレン, +0.5, 浜中俊が直近5走のうち4走で騎乗しており、昨年のりんくうSもこのコンビで勝っている。手の内を知る主戦の継続騎乗はこのレースで最も信頼できる陣営材料なので、14番より上に置き直す。<br><br>4番, ドンレパルス, -0.1, 高木登厩舎のダート短距離の実績はプラスに数える。一方で3勝クラスを勝った三浦皇成から小崎綾也への乗り替わりは格が下がり、差し引きでわずかに下げる。<br><br>5番, プレゼンティーア, 0.0, 直近2走の大野拓弥から、3勝クラスをこの馬で勝った松本大輝に戻る乗り替わり（継続騎乗ではないので訂正する）。松本は阪神の水無月Sでこの馬に乗って10着なので、上げる材料と下げる材料が打ち消し合い、中立とする。<br><br>6番, ファムエレガンテ, -0.1, 前走で2着に導いた松山弘平から鮫島克駿に乗り替わる。鮫島も堅実な騎手だが、好走した鞍上を手放した分だけわずかに割り引く。<br><br>7番, エコロエイト, -0.1, 江田照男が継続して騎乗するが、3勝クラスを勝った田辺裕信や武豊と比べると手綱の後押しは弱い。根拠の薄かった「関東の厩舎は阪神で弱い」という見方は外し、わずかなマイナスにとどめる。<br><br>8番, エンヤラヴフェイス, +0.1, 上越Sを勝ったときの川須栄彦に戻る。勝ったコンビの再結成なので、手の内を知る点をわずかに上げる。<br><br>9番, ジョーメッドヴィン, -0.1, 前走で3着に導いた幸英明が2番を選び、若手の吉村誠之助に替わる。好走した鞍上が離れた点をわずかなマイナスとする（清水厩舎との縁はデータで確かめられないので根拠から外す）。<br><br>10番, カルプスペルシュ, -0.2, 前走の西村淳也が1番を選んで離れ、中堅の富田暁に替わる。横山武史や西村淳也が乗っていた馬で、今回は鞍上の格が下がるので下げ幅を少し広げる。<br><br>11番, ショウナンアビアス, +0.1, 北村友一が継続して騎乗するが、直近5走でこの馬に乗ったのは芝の1回だけで、手の内を知るとまでは言えない。関西のベテランへの乗り替わりとして、わずかなプラスに下げる。<br><br>12番, ポールセン, 0.0, 斎藤新から若手の田口貫太に乗り替わる。陣営の面で上げる材料も下げる材料も乏しく、中立とする。<br><br>13番, エティエンヌ, +0.2, 長岡禎仁が3走続けて乗っていたが、今回は重賞でも実績のある吉田隼人に替わる。乗り替わりで鞍上の格が上がるので上げる。<br><br>14番, グッジョブ, +0.3, トップ騎手のM.デムーロが継続して騎乗する。ただこのコンビは1戦（5着）だけで手の内を知るとまでは言えないため、3番より下に引き下げる。<br><br>15番, グランフォーブル, 0.0, 勝ったときの鞍上の酒井学が継続して騎乗する点はプラスに数える。一方で14か月の休み明けからいきなりオープンに使う判断は、陣営の格からは裏付けがなく、差し引き中立とする（「関東の厩舎は阪神で弱い」という見方は外す）。<br><br>16番, マニバドラ, -0.1, 森秀行厩舎はダート短距離で定評がある。ただ前走の西村淳也が1番を選んで離れ、松若風馬に替わる分を差し引いて、わずかに下げる。<br><br>```json<br>{&quot;points&quot;: {&quot;1&quot;: 0.3, &quot;2&quot;: 0.1, &quot;3&quot;: 0.5, &quot;4&quot;: -0.1, &quot;5&quot;: 0.0, &quot;6&quot;: -0.1, &quot;7&quot;: -0.1, &quot;8&quot;: 0.1, &quot;9&quot;: -0.1, &quot;10&quot;: -0.2, &quot;11&quot;: 0.1, &quot;12&quot;: 0.0, &quot;13&quot;: 0.2, &quot;14&quot;: 0.3, &quot;15&quot;: 0.0, &quot;16&quot;: -0.1}, &quot;analysis_summary&quot;: &quot;批判を受けて基準を揃えた。好走した鞍上・有力騎手が他の馬を選んだかどうかを全馬に同じように当てはめ、西村淳也が離れた10番と16番、幸英明が離れた9番を下げた。根拠の薄い『関東の厩舎は阪神で弱い』という見方は全馬から外した。手の内を知る主戦の継続騎乗として、3番の浜中俊（直近5走中4走、昨年このレースで勝利）をM.デムーロとのコンビが1戦だけの14番より上に置き直した。11番は北村友一の騎乗経験が薄いので下げ、勝ったときの鞍上に戻る8番をわずかに上げた。5番は継続騎乗ではなく松本大輝に戻る乗り替わりと事実を訂正した。4番は高木登厩舎のプラスを反映して下げ幅を縮めた。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+<details><summary>全体批判・純粋予想</summary>
+<p style="margin:4px 0;"><b>全体批判・裁定(critic_gousei):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、合成スコアの上位5頭を見直したけん、結果を書くね。<br><br>**合成スコアへの疑問点**<br><br>- **3番メイショウホウレン（20.9）は高すぎると思うとよ。** 昨年のりんくうS勝ち馬で、不良馬場は逃げ・先行に向くけん評価が上がるのは分かる。ただ前走の室町Sは+10kgで12着、2.1秒差の大敗やし、今回はトップハンデの57kg。それに5番プレゼンティーア・12番ポールセン・16番マニバドラ・15番グランフォーブルと先行勢が多くて、楽に単騎で逃げられる形でもなか。藤森S3着の地力は認めるけど、6番ファムエレガンテとの差は合成よりもっと開くべきっちゃん。<br>- **11番ショウナンアビアスと6番ファムエレガンテの差（3.5）は開きすぎ。** 6番は室町S2着（0.3差）、福島テレビ賞3着（0.0差・指数92.0）と近走が安定しとる。斤量54kgで、調教も唯一の「↗・体も動きも良く」。11番とほぼ互角の評価が妥当やと思うとよ。<br>- **12番ポールセンは9番ジョーメッドヴィンと同点の15.5で、少し上げすぎ。** 前走の芝17着は度外視してよかけど、ダートでも重・稍重で4着、7着どまり。先行争いに巻き込まれやすい枠と脚質で、調教も「一杯に追って多少上向く」程度やけん、9番より下に置いたとよ。<br>- **6位以下でいうと**、5番プレゼンティーアは52kgの軽ハンデで先行できて、不良馬場なら一発ある。16番マニバドラも京葉S3着（指数89.5）の地力がある。ただ、どっちも近走の大敗が多いけん上位5頭には入れんかった。<br><br>**最終評価**<br><br>11番, ショウナンアビアス, 25%, 阪神ダ1200の水無月S（稍重）で0.0差2着・指数92.4、ラジオ日本賞（重）でも0.2差と、湿ったダートでの指数がメンバー最上位。前走の芝は度外視でよく、56kgで中団から運べる点も含めて軸に据えたい。<br><br>6番, ファムエレガンテ, 24%, 室町S2着・福島テレビ賞0.0差3着と近走が安定しとって、54kgの斤量にも恵まれた。調教も唯一の上昇評価で、11番とほぼ互角の評価に引き上げた。<br><br>3番, メイショウホウレン, 18%, 昨年の覇者で、不良馬場は先行有利という強みはある。ただ前走は2.1秒差の大敗で、トップハンデ57kgに加えて先行馬も多く、合成ほどの評価はできんけん下げた。<br><br>9番, ジョーメッドヴィン, 16%, 久々のダートだった室町Sで3着（0.5差）と適性を示し、調教も好調持続。ただ同レースで6番に斤量差3kgながら先着を許しとるけん、6番より下の評価とした。<br><br>12番, ポールセン, 13%, 先行力はあってラジオ日本賞（重）でも0.5差の7着と崩れてはおらん。ただ勝ち切るまでの指数がなく、調教の上積みも小さいけん、合成より少し下げた。<br><br>```json<br>{&quot;score&quot;: {&quot;11&quot;: 25, &quot;6&quot;: 24, &quot;3&quot;: 18, &quot;9&quot;: 16, &quot;12&quot;: 13}, &quot;analysis_summary&quot;: &quot;11番ショウナンアビアスは湿ったダートでの指数が最上位で軸として妥当。合成は11番と6番ファムエレガンテの差が大きすぎるため、近走の安定ぶり・54kg・調教上昇を評価して6番をほぼ互角に引き上げた。3番メイショウホウレンは昨年の勝ち馬で不良馬場の先行有利もあるが、前走の大敗・トップハンデ57kg・先行馬の多さから過大評価と判断して下げた。12番ポールセンは9番ジョーメッドヴィンと同点だったが、決め手不足と調教の上積みの小ささから9番の下に置いた。6位以下では5番プレゼンティーア（52kgで先行）と16番マニバドラを穴として注意。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+<p style="margin:4px 0;"><b>純粋予想(pure):</b><br>1111111111111111111111111111111111111111111111111111111111111111111111<br><br>ナッキ〜、阪神11R りんくうSの全馬評価を出したけんね。不良馬場のダート1200mやけん、時計が速くなって前で運べる馬が有利になるっちゃん。そこを軸に近走の中身と斤量、調教を足し合わせて相対評価しとるよ。<br><br>6番, ファムエレガンテ, 17%, 前走の室町Sで0.3秒差2着、福島テレビ賞は0.0秒差3着でスピード指数92と、OPでもう通用しとる。先行できて54kgのハンデは恵まれとるし、調教も「体も動きも良く」で上向きやけん、ここは本命にするね。<br><br>11番, ショウナンアビアス, 14%, 同じ阪神ダ1200mの水無月S（稍重）で0.0秒差2着、重馬場のラジオ日本賞でも指数90の5着と、湿った速いダートで指数が高い。前走は芝で負けとるけど度外視してよかよ。<br><br>3番, メイショウホウレン, 12%, 昨年のこのレースの勝ち馬で、逃げ・先行型やけん不良馬場の速い流れがぴったりはまるはず。前走は+10kgで大敗しとるけど今回は-8kgで絞れとるし、藤森S（稍重）で逃げて3着の内容なら巻き返せる。<br><br>9番, ジョーメッドヴィン, 9%, ダートに戻った前走の室町Sで0.5秒差3着と、地力の確かさを見せとる。調教も好時計で「好調持続」やけど、57kgと中団からの競馬なのが少し割引になるっちゃん。<br><br>12番, ポールセン, 8%, 重馬場のラジオ日本賞で2番手から0.5秒差、越後Sでも逃げて0.6秒差と、先行力が湿ったダートで生きるタイプ。前走の芝1000m大敗は条件違いやけん気にせんでよかよ。<br><br>16番, マニバドラ, 7%, 京葉Sで0.2秒差3着（指数89.5）とハマったときの力はOP上位。ただ好走と凡走の差が激しいし、57kgで大外枠なのも楽やないけん、この位置にしとるね。<br><br>2番, ゲッティヴィラ, 6%, 重馬場のラジオ日本賞で0.6秒差、福島テレビ賞で0.4秒差と大きくは負けとらん。55kgなら圏内も狙えるけど、勝ち切るにはもう一押し足りん感じ。<br><br>5番, プレゼンティーア, 6%, 52kgの軽ハンデで先手を取れるのは不良馬場では大きな武器。福島では0.4秒差に粘っとるけど、重馬場のラジオ日本賞で15着に沈んどるのが不安材料になっとる。<br><br>10番, カルプスペルシュ, 5%, シルクロードSで0.1秒差4着（指数92.9）と芝の重賞級の能力はある。今回は初ダートで適性が読めんけど、不良の速いダートなら芝のスピードが生きる可能性もあるけん、押さえにしとくね。<br><br>4番, ドンレパルス, 4%, 重馬場の初風S（3勝クラス）を勝ち上がったけど、OP初戦の藤森Sでは1.1秒差9着。後方からの脚質も今回の条件には向かんと思う。<br><br>14番, グッジョブ, 3%, 藤森Sで0.8秒差5着が精一杯で、OPではまだ足りとらん。デムーロ騎手への乗り替わりで少し上積みがあるかどうか、っていうところ。<br><br>1番, ムーヴ, 3%, 千葉Sでの2着はあるけど、追い込み一辺倒やけん速い馬場では届きにくいっちゃん。馬体重-16kgで調教も「攻め動かぬ」やし、上積みは感じにくい。<br><br>8番, エンヤラヴフェイス, 3%, 上がりは34秒台と切れるけど、通過順が13〜16番手の極端な後方待機型。不良の前残り馬場やと届かん展開になりそう。<br><br>15番, グランフォーブル, 2%, 14か月ぶりの休み明けでOP初挑戦になるっちゃん。逃げ脚と54kgは魅力やけど、ブランク明けでいきなりの一線級相手は厳しいと見とるよ。<br><br>7番, エコロエイト, 2%, 先行力はあるけどOPでは9着・12着と壁に当たっとる。調教も「反応ひと息」で、上向いとる気配がないけん低めにしとるね。<br><br>13番, エティエンヌ, 1%, 近5走は全部6着以下で、最後方からの競馬が続いとる。チークピーシズを着けて変わり身があるかどうかやけど、今回の条件では一番厳しいと見とるよ。<br><br>```json<br>{&quot;score&quot;: {&quot;6&quot;: 17, &quot;11&quot;: 14, &quot;3&quot;: 12, &quot;9&quot;: 9, &quot;12&quot;: 8, &quot;16&quot;: 7, &quot;2&quot;: 6, &quot;5&quot;: 6, &quot;10&quot;: 5, &quot;4&quot;: 4, &quot;14&quot;: 3, &quot;1&quot;: 3, &quot;8&quot;: 3, &quot;15&quot;: 2, &quot;7&quot;: 2, &quot;13&quot;: 1}, &quot;analysis_summary&quot;: &quot;不良馬場のダート1200mで時計が速く前有利と読み、先行力とOPでの好走実績を重く見た。室町S2着・福島TV賞3着で54kgのハンデかつ調教上向きの6番ファムエレガンテを最上位に置き、湿ったダートで指数が高い11番ショウナンアビアス、昨年このレースを勝った逃げ馬で体を絞ってきた3番メイショウホウレンが続く。後方一辺倒の1番・8番・13番は馬場傾向から割り引き、初ダートの10番カルプスペルシュは芝重賞級の能力を買って押さえにした。&quot;}<br>```<br><br>1111111111111111111111111111111111111111111111111111111111111111111111</p>
+</details>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header final"><span>期待値分析 — CC推定勝率 vs 市場オッズ（単勝）</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>順位</th><th>馬番</th><th>馬名</th><th>CC推定勝率</th><th>単勝オッズ</th><th>人気</th><th>期待値</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>11</td><td class="left horse-name">ショウナンアビアス</td><td>12.3%</td><td>8.7</td><td>4</td><td class="ev-mid">1.07</td></tr><tr><td>2</td><td>6</td><td class="left horse-name">ファムエレガンテ</td><td>11.7%</td><td>5.5</td><td>1</td><td class="ev-low">0.64</td></tr><tr><td>3</td><td>3</td><td class="left horse-name">メイショウホウレン</td><td>10.4%</td><td>5.6</td><td>2</td><td class="ev-low">0.58</td></tr><tr><td>4</td><td>9</td><td class="left horse-name">ジョーメッドヴィン</td><td>8.6%</td><td>8.1</td><td>3</td><td class="ev-low">0.70</td></tr><tr><td>5</td><td>12</td><td class="left horse-name">ポールセン</td><td>7.7%</td><td>10.7</td><td>6</td><td class="ev-low">0.82</td></tr><tr><td>6</td><td>10</td><td class="left horse-name">カルプスペルシュ</td><td>5.5%</td><td>14.9</td><td>8</td><td class="ev-low">0.82</td></tr><tr><td>7</td><td>4</td><td class="left horse-name">ドンレパルス</td><td>5.4%</td><td>17.8</td><td>9</td><td class="ev-low">0.96</td></tr><tr><td>8</td><td>16</td><td class="left horse-name">マニバドラ</td><td>5.3%</td><td>9.3</td><td>5</td><td class="ev-low">0.49</td></tr><tr><td>9</td><td>2</td><td class="left horse-name">ゲッティヴィラ</td><td>5.2%</td><td>20.1</td><td>10</td><td class="ev-mid">1.05</td></tr><tr><td>10</td><td>1</td><td class="left horse-name">ムーヴ</td><td>5.2%</td><td>20.7</td><td>11</td><td class="ev-mid">1.07</td></tr><tr><td>11</td><td>5</td><td class="left horse-name">プレゼンティーア</td><td>5.0%</td><td>28.8</td><td>13</td><td class="ev-mid">1.43</td></tr><tr><td>12</td><td>14</td><td class="left horse-name">グッジョブ</td><td>4.3%</td><td>24.4</td><td>12</td><td class="ev-mid">1.05</td></tr><tr><td>13</td><td>8</td><td class="left horse-name">エンヤラヴフェイス</td><td>4.3%</td><td>12.5</td><td>7</td><td class="ev-low">0.54</td></tr><tr><td>14</td><td>7</td><td class="left horse-name">エコロエイト</td><td>3.6%</td><td>31.3</td><td>15</td><td class="ev-mid">1.13</td></tr><tr><td>15</td><td>13</td><td class="left horse-name">エティエンヌ</td><td>3.1%</td><td>75.0</td><td>16</td><td class="ev-high">2.36</td></tr><tr><td>16</td><td>15</td><td class="left horse-name">グランフォーブル</td><td>2.5%</td><td>29.6</td><td>14</td><td class="ev-low">0.75</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header ev"><span>券種別実質期待値</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>券種</th><th>組合せ</th><th>確率</th><th>オッズ</th><th>NetEV</th></tr></thead>
+<tbody>
+<tr><td>単勝</td><td class="left">11 ショウナンアビアス</td><td>12.3%</td><td>8.7</td><td class="ev-low">0.88</td></tr><tr><td>複勝</td><td class="left">11 ショウナンアビアス</td><td>34.7%</td><td>2.8</td><td class="ev-low">0.85</td></tr><tr><td>馬連</td><td class="left">6 ファムエレガンテ-11 ショウナンアビアス</td><td>3.3%</td><td>18.0</td><td class="ev-low">0.47</td></tr><tr><td>ワイド</td><td class="left">6 ファムエレガンテ-11 ショウナンアビアス</td><td>9.1%</td><td>7.7</td><td class="ev-low">0.58</td></tr><tr><td>馬単</td><td class="left">11 ショウナンアビアス→6 ファムエレガンテ</td><td>1.6%</td><td>38.9</td><td class="ev-low">0.51</td></tr><tr><td>3連複</td><td class="left">3 メイショウホウレン-6 ファムエレガンテ-11 ショウナンアビアス</td><td>1.3%</td><td>22.4</td><td class="ev-low">0.24</td></tr><tr><td>3連単</td><td class="left">11 ショウナンアビアス→6 ファムエレガンテ→3 メイショウホウレン</td><td>0.2%</td><td>147.6</td><td class="ev-low">0.26</td></tr>
+</tbody></table>
+<p style="font-size:11px;color:#8E8E93;margin-top:8px;">※ハーヴィル公式による的中確率 / NetEV = 税引後期待値</p>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header final">
+<span>私はこう買う</span>
+<span class="badge">予算 300円</span>
+</div>
+<div class="section-body">
+<table>
+<thead><tr>
+<th>券種</th><th>組合せ</th><th>オッズ</th><th>口数</th><th>金額</th><th>根拠</th>
+</tr></thead>
+<tbody>
+<tr><td>3連複</td><td class="left">3 メイショウホウレン-6 ファムエレガンテ-11 ショウナンアビアス</td><td>22.4</td><td>2</td><td style='text-align:right;font-weight:600;'>200円</td><td style="font-size:11px;color:#8E8E93;">3連複◎○▲</td></tr><tr><td>3連単</td><td class="left">11 ショウナンアビアス→6 ファムエレガンテ→3 メイショウホウレン</td><td>147.6</td><td>1</td><td style='text-align:right;font-weight:600;'>100円</td><td style="font-size:11px;color:#8E8E93;">3連単◎→○→▲</td></tr>
+</tbody></table>
+<p style="margin-top:12px;font-size:14px;font-weight:700;text-align:right;">
+合計: 300円
+</p>
+</div></div>
+
+<div class="footer-version">v4.1</div>
+</div>
+</body>
+</html>
