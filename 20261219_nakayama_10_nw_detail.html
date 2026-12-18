@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>香取特別 2026/12/19 NAKAYAMA 10R (12/19 02:23 予想 馬体重なし) — CCレポート</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: #F5F5F7; color: #1D1D1F; font-size: 14px; line-height: 1.6;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+  .race-header {
+    background: linear-gradient(135deg, #1D1D1F 0%, #2C2C2E 100%);
+    color: white; border-radius: 16px; padding: 28px 32px; margin-bottom: 28px;
+  }
+  .race-header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .race-header .meta { font-size: 13px; color: #EBEBF5; opacity: 0.8; }
+  .agent-section {
+    background: white; border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    margin-bottom: 20px; overflow: hidden;
+  }
+  .section-body { padding: 20px; }
+  .round-header {
+    background: #007AFF; color: white; padding: 12px 20px;
+    font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+  }
+  .round-header.critic { background: #AF52DE; }
+  .round-header.final { background: #1D1D1F; }
+  .round-header.ev { background: #FF9500; }
+  .round-header.diff { background: #34C759; }
+  .round-header .badge {
+    background: rgba(255,255,255,0.25); border-radius: 6px; padding: 2px 8px; font-size: 11px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #F2F2F7; padding: 8px 10px; text-align: center;
+    font-weight: 600; font-size: 12px; color: #3A3A3C;
+    border-bottom: 1px solid #E5E5EA; white-space: nowrap;
+  }
+  td {
+    padding: 8px 10px; border-bottom: 1px solid #F2F2F7;
+    text-align: center; vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #F9F9FB; }
+  td.left { text-align: left; }
+  .horse-name { font-weight: 600; }
+  .waku-badge {
+    display: inline-block; min-width: 22px; height: 22px; border-radius: 4px;
+    padding: 0 3px; box-sizing: border-box;
+    font-size: 11px; font-weight: 700; text-align: center; line-height: 22px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .conf-bar { display: flex; align-items: center; gap: 6px; }
+  .conf-fill { height: 6px; border-radius: 3px; background: #007AFF; min-width: 2px; }
+  .conf-val { font-size: 12px; font-weight: 600; color: #3A3A3C; min-width: 32px; text-align: right; }
+  .trust-high { color: #34C759; font-weight: 600; }
+  .trust-mid { color: #FF9500; font-weight: 600; }
+  .trust-low { color: #FF3B30; font-weight: 600; }
+  .final-prediction {
+    background: #1D1D1F; color: white; border-radius: 12px;
+    padding: 24px; margin-bottom: 20px;
+  }
+  .final-prediction h2 { font-size: 16px; margin-bottom: 16px; color: #EBEBF5; }
+  .pick-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .pick-row:last-child { border-bottom: none; }
+  .pick-mark { font-size: 20px; width: 28px; text-align: center; }
+  .pick-name { font-size: 16px; font-weight: 700; flex: 1; }
+  .pick-jockey { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .pick-prob {
+    background: #007AFF; border-radius: 8px; padding: 4px 10px;
+    font-size: 13px; font-weight: 700;
+  }
+  .pick-pop {
+    background: rgba(255,255,255,0.12); border-radius: 8px; padding: 4px 10px;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .pick-note {
+    font-size: 12px; color: rgba(255,255,255,0.6); padding: 8px 0 0 40px;
+  }
+  .ev-high { color: #34C759; font-weight: 700; }
+  .ev-mid { color: #FF9500; font-weight: 600; }
+  .ev-low { color: #8E8E93; }
+  .analysis-text {
+    font-size: 14px; line-height: 1.8; color: #3A3A3C;
+    white-space: pre-wrap; margin-bottom: 16px;
+  }
+  .agent-section h3 {
+    font-size: 15px; font-weight: 600; color: #1D1D1F;
+    margin: 20px 0 8px;
+  }
+  .agent-section h3:first-of-type { margin-top: 12px; }
+  .diff-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .diff-card {
+    flex: 1; min-width: 200px; background: #F9F9FB;
+    border-radius: 10px; padding: 14px;
+  }
+  .diff-card .label { font-size: 11px; color: #8E8E93; margin-bottom: 4px; }
+  .diff-card .value { font-size: 15px; font-weight: 700; }
+  .diff-card .sub { font-size: 12px; color: #3A3A3C; margin-top: 2px; }
+  @media (max-width: 640px) {
+    .race-header { padding: 20px; }
+    .race-header h1 { font-size: 18px; }
+    .section-body { padding: 14px; }
+    td, th { padding: 6px 6px; font-size: 12px; }
+    .pick-name { font-size: 14px; }
+  }
+  .footer-version {
+    text-align: right; font-size: 11px; color: #999;
+    padding: 16px 0 0; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="race-header">
+  <h1>香取特別 2026/12/19 NAKAYAMA 10R (12/19 02:23 予想 馬体重なし)</h1>
+  <div class="meta">ダート2400m（右） | 重 | 9頭立て | 5回 中山 5日目 サラ系3歳以上 2勝クラス （混合）［指定］ 定量 9頭</div>
+</div>
+
+<div class="final-prediction">
+  <h2>最終予想</h2>
+  <div class="pick-row">
+    <div class="pick-mark">◎</div>
+    <div>
+      <div class="pick-name">1. シャローファースト</div>
+      <div class="pick-jockey">横山 和生</div>
+    </div>
+    <div class="pick-prob">26.3%</div>
+    <div class="pick-pop">1番人気</div>
+  </div>  <div class="pick-row">
+    <div class="pick-mark">人</div>
+    <div>
+      <div class="pick-name">7. タケルムサシ</div>
+      <div class="pick-jockey">岩田 康誠</div>
+    </div>
+    <div class="pick-prob">19.4%</div>
+    <div class="pick-pop">2番人気</div>
+  </div>  <div class="pick-row">
+    <div class="pick-mark">▲</div>
+    <div>
+      <div class="pick-name">5. リラゲイル</div>
+      <div class="pick-jockey">木幡 巧也</div>
+    </div>
+    <div class="pick-prob">10.4%</div>
+    <div class="pick-pop">4番人気</div>
+  </div>
+</div>
+
+<div class="agent-section">
+<div class="round-header"><span>出馬表</span><span class="badge">9頭</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>番</th><th>馬名</th><th>性齢</th><th>斤量</th><th>騎手</th><th>馬体重</th></tr></thead>
+<tbody>
+<tr><td><span class="waku-badge" style="background:#FFFFFF;color:#000000;">1</span></td><td class="left horse-name">シャローファースト</td><td>牡3</td><td>56</td><td>横山 和生</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#000000;color:#FFFFFF;">2</span></td><td class="left horse-name">エンマ</td><td>牡4</td><td>58</td><td>石橋 脩</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF0000;color:#FFFFFF;">3</span></td><td class="left horse-name">エーデル</td><td>牝5</td><td>56</td><td>丹内 祐次</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#0000FF;color:#FFFFFF;">4</span></td><td class="left horse-name">トクシースタローン</td><td>牡7</td><td>58</td><td>M.デムーロ</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FFFF00;color:#000000;">5</span></td><td class="left horse-name">リラゲイル</td><td>牡4</td><td>58</td><td>木幡 巧也</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#00CC00;color:#FFFFFF;">6</span></td><td class="left horse-name">ジェーケーボンバー</td><td>牡4</td><td>58</td><td>永野 猛蔵</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF8C00;color:#000000;">7</span></td><td class="left horse-name">タケルムサシ</td><td>牡3</td><td>56</td><td>岩田 康誠</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">8</span></td><td class="left horse-name">スカイドゥエラー</td><td>牡8</td><td>58</td><td>田口 貫太</td><td>未発表</td></tr><tr><td><span class="waku-badge" style="background:#FF69B4;color:#000000;">9</span></td><td class="left horse-name">ホークライト</td><td>せん4</td><td>58</td><td>佐々木 大輔</td><td>未発表</td></tr>
+</tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>モンテカルロ各試行</span><span class="badge">3モンテ試行</span></div>
+<div class="section-body">
+<p>◎○▲のばらつきが予想の揺らぎ。</p>
+<table><thead><tr><th>モンテ試行</th><th>◎</th><th>○</th><th>▲</th></tr>
+</thead><tbody>
+<tr><td>0</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">1</span><span style="display:inline-block;margin-left:0.5em;">シャローファースト</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">7</span><span style="display:inline-block;margin-left:0.5em;">タケルムサシ</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">5</span><span style="display:inline-block;margin-left:0.5em;">リラゲイル</span></td></tr>
+<tr><td>1</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">1</span><span style="display:inline-block;margin-left:0.5em;">シャローファースト</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">7</span><span style="display:inline-block;margin-left:0.5em;">タケルムサシ</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">4</span><span style="display:inline-block;margin-left:0.5em;">トクシースタローン</span></td></tr>
+<tr><td>2</td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">1</span><span style="display:inline-block;margin-left:0.5em;">シャローファースト</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">7</span><span style="display:inline-block;margin-left:0.5em;">タケルムサシ</span></td><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">5</span><span style="display:inline-block;margin-left:0.5em;">リラゲイル</span></td></tr>
+</tbody></table>
+<p style="margin-top:1.5em;">
+券種別の一致度（◎○▲の組がどれだけ揃ったか、0〜1）。</p>
+<table><thead><tr>
+<th>単勝</th>
+<th>馬連</th>
+<th>馬単</th>
+<th>3連複</th>
+<th>3連単</th>
+</tr></thead><tbody><tr>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#34C759'>1.00</td>
+<td style='color:#FF9F0A'>0.67</td>
+<td style='color:#FF9F0A'>0.67</td>
+</tr></tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>エージェント別評価（全モンテ試行平均）</span></div>
+<div class="section-body">
+<p>実績/展開/体調/血統/陣営=補正P(-1〜+1)、基本=実績Pを(100/N)×(1+P)で%化、合成=基本×(1+Σ補正P·係数)を全馬で正規化した%、批判=σ合わせ後の批判者単体評価を合成スケールで全馬正規化した%(上位5頭のみ)、純粋=レース情報だけ見た pure の独立採点を全馬で正規化した%、最終=合成→批判→純粋を合成→正規化した CC推定勝率%。</p>
+<table><thead><tr><th>馬</th>
+<th>実績</th>
+<th>展開</th>
+<th>体調</th>
+<th>血統</th>
+<th>陣営</th>
+<th>合成</th><th>批判</th><th>純粋</th><th>最終</th></tr></thead><tbody>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">1</span><span style="display:inline-block;margin-left:0.5em;">シャローファースト</span></td>
+<td>+0.57</td>
+<td>+0.63</td>
+<td>+0.07</td>
+<td>+0.43</td>
+<td>+0.43</td>
+<td>25.1</td>
+<td>25.9</td>
+<td>30.8</td>
+<td><b>26.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">7</span><span style="display:inline-block;margin-left:0.5em;">タケルムサシ</span></td>
+<td>+0.37</td>
+<td>+0.23</td>
+<td>+0.30</td>
+<td>+0.23</td>
+<td>+0.17</td>
+<td>19.1</td>
+<td>17.6</td>
+<td>22.1</td>
+<td><b>19.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">5</span><span style="display:inline-block;margin-left:0.5em;">リラゲイル</span></td>
+<td>-0.12</td>
+<td>-0.17</td>
+<td>+0.23</td>
+<td>-0.20</td>
+<td>+0.13</td>
+<td>10.0</td>
+<td>11.4</td>
+<td>10.7</td>
+<td><b>10.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">4</span><span style="display:inline-block;margin-left:0.5em;">トクシースタローン</span></td>
+<td>-0.03</td>
+<td>-0.23</td>
+<td>-0.23</td>
+<td>+0.43</td>
+<td>+0.23</td>
+<td>11.0</td>
+<td>9.0</td>
+<td>9.4</td>
+<td><b>10.3</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">9</span><span style="display:inline-block;margin-left:0.5em;">ホークライト</span></td>
+<td>-0.32</td>
+<td>+0.23</td>
+<td>+0.33</td>
+<td>+0.10</td>
+<td>+0.13</td>
+<td>9.3</td>
+<td>10.6</td>
+<td>9.7</td>
+<td><b>9.6</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">3</span><span style="display:inline-block;margin-left:0.5em;">エーデル</span></td>
+<td>-0.20</td>
+<td>-0.27</td>
+<td>-0.17</td>
+<td>-0.23</td>
+<td>+0.07</td>
+<td>7.8</td>
+<td>-</td>
+<td>6.0</td>
+<td><b>7.4</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">6</span><span style="display:inline-block;margin-left:0.5em;">ジェーケーボンバー</span></td>
+<td>-0.35</td>
+<td>-0.30</td>
+<td>-0.10</td>
+<td>+0.27</td>
+<td>-0.07</td>
+<td>7.1</td>
+<td>-</td>
+<td>3.7</td>
+<td><b>6.5</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">2</span><span style="display:inline-block;margin-left:0.5em;">エンマ</span></td>
+<td>-0.27</td>
+<td>-0.03</td>
+<td>-0.40</td>
+<td>+0.03</td>
+<td>-0.17</td>
+<td>6.6</td>
+<td>-</td>
+<td>4.7</td>
+<td><b>6.2</b></td>
+</tr>
+<tr><td class='left'><span style="display:inline-block;width:1.6em;text-align:right;">8</span><span style="display:inline-block;margin-left:0.5em;">スカイドゥエラー</span></td>
+<td>-0.47</td>
+<td>-0.47</td>
+<td>-0.37</td>
+<td>-0.13</td>
+<td>-0.07</td>
+<td>4.0</td>
+<td>-</td>
+<td>3.0</td>
+<td><b>3.8</b></td>
+</tr>
+</tbody></table>
+</div></div>
+<div class="agent-section">
+<div class="round-header"><span>各エージェントの思考</span><span class="badge">モンテ試行1</span></div>
+<div class="section-body">
+<p>確定◎○▲に最も近いモンテ試行1の全文。クリックで展開。</p>
+<details><summary>実績</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>## 香取特別（中山ダ2400m・2勝クラス）実績派の評価<br><br>1番, シャローファースト, +0.7, 同舞台の前走前の松戸特別（2勝クラス・中山ダ2400m）で逃げて2着、勝ち馬との差は0.0秒、指数85.2でした。ユニコーンS（GIII）5着の指数85.3もあり、格と同条件の実績はメンバー中で最上位です。前走の8着（差1.9秒）は距離2100mの良馬場なので度外視できます。<br><br>2番, エンマ, -0.4, 2勝クラスでの近5走は5着・5着・13着・11着、指数は64〜76でクラスの壁がはっきりしています。前走は13着、差2.5秒の大敗で、上積みの裏付けがありません。<br><br>3番, エーデル, -0.2, 松戸特別（同舞台）は5着で差1.8秒、しかも51kgの軽量で指数73.5でした。JRA電話は7着で指数74.8と、2勝クラスでは掲示板前後が限界という数字です。<br><br>4番, トクシースタローン, -0.1, 成田特別（中山ダ2400m・2勝クラス）で5着、差0.8秒、指数76.7と同舞台はそこそこ走れます。ただ2勝クラスでは着外が続いており、6か月の休み明けで7歳でもあるため、実績面からは強調できません。<br><br>5番, リラゲイル, -0.1, 前走のセレブレイシ（2勝クラス）は6着、差0.7秒、指数76.4で近走では最も良い内容でした。それ以前は7〜12着で、2勝クラスで勝ち負けした実績はありません。<br><br>6番, ジェーケーボンバー, -0.4, JRA転入後の2勝クラスは9着・6着で指数66〜70と通用していません。地方での勝ち鞍も格を補えず、2400mの実績もありません。<br><br>7番, タケルムサシ, +0.5, 前走は1勝クラスのダ2100mを3-2-3-3の先行で差0.9秒の圧勝、指数83.0、上がり36.2秒でした。この指数は2勝クラスでも上位で、昇級初戦でも通用する裏付けがあります。<br><br>8番, スカイドゥエラー, -0.5, 8歳で、2勝クラスでは7着・12着・13着・6着、指数67〜78です。最後方からの競馬で着差は1.3〜2.1秒と、勝ち負けに届く数字はありません。<br><br>9番, ホークライト, -0.3, 1勝クラスの勝ち（指数78.4）以降、2勝クラスでは7着・16着・7着で指数60〜69にとどまっています。3か月の休み明けでもあり、実績面では見劣ります。</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①1番シャローファースト：高指数（85.2・80.1）はいずれも不良馬場で、良馬場では74〜75にとどまる。JRA電話8着の度外視は都合よくないか。同レースで3番エーデルが先着しているのに、そちらは『限界』の根拠に使うダブルスタンダードになっている。+0.7と3番エーデル-0.2の差の幅を再検討してほしい。②7番タケルムサシ：指数83.0は一戦だけで、他は70前後。9番ホークライトでは『1勝クラスの圧勝は昇級後の裏付けにならない』と判断しているのに、7番には同じ割引をかけていない。中山の重・不良では凡走（58.7・67.7）、2400mは未経験。+0.5は甘くないか。③4番トクシースタローン：東村山特別（2勝クラス）3着があり『着外続き』は事実誤認。指数70.5〜76.7と安定し、同舞台76.7は3番エーデルより上。休み明け・年齢は実績データではない。④2番エンマと5番リラゲイルは直接対決1勝1敗で、0.3差は前走大敗に引っ張られていないか。⑤8番スカイドゥエラーの最高指数は51〜52kgで出したもので、58kgの今回は割り引く根拠として明記できる。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1番, シャローファースト, +0.6, 同舞台の松戸特別（2勝クラス・中山ダ2400m）は逃げて2着、差0.0秒、指数85.2でした。不良馬場の数字という指摘は受け入れますが、稍重のユニコーンS（GIII）5着でも指数85.3を出しており、格と同舞台の実績は依然最上位です。ただしJRA電話の8着はエーデルとほぼ同タイムの凡走なので度外視はせず、+0.7から一段下げます。<br><br>2番, エンマ, -0.3, 2勝クラスの近5走は5・5・13・11着、指数は60〜76で、クラスの壁ははっきりしています。神奈川新聞杯ではリラゲイルに先着しているため、前走の大敗だけに引っ張られすぎた分を戻し、-0.4から-0.3にします。<br><br>3番, エーデル, -0.2, 同舞台の松戸特別は51kgの軽量でも5着、差1.8秒、指数73.5で、54kgのシャローファーストに1.8秒差で完敗しています。JRA電話の先着は0.1秒差にすぎず、2勝クラスでは掲示板前後が上限という評価は変えません。<br><br>4番, トクシースタローン, 0.0, 東村山特別3着を見落としていた事実誤認を認めます。指数は70.5〜76.7と安定しており、同舞台の成田特別でも差0.8秒・指数76.7を出しているので中立まで戻します。6か月の休み明けはローテーション面の割引材料として残しますが、年齢は理由から外します。<br><br>5番, リラゲイル, -0.1, 前走のセレブレイシは6着、差0.7秒、指数76.4で、近走では最も良い内容でした。指数70〜76の範囲で安定していますが、2勝クラスで馬券圏に入った実績はありません。<br><br>6番, ジェーケーボンバー, -0.4, JRA転入後の2勝クラスは9着・6着で指数66〜70にとどまり、通用していません。地方の勝ち鞍では格を補えず、2400mの実績もありません。<br><br>7番, タケルムサシ, +0.3, 前走の1勝クラス（ダ2100m）は差0.9秒の快勝で指数83.0でしたが、他の4走は58.7〜75.6です。ホークライトの1勝クラス勝ちを割り引いた基準と揃え、指数83.0を単発とみなして+0.5から下げます。中山の重・不良での凡走と2400m未経験も踏まえた評価です。<br><br>8番, スカイドゥエラー, -0.6, 最高指数の78.0は52kg、直近の68.4は51kgでの数字で、58kgを背負う今回はさらに割り引く必要があります。2勝クラスでは最後方からの競馬で着差1.3〜2.1秒が続いており、勝ち負けの裏付けがありません。<br><br>9番, ホークライト, -0.3, 1勝クラス勝ち（差1.2秒、指数78.4）の後、2勝クラスは7着・16着・7着で指数60〜69にとどまっています。昇級後に実際に頭打ちを示している点がタケルムサシとの違いで、3か月の休み明けでもあります。</p>
+</details>
+<details><summary>展開</summary>
+<p style="margin:4px 0;"><b>R1:</b><br># 香取特別（中山ダート2400m・稍重・9頭）展開分析<br><br>## 展開シナリオ<br><br>**コースの性質**<br>- 中山ダート2400mは向正面からのスタートで、コーナーを6回回る。<br>- 直線は約308mと短く、ゴール前に急坂がある。<br>- 長丁場で、序盤から中盤はペースが落ち着きやすい。<br>- 稍重で脚抜きが良く、前が止まりにくい。<br>- 9頭立てなので、隊列はすぐに決まる。<br><br>**隊列予想**<br>- **ハナ**：1番シャローファースト。同条件の松戸特別で1-1-1-2の逃げ。函館2400mも逃げ切っている。最内枠で、明確な逃げ候補はこの1頭だけ。単騎で楽に行ける。<br>- **2〜3番手**：7番タケルムサシ（前走2100mで3-2-3-3）と、9番ホークライト（中山で3-2-2-1の勝ち方あり）が好位を取る形。外枠でも、少頭数かつ1角まで距離があるので不利は小さい。<br>- **中団**：2番エンマ。3〜4角で押し上げるいつもの形。<br>- **後方**：5番リラゲイル、6番ジェーケーボンバー、3番エーデル。<br>- **最後方**：4番トクシースタローン、8番スカイドゥエラー。<br><br>**本線の流れ**<br>1. 1番が淡々としたスローに落とす。<br>2. 向正面二周目から7番と9番が並びかけ、3角過ぎに後方勢がまくりに動く。<br>3. 短い直線と坂、脚抜きの良い馬場で、前3頭の争いになりやすい。<br><br>**別シナリオ**<br>- 9番や7番が早めに競りかければ、中盤が締まる。<br>- その場合は、2番エンマや4番トクシースタローンのロングスパートが届く余地がある。<br>- ただ、逃げを主張する馬が他にいないので、可能性は低いと見る。<br><br>## 各馬の評価<br><br>1番, シャローファースト, +0.8, 唯一の明確な逃げ馬で最内枠から単騎でマイペースに持ち込める。同コースの不良馬場で逃げて2着の実績があり、稍重のスローは最も恵まれる。<br><br>2番, エンマ, 0.0, 中団から3〜4角で押し上げる脚質で、スローの前残りには分が悪い。ただ長丁場のまくり合戦に持ち込めれば届く形もあり、展開面の評価はプラスマイナスゼロ。<br><br>3番, エーデル, -0.3, 後方から運ぶ脚質で、同コースの松戸特別も8-8-6-6で届かなかった。単騎逃げのスローでは差し届きにくい。<br><br>4番, トクシースタローン, -0.4, 最後方付近からの追い込み一辺倒で、短い直線の中山で前が止まらない馬場は厳しい。早めのまくりでも外を回る距離ロスが大きい。<br><br>5番, リラゲイル, -0.3, 近走は中団後方からで、位置を取りに行けるタイプではない。スロー想定では上がりの脚を活かしきれない。<br><br>6番, ジェーケーボンバー, -0.3, 中団から後方へ下がる競馬が続き、自分から流れを作れない。前残りの展開では浮上の余地が小さい。<br><br>7番, タケルムサシ, +0.4, 距離を延ばした前走で好位につけて快勝しており、今回も2番手前後を取れそう。逃げ馬の直後でロスなく運べ、スローの恩恵を受ける位置にいる。<br><br>8番, スカイドゥエラー, -0.6, 近走はほぼ毎回最後方からの競馬で、少頭数のスローでは展開的に最も苦しい。短い直線と坂、脚抜きの良い馬場も追い込みには逆風。<br><br>9番, ホークライト, +0.3, 中山で3-2-2-1と好位から押し切った実績があり、先行できれば前残りの流れに乗れる。外枠でも少頭数なので不利は小さいが、近走は位置取りが甘い分だけ割り引く。</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①1番シャローファースト+0.8は単騎スロー前提に依存しすぎ。逃げられなかった前走は6-6-6-6で8着、好走2戦はいずれも不良で今回の稍重とは別物、松戸特別は理想形でも差されての2着。中山ダ2400は少頭数スローほど向正面のまくりが起きやすく、2番・9番の押し上げやデムーロの4番が早めに動く分岐を織り込んでいるか。②7番タケルムサシは先行できたのが前走1回だけ（他は後方）なのに割引なし、一方で9番ホークライトは先行実績が上なのに位置取りで割引。基準が不揃いではないか。③2番エンマ0.0と5番リラゲイル-0.3は、同レース（セレブレイシ）で位置取りがほぼ同じで上がりは5番が上。2番のまくりも神奈川新聞杯で持続していない。④9頭立てなので外回しのロスは小さい。前が締まる分岐もあり、4番トクシースタローン（同コースで後方から0.8秒差）と8番スカイドゥエラーの減点幅は一本の展開に絞りすぎていないか。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>## 見直し後の補正ポイント<br><br>1番, シャローファースト, +0.6, 前に行きたい馬が他にいないので、最内からハナを取るのは今回も最有力で、逃げれば同コースで逃げて2着の形を再現できる。ただ好走2戦はどちらも不良馬場で、逃げられなかった前走は8着。中山ダ2400は向正面でまくりが入りやすいので、そこで捕まる分岐を考えて+0.8から引き下げる。<br><br>2番, エンマ, -0.1, 通過順は5番より一列前で、3〜4角で動く脚もある。しかし神奈川新聞杯のまくりは最後まで続かず、前残りの流れでは届きにくいのでわずかに割り引く。<br><br>3番, エーデル, -0.3, 同コースの松戸特別は8-8-6-6で押し上げたが届かず1.8秒差。後方待機型が単騎逃げの流れで届く形は描きにくい。<br><br>4番, トクシースタローン, -0.3, 後方一辺倒の脚質は不利だが、9頭立てなので外を回るロスは16頭立ての時より小さい。同コースでは後方から0.8秒差まで来ている。デムーロが早めにまくれば前が締まる分岐もあるので、減点を緩める。<br><br>5番, リラゲイル, -0.2, 位置取りは2番より後ろだが、上がりの脚は2番を上回る。前が流れた場合に脚を活かせる分だけ、2番との差を縮めた。<br><br>6番, ジェーケーボンバー, -0.3, 中団から後方へ下がる競馬が続き、自分から流れを作れない。前残り・まくり合戦のどちらの展開でも浮上の材料が乏しい。<br><br>7番, タケルムサシ, +0.3, 距離を延ばした直近の2100mで3-2-3-3と先行して快勝し、逃げ馬の直後を取れる見込みはある。ただ先行できたのはこの1戦だけで、それ以前は後方からの競馬だったため割り引く。<br><br>8番, スカイドゥエラー, -0.5, 毎回最後方からの競馬で、少頭数のスローでは最も苦しい立場は変わらない。ただ頭数が少なく外を回るロスは限られ、まくり合戦で前が止まる分岐も残るので減点を少し緩める。<br><br>9番, ホークライト, +0.3, 中山で3-2-2-1と押し切った実績があり、2100mでも10-10-5-4と自分から位置を上げられる。好位で運ぶ形の再現性は7番と同等以上とみて、割引の基準を7番とそろえた。</p>
+</details>
+<details><summary>体調</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>## 体調派・補正ポイント（香取特別 中山ダ2400m 稍重）<br><br>馬体重は全馬未発表のため、前走比増減ゼロと仮定して評価しています。<br><br>1番, シャローファースト, +0.3, 前走から中9週半で疲れはなく、536kg前後の大型馬で斤量56kgは負担になりません。4歳以上の58kg勢より2kg軽く（約1馬身強の利）、追い切りは併せ馬で遅れたものの、CW3F37.2を一杯に追えており実戦タイプとして許容範囲です。<br><br>2番, エンマ, -0.4, 9月末から3週間隔で今回が5戦目となり、前走は13着、指数64.2と大きく落ちていて疲れが疑われます。CW5F70.5を一杯に追っても時計が出ず「追われて案外」の評価で、上向く材料が見当たりません。<br><br>3番, エーデル, -0.2, 466kgで体重は安定し、中9週半で間隔は適度です。ただ同じ舞台の松戸特別は51kgで5着、今回は56kgと5kg増えます（約3馬身分）。坂路一杯の追い切りでも「末の粘りひと息」で、上積みは薄いと見ます。<br><br>4番, トクシースタローン, -0.1, 6か月の休み明けで7歳という点は割り引きます。一方で514kg前後の大型馬で斤量58kgは問題なく、「攻め十分」の評価から休み明けとしては乗り込めています。ウッド5F70.9は馬なりで遅めなので、差し引きでわずかにマイナスとします。<br><br>5番, リラゲイル, +0.3, 休み明けから叩き3走目で、指数は71.7→76.4と上昇中です。体重も462〜466kgで安定しています。ウッドで強めに追って5F68.0、1F12.1と動けており「元気一杯」の評価で、上昇曲線にあります。462kgとやや小柄で58kgを背負う点だけ少し割り引きます。<br><br>6番, ジェーケーボンバー, -0.1, 中8週で間隔は普通、504kg前後で体重も安定しています。ゴール前で仕掛けて1F12.0は出ていますが「鋭さひと息」の評価で、JRA転入後の2戦も上昇の兆しが見えないため、わずかにマイナスとします。<br><br>7番, タケルムサシ, +0.3, 490〜494kgで体重がぶれず、前走の勝利から中7週で状態は維持できていると見ます。3歳の56kgで古馬より2kg軽いのは利点です。坂路53.6は地味ですが「攻め動かぬタイプ」なので、普段どおりと判断します。<br><br>8番, スカイドゥエラー, -0.5, 前走51kgから今回58kgへ7kg増（約4馬身分）となり、458kg前後の小柄な8歳馬にはかなり重い負担です。「徐々に良化」の評価はあるものの、中2週の続戦でもあり、斤量面の不利がはっきりしています。<br><br>9番, ホークライト, +0.5, 中11週半で疲れが抜けています。ウッドで馬なりのまま5F68.2、1F11.6はメンバー最速の終いで「手応え十分」、調子も唯一の↗です。体重も486〜492kgで安定しており、仕上がりは一番良く見えます。</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①5番リラゲイルと8番スカイドゥエラーはどちらも休み明けから叩き3走目・中2週と同じローテなのに、5番は上昇曲線でプラス、8番は続戦としてマイナス。8番は斤量減点と間隔減点の二重になっていないか。5番の中2週と4/19除外の理由も未検討。②斤量増の減点を3番エーデル・8番スカイドゥエラーには前走比で適用しているが、1番シャローファーストは松戸特別2着時54kg→今回56kgの増量を問わず、指数85.2→75.4の低下、体重の上下、一杯追いでの遅れも合わせて+0.3は甘くないか。③3番エーデルは56kgの前走指数74.8が51kgの松戸特別73.5を上回っており、5kg増で約3馬身の不利という見立てと矛盾。④坂路一杯の時計は3番エーデル53.5/25.2と7番タケルムサシ53.6/25.5でほぼ同等なのに、短評の文言だけで-0.2と+0.3に分かれている。7番は前走の指数跳ね上がり後の反動も未検討。⑤9番ホークライトは近3走の指数が60〜69で停滞しており、6番ジェーケーボンバーに使った『上昇の兆しなし』基準と整合しない。調教だけで単独+0.5は妥当か。⑥4番トクシースタローンは6か月休み明け・7歳・全頭最遅の追い切り(1F13.0)なのに、6番と同じ-0.1は軽すぎないか。⑦栗東勢(1・2・8番)の長距離輸送に言及なし。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1番, シャローファースト, +0.2, 中9週半で疲れはなく、536kg前後の大型馬なので56kgは苦になりません。ただ前走もすでに56kgで、一杯に追って併せ遅れたので、+0.3は甘かったと認めて一段下げます。栗東からの輸送は中山・東京で経験済みで問題ないと見ます。<br><br>2番, エンマ, -0.4, 9月末から3週間隔で5戦目、前走は指数64.2まで落ちて疲れが疑われます。CWを一杯に追っても5F70.5止まりで「追われて案外」の評価、栗東からの輸送も加わるため据え置きます。<br><br>3番, エーデル, -0.1, 56kgで走った前走の指数74.8が、51kgの松戸特別73.5を上回っており、斤量増で約3馬身損するという見立ては過大でした。466kgで体重は安定していますが、坂路の短評は「末の粘りひと息」なので、わずかなマイナスに留めます。<br><br>4番, トクシースタローン, -0.3, 6か月の休み明けで7歳、ウッド1F13.0は全頭で最も遅い時計です。馬なりで「攻め十分」とはいえ、急仕上げを疑う材料が重なるので-0.1から下げます。514kgの大型馬なので58kgは問題ありません。<br><br>5番, リラゲイル, +0.2, 休み明けから叩き3走目で、指数は71.7→76.4と上がり、体重も462〜466kgで安定しています。ウッドで強めに追って「元気一杯」なのは好材料ですが、8番と同じ中2週であり、462kgの小柄な体で58kgを背負う点と4月の除外理由が不明な点を割り引いて一段下げます。<br><br>6番, ジェーケーボンバー, -0.1, 中8週で504kg前後と体重は安定し、状態面に大きな不安はありません。ゴール前で仕掛けて1F12.0でも「鋭さひと息」の評価なので、わずかなマイナスとします。<br><br>7番, タケルムサシ, +0.2, 490〜494kgで体重がぶれず、中7週で回復の時間はあります。坂路の時計は3番とほぼ同じなので、短評だけで差を付けすぎていました。指数67.7→75.6→83.0と急上昇した後の反動リスクも踏まえて一段下げます。<br><br>8番, スカイドゥエラー, -0.3, 5番と同じ叩き3走目・中2週なので、間隔面での減点は外して二重計上を解消します。前走51kgから58kgへの7kg増は、458kgの小柄な8歳馬には負担です。ただ58kgだった前々走の指数67.4が前走68.4とほぼ同じで、斤量の影響は限定的とみて、栗東からの輸送を加味しても-0.3とします。<br><br>9番, ホークライト, +0.4, 中11週半で疲れが抜け、ウッドを馬なりで1F11.6はメンバー最速、調子も唯一の↗です。指数の停滞は能力・適性側の話で体調の軸とは切り分けますが、調教だけで単独上位とするのは強すぎたので、少し下げます。</p>
+</details>
+<details><summary>血統</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1番, シャローファースト, +0.6, 父クリソベリルはゴールドアリュール系のダート中長距離血統で、母父TapizarがA.P.Indy系のスタミナと持続力を足している。中山ダ2400で2着、函館ダ2400で1着と長距離ダートの実績が血統どおりに出ており、3歳暮れの成長期とも噛み合う。<br><br>2番, エンマ, +0.1, 父バゴ×母父ドリームジャーニーは芝寄りのスタミナ血統で、ダートのパワーよりも持久力型。距離延長で粘りは増す余地があるが、ダート向きの裏付けは弱く、わずかなプラスにとどめる。<br><br>3番, エーデル, -0.4, 父デクラレーションオブウォー(ダンチヒ系)×母父フジキセキはマイル前後のスピード型の配合。ダ2400の持久戦は血統的に守備範囲外で、同舞台の松戸特別でも伸び切れなかった。<br><br>4番, トクシースタローン, +0.5, 父ホッコータルマエ×母父シンボリクリスエスはダート長距離に向いた王道の配合で、キングカメハメハ系の持続力とロベルト系のスタミナを兼ねる。中山ダ2400への適性は高く、タルマエ産駒らしく高齢でも衰えにくいタイプ。<br><br>5番, リラゲイル, -0.4, 父ブリックスアンドモルタル(ストームキャット系)×母父スウェプトオーヴァーボード(短距離系)は中距離までのスピード型。ダート自体はこなすが、2400mへの延長は血統面でマイナス。<br><br>6番, ジェーケーボンバー, +0.5, 父ホッコータルマエ×母父スペシャルウィークで、ダート長距離の持久力に母系のスタミナが上乗せされている。1800m中心の近走から距離延長で血統の持ち味が活きそうで、稍重のダートも問題ない。<br><br>7番, タケルムサシ, +0.3, 父ルヴァンスレーヴはシンボリクリスエス直仔のロベルト系ダート血統で、成長力と中長距離適性がある。母父ダイワメジャーのスピードが距離の上限をやや抑えるものの、ダ2100の勝ちぶりから2400mも許容範囲で、3歳秋の上昇期と合っている。<br><br>8番, スカイドゥエラー, -0.2, 父キズナ×母父アフリートでダート中距離はこなすが、2000m以下が主戦場の配合。8歳でディープ系の瞬発力も落ちている時期にあたり、ダ2400の持久戦で血統的な上積みは見込みにくい。<br><br>9番, ホークライト, 0.0, 父ハービンジャーは芝の欧州スタミナ型、母父クロフネはダートのパワーと道悪巧者という配合。距離と湿ったダートはクロフネの血でこなせても、ハービンジャー産駒はダートでの持続的な加速力が足りない面があり、差し引きで中立とする。</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①2番エンマ(+0.1)は自ら『ダート裏付け弱い』と書きながら、母父クロフネで道悪の裏付けもある9番ホークライト(0.0)や、母父アフリート＋父キズナ(母父Storm Cat)でダート血を持つ8番スカイドゥエラー(-0.2)より上で、ダート軸と距離軸の重み付けが不統一。②9番ホークライトは2400のスタミナ源をクロフネとしているが、本来は父ハービンジャー(KジョージV勝ち)。距離・湿ったダートともプラス材料なのに中立の根拠が抽象的。③3番エーデル・5番リラゲイルの距離減点は系統名頼みで、デクラレーションオブウォー(英インターナショナル勝ち)やブリックスアンドモルタル(BCターフ2400勝ち)の父自身の実績と食い違う。減点の主因はダート適性の薄さとして整理し直すべきでは。④4番トクシースタローンと6番ジェーケーボンバーは同父で、母父シンボリクリスエス(ダート伝達実績あり)対スペシャルウィーク(芝)の差、同舞台実績の有無があるのに同値。ただし4番の『高齢でも衰えにくい』は根拠不明。⑤1番シャローファーストの2400好走は2戦とも不良で、良では大敗。稍重の今回、長距離適性と道悪でのスピード持続の切り分け、実績による二重加点の有無を確認しては。⑥8番スカイドゥエラーの『瞬発力低下』は持久戦の論点とずれている。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1番, シャローファースト, +0.4, 父クリソベリルはゴールドアリュール系のダート中長距離血統で、湿ったダートでの持続力にも裏付けがある。ただし母父TapizarはBCダートマイル勝ち馬でスタミナ源とは言いにくく、2400の好走2回はどちらも不良馬場だったため、今回の稍重では道悪の恩恵が限られると見て、Round1から一段下げる。<br><br>2番, エンマ, 0.0, 父バゴ×母父ドリームジャーニーは芝寄りのスタミナ配合で、距離延長の持久力は補えても、ダートで求められるパワーの裏付けが弱い。差し引きで中立とする。<br><br>3番, エーデル, -0.3, 父デクラレーションオブウォーは英インターナショナル勝ち馬で、父系だけで距離を否定はできない。減点の主因はダート適性の薄さと母父フジキセキのスピード寄りの配合にあり、近走が芝中心であることとも合う。<br><br>4番, トクシースタローン, +0.5, 父ホッコータルマエはキングカメハメハ系のダート持続力型で、母父シンボリクリスエスはダートへの伝達実績もあるロベルト系のスタミナ型。中山ダ2400への適性は配合から裏付けられる。<br><br>5番, リラゲイル, -0.2, 父ブリックスアンドモルタルはBCターフ2400勝ち馬で、距離の不安は父側からは小さい。母父スウェプトオーヴァーボードの短距離志向のスピードが2400では足かせになりうるため、わずかなマイナスにとどめる。<br><br>6番, ジェーケーボンバー, +0.3, 同じ父ホッコータルマエでダート長距離の素地はある。ただし母父スペシャルウィークは芝型でダートへの上乗せが4番の母父シンボリクリスエスより弱く、4番より一段下げる。<br><br>7番, タケルムサシ, +0.3, 父ルヴァンスレーヴはロベルト系のダート中長距離血統で、成長力もある。母父ダイワメジャーのスピードが距離の上限を少し抑えるが、2400は許容範囲で3歳秋の上昇期とも合う。<br><br>8番, スカイドゥエラー, -0.2, 父キズナはスタミナを伝えるが、母父アフリートはミスタープロスペクター系のダート短中距離型で、ダ2400の持久戦では母系のスピード志向が足を引っ張る。わずかなマイナスとする。<br><br>9番, ホークライト, +0.2, 2400のスタミナ源は父ハービンジャー(KジョージVI&amp;QES勝ち)で、母父クロフネがダートのパワーと湿った馬場への対応力を補う。距離と稍重の両面でわずかに上向きと見る。</p>
+</details>
+<details><summary>陣営</summary>
+<p style="margin:4px 0;"><b>R1:</b><br>1番, シャローファースト, +0.5, 横山和生は3戦続けて騎乗しており、同舞台の松戸特別では逃げて2着でした。継続騎乗で手の内を知り、関東の上位騎手でもあるので信頼度が高いです。栗東の安田翔伍厩舎があえて中山へ遠征してくる点にも勝負気配を感じます。<br><br>2番, エンマ, -0.1, 近2走に騎乗した佐々木大輔から石橋脩への乗り替わりです。石橋は中山を知るベテランですが上積みは見込みにくく、武英智厩舎にこの条件での目立つ実績もありません。わずかに割り引きます。<br><br>3番, エーデル, 0.0, 近2走の丸田恭介から丹内祐次への乗り替わりです。丹内は手堅い中堅で格はほぼ同等、金成貴史厩舎にも特筆すべき上積みはないため中立とします。<br><br>4番, トクシースタローン, +0.4, 前走の原優介から、トップ級のM.デムーロへの乗り替わりです。中山ダートの長距離でも捲りの手腕に定評があり、6か月の休み明けに名手を手配したのは小島茂之厩舎の勝負気配と読めます。<br><br>5番, リラゲイル, 0.0, 木幡巧也は前走に続く騎乗で、手の内は知っています。ただ騎手・矢野英一厩舎ともに格は中位で、陣営面での後押しは平凡です。<br><br>6番, ジェーケーボンバー, -0.1, 前走の長浜鴻緒から永野猛蔵への乗り替わりで、どちらも若手のため格の上積みは小さいです。地方から転入した後の上原博之厩舎の仕上げにも目立つ実績がなく、わずかに割り引きます。<br><br>7番, タケルムサシ, +0.3, 前走で勝った菊沢一樹から、2走前に騎乗して3着だった岩田康誠に戻ります。岩田は内を突く積極的な騎乗が持ち味で、昇級初戦で名手を確保した斎藤誠厩舎の意欲を評価します。<br><br>8番, スカイドゥエラー, 0.0, 小崎綾也から田口貫太への乗り替わりです。田口は伸び盛りの若手ですが、谷潔厩舎は小規模で、長距離輸送して中山ダート長距離に挑む裏付けは乏しく、相殺して中立とします。<br><br>9番, ホークライト, +0.3, 田辺裕信から佐々木大輔への乗り替わりです。佐々木は関東で台頭中の上位騎手で、中山ダートでの積極的な騎乗にも定評があります。中舘英二厩舎の厩舎力は中位ですが、騎手の格で上げます。</p>
+<p style="margin:4px 0;"><b>批判:</b><br>①9番ホークライトの「騎手の格で上げる」は逆では。前走は田辺裕信、その前はルメールで、佐々木大輔への乗り替わりは格では横ばい以下。加点するなら『佐々木大輔が2番エンマを降りてこちらを選んだ』ことと、唯一↗の調教（6番ジェーケーボンバーで仕上げを減点に使った基準との整合）に根拠を差し替えては。②栗東からの遠征を1番シャローファーストでは勝負気配の加点、8番スカイドゥエラーでは減点寄り、2番エンマでは不問としており基準が不一致。1番は9〜10月から関東に続けて出走中で『あえて遠征』とは言いにくい。③1番は継続騎乗を最大の根拠にしながら、7番タケルムサシでは前走勝ちの菊沢一樹が降りても+0.3のまま。岩田康誠の3着は後方からの競馬で『内を突く積極騎乗』とも合わない。④4番トクシースタローンの『デムーロ手配＝勝負気配』は推測が強い。休み明けで調教は馬なり軽め、同舞台5着の木幡巧也は5番リラゲイルに乗る。1番との差0.1は妥当か。⑤同じ継続騎乗の5番リラゲイル0.0と1番+0.5の差は、遠征の加点を外しても説明できるか。</p>
+<p style="margin:4px 0;"><b>R2(見直し):</b><br>1番, シャローファースト, +0.4, 横山和生は3戦続けての騎乗で、同じ舞台の松戸特別では逃げてハナ差の2着に入っています。手の内を知る関東上位騎手との組み合わせは信頼できます。ただ9月以降は関東で続けて走っており、「あえての遠征」という勝負気配の加点は撤回しました。<br><br>2番, エンマ, -0.2, 近2走に乗った佐々木大輔がホークライトを選んで降り、石橋脩に替わります。主戦に選ばれなかった形で、武英智厩舎にこの条件での裏付けもないため、やや割り引きます。<br><br>3番, エーデル, 0.0, 丸田恭介から丹内祐次への乗り替わりで、騎手の格はほぼ同じです。金成貴史厩舎にも特筆すべき上積みはなく、中立とします。<br><br>4番, トクシースタローン, +0.3, 原優介からトップ級のM.デムーロへの乗り替わりで、騎手の格は明確に上がります。後方から運ぶ脚質に捲りの名手が合う点も評価します。ただ「手配したこと自体が勝負気配」という読みは推測が強いので、幅を縮めました。<br><br>5番, リラゲイル, +0.1, 前走に続く木幡巧也の継続騎乗で、手の内を知っている点はわずかなプラスです。ただ騎手・矢野英一厩舎ともに格は中位で、同舞台で好走した実績のあるコンビでもないため、1番とは差を付けます。<br><br>6番, ジェーケーボンバー, -0.1, 長浜鴻緒から永野猛蔵へ、若手同士の乗り替わりで格の上積みは小さいです。地方から転入した後の上原博之厩舎にも、この条件での実績は見当たりません。<br><br>7番, タケルムサシ, +0.2, 前走で勝った菊沢一樹が降り、継続性は失われます。それでも、一度乗っている格上の岩田康誠に戻る点はプラスです。前回の騎乗は後方からの競馬だったため、「内を突く積極騎乗」という根拠は外しました。<br><br>8番, スカイドゥエラー, +0.1, 小崎綾也から、伸び盛りの田口貫太への乗り替わりで、騎手の格はわずかに上がります。遠征の減点は基準をそろえるため外しましたが、谷潔厩舎は小規模なので小さな加点にとどめます。<br><br>9番, ホークライト, +0.2, 前走の田辺裕信や前々走のルメールと比べると、佐々木大輔への乗り替わりで格は上がらず、「格で上げる」という根拠は撤回します。代わりに、佐々木が近2走で乗ったエンマではなくこちらを選んだという騎手の選択を根拠に、小さく加点します。</p>
+</details>
+<details><summary>全体批判・純粋予想</summary>
+<p style="margin:4px 0;"><b>全体批判・裁定(critic_gousei):</b><br>## 合成スコアへの疑問<br><br>- **1番シャローファーストの首位は妥当。** 同コース・同距離の松戸特別で2着（差0.0、指数85.2）、ユニコーンS5着の指数85.3はメンバー最上位。9頭立てでハナを争う馬が乏しく、単騎逃げが濃厚。ただし前走の東京良8着のように、良～稍重で止まった例もある。34.1は少し押し上げすぎと見て微減とした。<br>- **7番タケルムサシは2番手で良いが、24.7はやや過大。** 前走の1勝クラス圧勝（指数83.0）は評価できる。一方で昇級初戦、2400mは未経験、それ以前の指数は58.7～75.6と不安定で、調教も「攻め動かぬ」。一発の上積みを織り込みすぎている。<br>- **4番トクシースタローンの3位は疑問。** 6か月休み明けの7歳馬で、脚質は後方一辺倒。少頭数で1番が楽に逃げるスローなら、後方からの差しは届きにくい。同コース5着（指数76.7）の実績はあるが、▲には推しにくい。<br>- **5番リラゲイルは過小評価。** 2勝クラスで直近2走が0.7～1.6差、前走指数76.4は今回の2400m組の中では堅実。叩き3戦目で調教も「元気一杯」。上位3頭に入れる価値がある。<br>- **9番ホークライトは調教↗・1F11.6が目立つ。** 中山ダートで先行して勝った実績もあり、1番の2番手で流れに乗れる。ただし近走指数は68～69と低く、3位止まりの評価は据え置き。<br>- 6位以下では、3番エーデル（同コース5着）が今回は斤量51kg→56kgで割引。2番エンマも前走13着で、食い込むほどの材料はない。<br><br>## 最終評価<br><br>1番, シャローファースト, 32%, 同コース同距離2着・指数85台の実力最上位で、少頭数の単騎逃げが見込める展開利も大きい。<br><br>7番, タケルムサシ, 22%, 前走の指数83.0圧勝は2勝級でも通用する水準だが、昇級初戦・距離未経験・指数の振れ幅を考えて合成よりやや割り引く。<br><br>5番, リラゲイル, 16%, 2勝クラスで着差を詰めて安定しており、叩き3戦目で調子も良好なため4番より上の▲評価に引き上げる。<br><br>9番, ホークライト, 15%, 調教の動きが最も良く先行力もあるが、近走指数の低さと距離延長が課題で連下評価。<br><br>4番, トクシースタローン, 12%, 同コース実績はあるが、半年休み明けの7歳追い込み馬で、スロー濃厚の少頭数では届きにくく評価を下げる。</p>
+<p style="margin:4px 0;"><b>純粋予想(pure):</b><br>1番, シャローファースト, 30%, 同舞台の中山ダ2400m松戸特別で逃げてハナ差2着（指数85.2）、ユニコーンS5着（85.3）の地力もメンバー最上位です。9頭立てで単騎逃げが濃厚で、前走東京2100mの8着は距離不足と見て巻き返しを期待します。<br><br>7番, タケルムサシ, 22%, 前走の東京ダ2100m1勝クラスを先行して0.9秒差で完勝し、指数83.0は昇級でも十分通用する水準です。3歳で56kgの斤量も有利で、1番を前に見る形で運べれば逆転もあり得ます。<br><br>5番, リラゲイル, 12%, 近2走は東京2100mで6着・7着ですが、前走は0.7秒差で上がり36.5と末脚はしっかりしています。調教も元気一杯で、距離延長で前が止まる展開になれば浮上します。<br><br>4番, トクシースタローン, 10%, 1月の同舞台成田特別で0.8秒差5着（指数76.7）と中山2400mの適性があります。半年の休み明けと7歳という年齢は割引ですが、M.デムーロ騎手の後方からの差しには警戒が必要です。<br><br>9番, ホークライト, 9%, 調教は手応え十分で上向きの↗、中山ダ1800mで勝ち鞍があり、稍重から重の馬場もこなします。ただし直近は上がり39秒台と終いが甘く、2400mへの距離延長は疑問です。<br><br>3番, エーデル, 6%, 松戸特別5着は51kgの軽量でのもので、56kgに戻る今回は1.8秒差を詰めるのが難しいです。芝との兼用でダートの長距離適性も決め手に欠けます。<br><br>2番, エンマ, 4%, 前走は13着で指数64.2と大敗しており、調教も追われて案外です。2勝クラスで掲示板止まりの戦績が続いていて、上積みは見込みにくいです。<br><br>6番, ジェーケーボンバー, 4%, JRA転入後の2走は指数66〜70と2勝クラスの壁に当たっています。2400mの距離経験も乏しく、調教も鋭さひと息です。<br><br>8番, スカイドゥエラー, 3%, 8歳で近走は常に後方のままで、指数67〜68と頭打ちです。少頭数でも差し届く根拠が薄く、評価は最下位とします。</p>
+</details>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header final"><span>期待値分析 — CC推定勝率 vs 市場オッズ（単勝）</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>順位</th><th>馬番</th><th>馬名</th><th>CC推定勝率</th><th>単勝オッズ</th><th>人気</th><th>期待値</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td class="left horse-name">シャローファースト</td><td>26.3%</td><td>2.3</td><td>1</td><td class="ev-low">0.61</td></tr><tr><td>2</td><td>7</td><td class="left horse-name">タケルムサシ</td><td>19.4%</td><td>2.5</td><td>2</td><td class="ev-low">0.48</td></tr><tr><td>3</td><td>5</td><td class="left horse-name">リラゲイル</td><td>10.4%</td><td>10.5</td><td>4</td><td class="ev-mid">1.09</td></tr><tr><td>4</td><td>4</td><td class="left horse-name">トクシースタローン</td><td>10.3%</td><td>13.8</td><td>5</td><td class="ev-mid">1.42</td></tr><tr><td>5</td><td>9</td><td class="left horse-name">ホークライト</td><td>9.6%</td><td>9.4</td><td>3</td><td class="ev-low">0.91</td></tr><tr><td>6</td><td>3</td><td class="left horse-name">エーデル</td><td>7.4%</td><td>33.9</td><td>9</td><td class="ev-high">2.53</td></tr><tr><td>7</td><td>6</td><td class="left horse-name">ジェーケーボンバー</td><td>6.5%</td><td>19.5</td><td>6</td><td class="ev-mid">1.26</td></tr><tr><td>8</td><td>2</td><td class="left horse-name">エンマ</td><td>6.2%</td><td>19.7</td><td>7</td><td class="ev-mid">1.23</td></tr><tr><td>9</td><td>8</td><td class="left horse-name">スカイドゥエラー</td><td>3.8%</td><td>24.1</td><td>8</td><td class="ev-low">0.92</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header ev"><span>券種別実質期待値</span></div>
+<div class="section-body">
+<table>
+<thead><tr><th>券種</th><th>組合せ</th><th>確率</th><th>オッズ</th><th>NetEV</th></tr></thead>
+<tbody>
+<tr><td>単勝</td><td class="left">1 シャローファースト</td><td>26.3%</td><td>2.3</td><td class="ev-low">0.54</td></tr><tr><td>複勝</td><td class="left">1 シャローファースト</td><td>65.9%</td><td>1.1</td><td class="ev-low">0.71</td></tr><tr><td>馬連</td><td class="left">1 シャローファースト-7 タケルムサシ</td><td>13.3%</td><td>2.3</td><td class="ev-low">0.27</td></tr><tr><td>ワイド</td><td class="left">1 シャローファースト-7 タケルムサシ</td><td>32.6%</td><td>1.5</td><td class="ev-low">0.46</td></tr><tr><td>馬単</td><td class="left">1 シャローファースト→7 タケルムサシ</td><td>6.9%</td><td>5.7</td><td class="ev-low">0.33</td></tr><tr><td>3連複</td><td class="left">1 シャローファースト-5 リラゲイル-7 タケルムサシ</td><td>6.4%</td><td>9.0</td><td class="ev-low">0.47</td></tr><tr><td>3連単</td><td class="left">1 シャローファースト→7 タケルムサシ→5 リラゲイル</td><td>1.3%</td><td>24.4</td><td class="ev-low">0.26</td></tr>
+</tbody></table>
+<p style="font-size:11px;color:#8E8E93;margin-top:8px;">※ハーヴィル公式による的中確率 / NetEV = 税引後期待値</p>
+</div></div>
+
+<div class="agent-section">
+<div class="round-header final">
+<span>私はこう買う</span>
+<span class="badge">予算 200円</span>
+</div>
+<div class="section-body">
+<table>
+<thead><tr>
+<th>券種</th><th>組合せ</th><th>オッズ</th><th>口数</th><th>金額</th><th>根拠</th>
+</tr></thead>
+<tbody>
+<tr><td>単勝</td><td class="left">1 シャローファースト</td><td>2.3</td><td>1</td><td style='text-align:right;font-weight:600;'>100円</td><td style="font-size:11px;color:#8E8E93;">単勝◎</td></tr><tr><td>3連複</td><td class="left">1 シャローファースト-5 リラゲイル-7 タケルムサシ</td><td>9.0</td><td>1</td><td style='text-align:right;font-weight:600;'>100円</td><td style="font-size:11px;color:#8E8E93;">3連複◎人▲</td></tr>
+</tbody></table>
+<p style="margin-top:12px;font-size:14px;font-weight:700;text-align:right;">
+合計: 200円
+</p>
+<p style="font-size:12px;color:#8E8E93;">根拠の「人」は、◎と▲を除いて単勝人気が一番上の馬（7. タケルムサシ）。</p>
+</div></div>
+
+<div class="footer-version">v4.1</div>
+</div>
+</body>
+</html>
